@@ -1,0 +1,135 @@
+{
+  "abiBytes4Error": "failed to create param type: unknown type: bytes4",
+  "abiIntegerBounds": {
+    "int256.overflow": null,
+    "int256.underflow": null,
+    "int8.max": null,
+    "int8.min": null,
+    "int8.overflow": null,
+    "int8.underflow": null,
+    "uint256.overflow": null,
+    "uint8.max": null,
+    "uint8.negative": "cannot encode negative value as unsigned integer: -1",
+    "uint8.overflow": null
+  },
+  "abiTypeSupport": {
+    "(uint256,string)": "unknown type: (uint256,string)",
+    "address": null,
+    "bool": null,
+    "bytes": null,
+    "bytes1": "unknown type: bytes1",
+    "bytes10": "unknown type: bytes10",
+    "bytes11": "unknown type: bytes11",
+    "bytes12": "unknown type: bytes12",
+    "bytes13": "unknown type: bytes13",
+    "bytes14": "unknown type: bytes14",
+    "bytes15": "unknown type: bytes15",
+    "bytes16": "unknown type: bytes16",
+    "bytes17": "unknown type: bytes17",
+    "bytes18": "unknown type: bytes18",
+    "bytes19": "unknown type: bytes19",
+    "bytes2": "unknown type: bytes2",
+    "bytes20": "unknown type: bytes20",
+    "bytes21": "unknown type: bytes21",
+    "bytes22": "unknown type: bytes22",
+    "bytes23": "unknown type: bytes23",
+    "bytes24": "unknown type: bytes24",
+    "bytes25": "unknown type: bytes25",
+    "bytes26": "unknown type: bytes26",
+    "bytes27": "unknown type: bytes27",
+    "bytes28": "unknown type: bytes28",
+    "bytes29": "unknown type: bytes29",
+    "bytes3": "unknown type: bytes3",
+    "bytes30": "unknown type: bytes30",
+    "bytes31": "unknown type: bytes31",
+    "bytes32": null,
+    "bytes4": "unknown type: bytes4",
+    "bytes5": "unknown type: bytes5",
+    "bytes6": "unknown type: bytes6",
+    "bytes7": "unknown type: bytes7",
+    "bytes8": "unknown type: bytes8",
+    "bytes9": "unknown type: bytes9",
+    "hash": null,
+    "int256": null,
+    "int8": null,
+    "string": null,
+    "tokenStandard": null,
+    "tuple(uint256,string)": "unknown type: tuple(uint256,string)",
+    "uint256": null,
+    "uint8": null,
+    "uint8[2]": null,
+    "uint8[]": null
+  },
+  "enumValues": {
+    "AcceleratorProjectStatus": {
+      "active": 1,
+      "closed": 3,
+      "completed": 4,
+      "paid": 2,
+      "voting": 0
+    },
+    "AcceleratorProjectVote": {
+      "abstain": 2,
+      "no": 1,
+      "yes": 0
+    },
+    "BlockTypeEnum": {
+      "ContractReceive": 5,
+      "ContractSend": 4,
+      "GenesisReceive": 1,
+      "Unknown": 0,
+      "UserReceive": 3,
+      "UserSend": 2
+    },
+    "ReceiveBlockTypeEnum": {
+      "ContractReceive": 5,
+      "GenesisReceive": 1,
+      "UserReceive": 3
+    },
+    "SendBlockTypeEnum": {
+      "ContractSend": 4,
+      "UserSend": 2
+    },
+    "SyncState": {
+      "NotEnoughPeers": 3,
+      "SyncDone": 2,
+      "Syncing": 1,
+      "Unknown": 0
+    }
+  },
+  "fusionEntryJsonKeys": [
+    "beneficiary",
+    "expirationHeight",
+    "id",
+    "qsrAmount"
+  ],
+  "generatedKeyfile": {
+    "argon2ParamKeys": [
+      "salt"
+    ],
+    "plaintextBytes": 417,
+    "plaintextIsJsonObject": true,
+    "tamperedBaseAddressError": null
+  },
+  "httpLifecycleError": "invalid scheme 'http': must be 'ws' or 'wss'",
+  "legacyKeyfiles": [
+    {
+      "fromEncryptedFileError": "failed to parse keystore data: invalid character '\\x00' looking for beginning of value",
+      "id": "keyfile.decrypt.legacy-256-bit",
+      "plaintextBytes": 32,
+      "rawDecryptError": null
+    },
+    {
+      "fromEncryptedFileError": "failed to parse keystore data: invalid character '»' looking for beginning of value",
+      "id": "keyfile.decrypt.legacy-128-bit",
+      "plaintextBytes": 16,
+      "rawDecryptError": null
+    }
+  ],
+  "negativeAmountError": "amount cannot be negative: -123.456",
+  "timeChallengeJsonKeys": [
+    "ChallengeStartHeight",
+    "MethodName",
+    "ParamsHash"
+  ]
+}

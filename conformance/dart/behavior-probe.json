@@ -1,0 +1,197 @@
+{
+  "abiTypeSupport": {
+    "address": null,
+    "bool": null,
+    "string": null,
+    "bytes": null,
+    "hash": null,
+    "tokenStandard": null,
+    "uint8": null,
+    "uint256": null,
+    "int8": null,
+    "int256": null,
+    "uint8[]": null,
+    "uint8[2]": null,
+    "(uint256,string)": "Unsupported operation: The type (uint256,string) is not supported",
+    "tuple(uint256,string)": "Unsupported operation: The type tuple(uint256,string) is not supported",
+    "bytes1": null,
+    "bytes2": null,
+    "bytes3": null,
+    "bytes4": null,
+    "bytes5": null,
+    "bytes6": null,
+    "bytes7": null,
+    "bytes8": null,
+    "bytes9": null,
+    "bytes10": null,
+    "bytes11": null,
+    "bytes12": null,
+    "bytes13": null,
+    "bytes14": null,
+    "bytes15": null,
+    "bytes16": null,
+    "bytes17": null,
+    "bytes18": null,
+    "bytes19": null,
+    "bytes20": null,
+    "bytes21": null,
+    "bytes22": null,
+    "bytes23": null,
+    "bytes24": null,
+    "bytes25": null,
+    "bytes26": null,
+    "bytes27": null,
+    "bytes28": null,
+    "bytes29": null,
+    "bytes30": null,
+    "bytes31": null,
+    "bytes32": null
+  },
+  "abiIntegerBounds": {
+    "uint8.max": null,
+    "uint8.overflow": null,
+    "uint8.negative": "Instance of 'Error'",
+    "int8.max": null,
+    "int8.min": null,
+    "int8.overflow": null,
+    "int8.underflow": null,
+    "uint256.overflow": null,
+    "int256.overflow": null,
+    "int256.underflow": null
+  },
+  "abiFixedBytesValidation": {
+    "bytes1": {
+      "exactLengthError": null,
+      "shortLengthError": null,
+      "longLengthError": null
+    },
+    "bytes4": {
+      "exactLengthError": null,
+      "shortLengthError": null,
+      "longLengthError": null
+    },
+    "bytes31": {
+      "exactLengthError": null,
+      "shortLengthError": null,
+      "longLengthError": null
+    },
+    "bytes32": {
+      "exactLengthError": null,
+      "shortLengthError": null,
+      "longLengthError": "RangeError (index): Invalid value: Not in inclusive range 0..31: 32"
+    }
+  },
+  "abiArityAndDecode": {
+    "tooFewArgumentsError": null,
+    "tooManyArgumentsError": "Instance of 'Error'",
+    "int8MinusOneDecoded": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "boolTwoDecoded": true
+  },
+  "enumValues": {
+    "AcceleratorProjectStatus": {
+      "voting": 0,
+      "active": 1,
+      "paid": 2,
+      "closed": 3,
+      "completed": 4
+    },
+    "AcceleratorProjectVote": {
+      "yes": 0,
+      "no": 1,
+      "abstain": 2
+    },
+    "BlockTypeEnum": {
+      "unknown": 0,
+      "genesisReceive": 1,
+      "userSend": 2,
+      "userReceive": 3,
+      "contractSend": 4,
+      "contractReceive": 5
+    },
+    "SyncState": {
+      "unknown": 0,
+      "syncing": 1,
+      "syncDone": 2,
+      "notEnoughPeers": 3
+    }
+  },
+  "primitiveValidation": {
+    "addressWrongPrefix": "x1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqxa06sl",
+    "addressWrongPrefixParseError": null,
+    "addressShortCoreConstructionError": null,
+    "hashShortConstructionError": "Invalid argument(s): Invalid hash length",
+    "tokenStandardShortConstructionError": "invalid ZTS size. Expected 10 but got 9",
+    "hashHeightNegativeError": null,
+    "hashHeightOverflowError": null
+  },
+  "keyfile": {
+    "argon2ParamKeys": [
+      "salt"
+    ],
+    "plaintextBytes": 32,
+    "tamperedBaseAddressError": null,
+    "upgradeStatusApiExposed": false
+  },
+  "models": {
+    "timeChallengeJsonKeys": [
+      "ChallengeStartHeight",
+      "MethodName",
+      "ParamsHash"
+    ],
+    "fusionEntryJsonKeys": [
+      "beneficiary",
+      "expirationHeight",
+      "id",
+      "qsrAmount"
+    ],
+    "getRequiredParamNumericBlockTypeError": "type 'int' is not a subtype of type 'String'",
+    "getRequiredParamOptionalFieldsError": "type 'Null' is not a subtype of type 'String'",
+    "getRequiredParamNullDataToJsonError": "Null check operator used on a null value",
+    "momentumContentToJsonRuntimeTypes": [
+      "String"
+    ],
+    "phaseToJson": {
+      "id": "0000000000000000000000000000000000000000000000000000000000000000",
+      "projectId": "0000000000000000000000000000000000000000000000000000000000000000",
+      "name": "phase",
+      "description": "description",
+      "url": "sample.com",
+      "znnFundsNeeded": "1",
+      "qsrFundsNeeded": "2",
+      "creationTimestamp": 3,
+      "acceptedTimestamp": 4,
+      "status": 1,
+      "votes": "{id: 0000000000000000000000000000000000000000000000000000000000000000, yes: 1, no: 2, total: 3}"
+    },
+    "projectToJson": {
+      "id": "0000000000000000000000000000000000000000000000000000000000000000",
+      "owner": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+      "name": "project",
+      "description": "description",
+      "url": "sample.com",
+      "znnFundsNeeded": "1",
+      "qsrFundsNeeded": "2",
+      "creationTimestamp": 3,
+      "lastUpdateTimestamp": 4,
+      "status": 1,
+      "phaseIds": "[0000000000000000000000000000000000000000000000000000000000000000]"
+    }
+  },
+  "proofOfWork": {
+    "difficulty-1": {
+      "nonce": "9aa1b4dff54a1f18",
+      "hexLength": true,
+      "valid": true
+    },
+    "difficulty-2": {
+      "nonce": "8f6c2cf75a1a9278",
+      "hexLength": true,
+      "valid": true
+    },
+    "difficulty-10": {
+      "nonce": "38fabf2bcd6d1110",
+      "hexLength": true,
+      "valid": true
+    }
+  }
+}

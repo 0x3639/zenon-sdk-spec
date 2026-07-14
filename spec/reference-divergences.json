@@ -57,6 +57,41 @@
       "affected": ["model.AccountInfo"]
     },
     {
+      "id": "reference.deposit-qsr-token-standard",
+      "severity": "protocol-breaking",
+      "referenceBehavior": "znn-typescript-sdk v1.0.5 sends ZNN from the Pillar and Sentinel DepositQsr builders.",
+      "normativeBehavior": "Send QSR. go-zenon rejects any DepositQsr block whose token standard is not QSR, and both the canonical Dart and Go SDKs send QSR.",
+      "affected": ["builder.pillar.depositQsr", "builder.sentinel.depositQsr"]
+    },
+    {
+      "id": "reference.plasma-cancel-token-standard",
+      "severity": "cross-sdk-consistency",
+      "referenceBehavior": "znn-typescript-sdk v1.0.5 uses QSR for its zero-amount CancelFuse call.",
+      "normativeBehavior": "Use ZNN for the zero-amount call, matching the canonical Dart and Go SDKs. The node validates only that the amount is zero.",
+      "affected": ["builder.plasma.cancel"]
+    },
+    {
+      "id": "reference.fusion-entry-revocability",
+      "severity": "wire-incompatible",
+      "referenceBehavior": "znn-typescript-sdk v1.0.5 requires an isRevocable property on FusionEntry.",
+      "normativeBehavior": "The canonical node response contains qsrAmount, beneficiary, expirationHeight, and id only. Revocability must not be required as a wire field.",
+      "affected": ["model.FusionEntry"]
+    },
+    {
+      "id": "reference.time-challenge-key-casing",
+      "severity": "wire-incompatible",
+      "referenceBehavior": "znn-typescript-sdk v1.0.5 reads methodName, paramsHash, and challengeStartHeight.",
+      "normativeBehavior": "Read MethodName, ParamsHash, and ChallengeStartHeight. These are the exact JSON keys emitted by go-zenon and consumed by the canonical Dart SDK.",
+      "affected": ["model.TimeChallengeInfo"]
+    },
+    {
+      "id": "reference.dead-extra-data-rpc",
+      "severity": "unimplemented-reference-api",
+      "referenceBehavior": "znn-typescript-sdk v1.0.5 declares stats.extraData and an ExtraData response model.",
+      "normativeBehavior": "Do not require this RPC or model. The pinned canonical node exposes only stats.osInfo, stats.processInfo, stats.networkInfo, and stats.syncInfo; the Dart and Go SDKs also omit extraData.",
+      "affected": ["reference.rpc.stats.extraData", "reference.model.ExtraData"]
+    },
+    {
       "id": "reference.sha3-name",
       "severity": "documentation",
       "referenceBehavior": "The helper named keccak256 computes SHA3-256.",

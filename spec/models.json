@@ -83,7 +83,7 @@
           "sourceType": "number",
           "required": true,
           "wire": {
-            "key": "statusInt",
+            "key": "status",
             "type": "number",
             "nullable": false
           }
@@ -93,7 +93,7 @@
           "sourceType": "VoteBreakdown",
           "required": true,
           "wire": {
-            "key": "voteBreakdown",
+            "key": "votes",
             "type": "model",
             "nullable": false,
             "model": "VoteBreakdown"
@@ -102,7 +102,8 @@
       ],
       "wireConstructor": [],
       "observedJsonPaths": [],
-      "source": "src/model/embedded/accelerator.ts"
+      "source": "src/model/embedded/accelerator.ts",
+      "wireNotes": "Project exposes status and votes directly; Phase nests its phase fields under phase and exposes votes beside that object."
     },
     {
       "name": "AccountBlock",
@@ -1304,35 +1305,6 @@
       "source": "src/model/nom/detailedMomentum.ts"
     },
     {
-      "name": "ExtraData",
-      "extends": "Model",
-      "fields": [
-        {
-          "name": "affiliate",
-          "sourceType": "Address",
-          "required": true,
-          "wire": {
-            "key": "affiliate",
-            "type": "string",
-            "nullable": false,
-            "encoding": "bech32-address"
-          }
-        }
-      ],
-      "wireConstructor": [
-        {
-          "name": "affiliate",
-          "sourceType": "Address",
-          "publicField": true,
-          "wirePath": "affiliate"
-        }
-      ],
-      "observedJsonPaths": [
-        "affiliate"
-      ],
-      "source": "src/model/stats.ts"
-    },
-    {
       "name": "FusionEntry",
       "extends": "Model",
       "fields": [
@@ -1378,16 +1350,6 @@
             "nullable": false,
             "encoding": "hex-32"
           }
-        },
-        {
-          "name": "isRevocable",
-          "sourceType": "boolean",
-          "required": true,
-          "wire": {
-            "key": "isRevocable",
-            "type": "boolean",
-            "nullable": false
-          }
         }
       ],
       "wireConstructor": [
@@ -1414,22 +1376,21 @@
           "sourceType": "Hash",
           "publicField": true,
           "wirePath": "id"
-        },
-        {
-          "name": "isRevocable",
-          "sourceType": "boolean",
-          "publicField": true,
-          "wirePath": "isRevocable"
         }
       ],
       "observedJsonPaths": [
         "beneficiary",
         "expirationHeight",
         "id",
-        "isRevocable",
         "qsrAmount"
       ],
-      "source": "src/model/embedded/plasma.ts"
+      "source": "src/model/embedded/plasma.ts",
+      "referenceDivergence": {
+        "fields": [
+          "isRevocable"
+        ],
+        "reason": "v1.0.5 expects isRevocable, but go-zenon never emits that field; the canonical Dart SDK also leaves it absent from JSON."
+      }
     },
     {
       "name": "FusionEntryList",
@@ -4661,6 +4622,7 @@
         }
       ],
       "observedJsonPaths": [
+        "keyIdHash",
         "qsr",
         "znn"
       ],
@@ -4843,7 +4805,7 @@
           "sourceType": "string",
           "required": true,
           "wire": {
-            "key": "methodName",
+            "key": "MethodName",
             "type": "string",
             "nullable": false
           }
@@ -4853,7 +4815,7 @@
           "sourceType": "Hash",
           "required": true,
           "wire": {
-            "key": "paramsHash",
+            "key": "ParamsHash",
             "type": "string",
             "nullable": false,
             "encoding": "hex-32"
@@ -4864,7 +4826,7 @@
           "sourceType": "number",
           "required": true,
           "wire": {
-            "key": "challengeStartHeight",
+            "key": "ChallengeStartHeight",
             "type": "number",
             "nullable": false
           }
@@ -4875,27 +4837,35 @@
           "name": "methodName",
           "sourceType": "string",
           "publicField": true,
-          "wirePath": "methodName"
+          "wirePath": "MethodName"
         },
         {
           "name": "paramsHash",
           "sourceType": "Hash",
           "publicField": true,
-          "wirePath": "paramsHash"
+          "wirePath": "ParamsHash"
         },
         {
           "name": "challengeStartHeight",
           "sourceType": "number",
           "publicField": true,
-          "wirePath": "challengeStartHeight"
+          "wirePath": "ChallengeStartHeight"
         }
       ],
       "observedJsonPaths": [
-        "challengeStartHeight",
-        "methodName",
-        "paramsHash"
+        "ChallengeStartHeight",
+        "MethodName",
+        "ParamsHash"
       ],
-      "source": "src/model/embedded/common.ts"
+      "source": "src/model/embedded/common.ts",
+      "referenceDivergence": {
+        "fields": [
+          "methodName",
+          "paramsHash",
+          "challengeStartHeight"
+        ],
+        "reason": "go-zenon uses exported struct field names without JSON tags, so the wire keys are MethodName, ParamsHash, and ChallengeStartHeight; the canonical Dart SDK matches them."
+      }
     },
     {
       "name": "TimeChallengesList",

@@ -1,0 +1,755 @@
+{
+  "format": "znn-go-source-audit/1",
+  "implementation": {
+    "repository": "https://github.com/0x3639/znn-sdk-go",
+    "commit": "f1c07f638dcfe82a311da1149199e042c61f98a6",
+    "tag": "v0.1.19"
+  },
+  "rpc": {
+    "expectedCount": 76,
+    "foundCount": 76,
+    "missing": [],
+    "extra": [],
+    "parameterCountMismatches": [],
+    "parameterOrderMismatches": [],
+    "calls": {
+      "embedded.accelerator.getAll": {
+        "file": "api/embedded/accelerator.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.accelerator.getProjectById": {
+        "file": "api/embedded/accelerator.go",
+        "arguments": [
+          "id.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.accelerator.getPhaseById": {
+        "file": "api/embedded/accelerator.go",
+        "arguments": [
+          "id.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.accelerator.getVoteBreakdown": {
+        "file": "api/embedded/accelerator.go",
+        "arguments": [
+          "id.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.accelerator.getPillarVotes": {
+        "file": "api/embedded/accelerator.go",
+        "arguments": [
+          "name",
+          "hashes"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.bridge.getBridgeInfo": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.bridge.getOrchestratorInfo": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.bridge.getTimeChallengesInfo": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.bridge.getSecurityInfo": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.bridge.getNetworkInfo": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "networkClass",
+          "chainId"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.bridge.getWrapTokenRequestById": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "id.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.bridge.getAllWrapTokenRequests": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.bridge.getAllWrapTokenRequestsByToAddress": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "toAddress",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.bridge.getAllWrapTokenRequestsByToAddressNetworkClassAndChainId": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "toAddress",
+          "networkClass",
+          "chainId",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 5
+      },
+      "embedded.bridge.getAllNetworks": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.bridge.getAllUnsignedWrapTokenRequests": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.bridge.getUnwrapTokenRequestByHashAndLog": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "txHash",
+          "logIndex"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.bridge.getAllUnwrapTokenRequests": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.bridge.getAllUnwrapTokenRequestsByToAddress": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "toAddress",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.bridge.getFeeTokenPair": {
+        "file": "api/embedded/bridge.go",
+        "arguments": [
+          "zts.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.htlc.getById": {
+        "file": "api/embedded/htlc.go",
+        "arguments": [
+          "id.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.htlc.getProxyUnlockStatus": {
+        "file": "api/embedded/htlc.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.liquidity.getUncollectedReward": {
+        "file": "api/embedded/liquidity.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.liquidity.getFrontierRewardByPage": {
+        "file": "api/embedded/liquidity.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.liquidity.getLiquidityInfo": {
+        "file": "api/embedded/liquidity.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.liquidity.getSecurityInfo": {
+        "file": "api/embedded/liquidity.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.liquidity.getLiquidityStakeEntriesByAddress": {
+        "file": "api/embedded/liquidity.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.liquidity.getTimeChallengesInfo": {
+        "file": "api/embedded/liquidity.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.pillar.getDepositedQsr": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.pillar.getQsrRegistrationCost": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.pillar.getUncollectedReward": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.pillar.getFrontierRewardByPage": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.pillar.getAll": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.pillar.getByOwner": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.pillar.getByName": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "name"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.pillar.checkNameAvailability": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "name"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.pillar.getDelegatedPillar": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "address"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.pillar.getPillarEpochHistory": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "pillarName",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.pillar.getPillarsHistoryByEpoch": {
+        "file": "api/embedded/pillar.go",
+        "arguments": [
+          "epoch",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.plasma.get": {
+        "file": "api/embedded/plasma.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.plasma.getEntriesByAddress": {
+        "file": "api/embedded/plasma.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.plasma.getRequiredPoWForAccountBlock": {
+        "file": "api/embedded/plasma.go",
+        "arguments": [
+          "param"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.sentinel.getByOwner": {
+        "file": "api/embedded/sentinel.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.sentinel.getAllActive": {
+        "file": "api/embedded/sentinel.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.sentinel.getDepositedQsr": {
+        "file": "api/embedded/sentinel.go",
+        "arguments": [
+          "address"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.sentinel.getUncollectedReward": {
+        "file": "api/embedded/sentinel.go",
+        "arguments": [
+          "address"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.sentinel.getFrontierRewardByPage": {
+        "file": "api/embedded/sentinel.go",
+        "arguments": [
+          "address",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.spork.getAll": {
+        "file": "api/embedded/spork.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.stake.getUncollectedReward": {
+        "file": "api/embedded/stake.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.stake.getFrontierRewardByPage": {
+        "file": "api/embedded/stake.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.stake.getEntriesByAddress": {
+        "file": "api/embedded/stake.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.swap.getAssetsByKeyIdHash": {
+        "file": "api/embedded/swap.go",
+        "arguments": [
+          "keyIdHash.String()"
+        ],
+        "parameterCount": 1
+      },
+      "embedded.swap.getAssets": {
+        "file": "api/embedded/swap.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.swap.getLegacyPillars": {
+        "file": "api/embedded/swap.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "embedded.token.getAll": {
+        "file": "api/embedded/token.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "embedded.token.getByOwner": {
+        "file": "api/embedded/token.go",
+        "arguments": [
+          "address",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "embedded.token.getByZts": {
+        "file": "api/embedded/token.go",
+        "arguments": [
+          "zts.String()"
+        ],
+        "parameterCount": 1
+      },
+      "ledger.publishRawTransaction": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "transaction"
+        ],
+        "parameterCount": 1
+      },
+      "ledger.getUnconfirmedBlocksByAddress": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "ledger.getFrontierAccountBlock": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "ledger.getAccountBlockByHash": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "blockHash.String()"
+        ],
+        "parameterCount": 1
+      },
+      "ledger.getAccountBlocksByHeight": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "address.String()",
+          "height",
+          "count"
+        ],
+        "parameterCount": 3
+      },
+      "ledger.getAccountBlocksByPage": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "ledger.getAccountInfoByAddress": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "address.String()"
+        ],
+        "parameterCount": 1
+      },
+      "ledger.getUnreceivedBlocksByAddress": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "address.String()",
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 3
+      },
+      "ledger.getFrontierMomentum": {
+        "file": "api/ledger.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "ledger.getMomentumBeforeTime": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "timestamp"
+        ],
+        "parameterCount": 1
+      },
+      "ledger.getMomentumByHash": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "hash.String()"
+        ],
+        "parameterCount": 1
+      },
+      "ledger.getMomentumsByHeight": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "height",
+          "count"
+        ],
+        "parameterCount": 2
+      },
+      "ledger.getMomentumsByPage": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "parameterCount": 2
+      },
+      "ledger.getDetailedMomentumsByHeight": {
+        "file": "api/ledger.go",
+        "arguments": [
+          "height",
+          "count"
+        ],
+        "parameterCount": 2
+      },
+      "stats.osInfo": {
+        "file": "api/stats.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "stats.processInfo": {
+        "file": "api/stats.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "stats.networkInfo": {
+        "file": "api/stats.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "stats.syncInfo": {
+        "file": "api/stats.go",
+        "arguments": [],
+        "parameterCount": 0
+      },
+      "ledger.subscribe": {
+        "file": "api/subscribe.go",
+        "arguments": [
+          "topic",
+          "filter?"
+        ],
+        "parameterCount": 2,
+        "via": "server.Client.Subscribe"
+      }
+    }
+  },
+  "embeddedAbi": {
+    "expectedFunctionCount": 84,
+    "foundFunctionCount": 73,
+    "contracts": {
+      "Accelerator": {
+        "expectedCount": 7,
+        "foundCount": 6,
+        "missing": [
+          "Update()"
+        ],
+        "extra": []
+      },
+      "Bridge": {
+        "expectedCount": 21,
+        "foundCount": 21,
+        "missing": [],
+        "extra": []
+      },
+      "Common": {
+        "expectedCount": 7,
+        "foundCount": 7,
+        "missing": [],
+        "extra": []
+      },
+      "Htlc": {
+        "expectedCount": 5,
+        "foundCount": 5,
+        "missing": [],
+        "extra": []
+      },
+      "Liquidity": {
+        "expectedCount": 15,
+        "foundCount": 15,
+        "missing": [],
+        "extra": []
+      },
+      "Pillar": {
+        "expectedCount": 10,
+        "foundCount": 6,
+        "missing": [
+          "CollectReward()",
+          "DepositQsr()",
+          "Update()",
+          "WithdrawQsr()"
+        ],
+        "extra": []
+      },
+      "Plasma": {
+        "expectedCount": 2,
+        "foundCount": 2,
+        "missing": [],
+        "extra": []
+      },
+      "Sentinel": {
+        "expectedCount": 6,
+        "foundCount": 2,
+        "missing": [
+          "CollectReward()",
+          "DepositQsr()",
+          "Update()",
+          "WithdrawQsr()"
+        ],
+        "extra": []
+      },
+      "Spork": {
+        "expectedCount": 2,
+        "foundCount": 2,
+        "missing": [],
+        "extra": []
+      },
+      "Stake": {
+        "expectedCount": 4,
+        "foundCount": 2,
+        "missing": [
+          "CollectReward()",
+          "Update()"
+        ],
+        "extra": []
+      },
+      "Swap": {
+        "expectedCount": 1,
+        "foundCount": 1,
+        "missing": [],
+        "extra": []
+      },
+      "Token": {
+        "expectedCount": 4,
+        "foundCount": 4,
+        "missing": [],
+        "extra": []
+      }
+    }
+  },
+  "models": {
+    "specModelCount": 72,
+    "sameNameSdkStructsCompared": 44,
+    "comparedModels": [
+      "BridgeInfo",
+      "BridgeNetworkInfo",
+      "BridgeNetworkInfoList",
+      "DelegationInfo",
+      "FusionEntry",
+      "FusionEntryList",
+      "HtlcInfo",
+      "LiquidityInfo",
+      "LiquidityStakeEntry",
+      "LiquidityStakeList",
+      "OrchestratorInfo",
+      "Phase",
+      "PillarEpochHistory",
+      "PillarEpochHistoryList",
+      "PillarEpochStats",
+      "PillarInfo",
+      "PillarInfoList",
+      "PlasmaInfo",
+      "Project",
+      "ProjectList",
+      "RewardHistoryEntry",
+      "RewardHistoryList",
+      "SecurityInfo",
+      "SentinelInfo",
+      "SentinelInfoList",
+      "Spork",
+      "SporkList",
+      "StakeEntry",
+      "StakeList",
+      "SwapAssetEntry",
+      "SwapLegacyPillarEntry",
+      "TimeChallengeInfo",
+      "TimeChallengesList",
+      "Token",
+      "TokenList",
+      "TokenPair",
+      "TokenTuple",
+      "UncollectedReward",
+      "UnwrapTokenRequest",
+      "UnwrapTokenRequestList",
+      "VoteBreakdown",
+      "WrapTokenRequest",
+      "WrapTokenRequestList",
+      "ZtsFeesInfo"
+    ],
+    "modelsUsingDependencyIdiomaticOrAbstractTypes": [
+      "AcceleratorProject",
+      "AccountBlock",
+      "AccountBlockConfirmationDetail",
+      "AccountBlockList",
+      "AccountBlockTemplate",
+      "AccountHeader",
+      "AccountInfo",
+      "Address",
+      "BalanceInfoListItem",
+      "DetailedMomentum",
+      "DetailedMomentumList",
+      "GetRequiredPowParam",
+      "GetRequiredPowResponse",
+      "Hash",
+      "HashHeight",
+      "Model",
+      "Momentum",
+      "MomentumList",
+      "NetworkInfo",
+      "OsInfo",
+      "Peer",
+      "PillarVote",
+      "ProcessInfo",
+      "RewardDeposit",
+      "SwapAssetList",
+      "SwapLegacyPillarList",
+      "SyncInfo",
+      "TokenStandard"
+    ],
+    "wireKeyMismatches": []
+  },
+  "transport": {
+    "sdkLifecycleAccepts": [
+      "ws",
+      "wss"
+    ],
+    "httpClientExposed": false,
+    "websocketClientExposed": true
+  }
+}

@@ -44,6 +44,60 @@ def duplicates(values: Iterable[str]) -> list[str]:
     return sorted(repeated)
 
 
+def _leaf_claim_ids(prefix: str, value: Any) -> list[str]:
+    if isinstance(value, dict):
+        result: list[str] = []
+        for key, child in value.items():
+            result.extend(_leaf_claim_ids(f"{prefix}.{key}" if prefix else key, child))
+        return result
+    return [prefix]
+
+
+def provenance_claim_ids(
+    spec: dict[str, Any], rpc: dict[str, Any], abi: dict[str, Any],
+    models_doc: dict[str, Any], builders_doc: dict[str, Any],
+    protocol_doc: dict[str, Any], api_surface: dict[str, Any],
+) -> set[str]:
+    ids = {f"requirement.{item}" for item in spec.get("requirements", {})}
+    ids.update(
+        f"api.{operation['id']}"
+        for namespace in api_surface.get("namespaces", [])
+        for operation in namespace.get("operations", [])
+    )
+    ids.update(method["id"] for method in rpc.get("methods", []))
+    for model in models_doc.get("models", []):
+        ids.add(f"model.{model['name']}")
+        ids.update(f"model.{model['name']}.{field['name']}" for field in model.get("fields", []))
+    ids.update(f"enum.{enum['name']}" for enum in models_doc.get("enums", []))
+    for contract in abi.get("contracts", []):
+        for entry in contract.get("entries", []):
+            if entry.get("type") == "function":
+                signature = f"{entry['name']}({','.join(item['type'] for item in entry.get('inputs', []))})"
+                ids.add(f"abi.{contract['name']}.{signature}")
+    ids.update(builder["id"] for builder in builders_doc.get("builders", []))
+    ids.update(_leaf_claim_ids("root", {
+        "wire": spec.get("wire"), "primitives": spec.get("primitives"),
+        "constants": spec.get("constants"), "abi": spec.get("abi"),
+        "wallet": spec.get("wallet"), "accountBlock": spec.get("accountBlock"),
+    }))
+    ids.update(_leaf_claim_ids("protocol", {
+        key: value for key, value in protocol_doc.items() if key != "format"
+    }))
+    ids.update(behavior["id"] for behavior in spec.get("behaviors", []))
+    return ids
+
+
+def object_has_path(value: Any, path: str) -> bool:
+    if path == "":
+        return True
+    current = value
+    for part in path.split("."):
+        if not isinstance(current, dict) or part not in current:
+            return False
+        current = current[part]
+    return True
+
+
 def validate_repository() -> list[str]:
     errors: list[str] = []
     spec = load_json(SPEC_DIR / "znn-sdk.json")
@@ -53,10 +107,14 @@ def validate_repository() -> list[str]:
     builders_doc = load_json(SPEC_DIR / "builders.json")
     protocol_doc = load_json(SPEC_DIR / "protocol.json")
     divergences_doc = load_json(SPEC_DIR / "reference-divergences.json")
+    profiles_doc = load_json(SPEC_DIR / "profiles.json")
+    provenance_doc = load_json(SPEC_DIR / "provenance.json")
     api_surface = load_json(SPEC_DIR / "api-surface.json")
 
     for key in ("specVersion", "source", "conformance", "wire", "requirements"):
         require(key in spec, f"spec/znn-sdk.json: missing {key}", errors)
+    require(spec.get("status") in {"draft", "stable", "deprecated"},
+            "spec/znn-sdk.json: invalid status", errors)
     require(spec.get("source", {}).get("commit") not in (None, "", "HEAD"),
             "spec source must be pinned to a commit", errors)
 
@@ -141,6 +199,11 @@ def validate_repository() -> list[str]:
     known_affected = {builder["id"] for builder in builders}
     known_affected.update(f"model.{model['name']}" for model in models)
     known_affected.update({"primitive.Hash", "abi.selector", "proofOfWork"})
+    # Removed reference-only surfaces may still need a reviewed divergence entry.
+    known_affected.update({
+        "reference.rpc.stats.extraData",
+        "reference.model.ExtraData",
+    })
     for divergence in divergence_items:
         for affected in divergence.get("affected", []):
             require(affected in known_affected,
@@ -162,7 +225,84 @@ def validate_repository() -> list[str]:
     for repeated in duplicates(operation_ids):
         errors.append(f"duplicate API operation id: {repeated}")
 
+    require(profiles_doc.get("format") == "znn-sdk-profiles/1",
+            "spec/profiles.json: unsupported format", errors)
+    profile_requirements = set(profiles_doc.get("requirements", {}))
+    declared_requirements = set(spec.get("requirements", {}))
+    for missing in sorted(declared_requirements - profile_requirements):
+        errors.append(f"requirement missing authority profile: {missing}")
+    for extra in sorted(profile_requirements - declared_requirements):
+        errors.append(f"authority profile has unknown requirement: {extra}")
+    profile_operations = set(profiles_doc.get("operations", {}))
+    declared_operations = set(operation_ids)
+    for missing in sorted(declared_operations - profile_operations):
+        errors.append(f"API operation missing authority profile: {missing}")
+    for extra in sorted(profile_operations - declared_operations):
+        errors.append(f"authority profile has unknown API operation: {extra}")
+
+    require(provenance_doc.get("format") == "znn-sdk-provenance/1",
+            "spec/provenance.json: unsupported format", errors)
+    provenance_items = provenance_doc.get("items", [])
+    require(isinstance(provenance_items, list) and bool(provenance_items),
+            "spec/provenance.json: items must be a non-empty array", errors)
+    provenance_ids = [item.get("id", "") for item in provenance_items]
+    for repeated in duplicates(provenance_ids):
+        errors.append(f"duplicate provenance id: {repeated}")
+    expected_provenance = provenance_claim_ids(
+        spec, rpc, abi, models_doc, builders_doc, protocol_doc, api_surface,
+    )
+    actual_provenance = set(provenance_ids)
+    for missing in sorted(expected_provenance - actual_provenance):
+        errors.append(f"normative claim missing provenance: {missing}")
+    for extra in sorted(actual_provenance - expected_provenance):
+        errors.append(f"provenance has unknown normative claim: {extra}")
+    allowed_classes = {"node-proven", "standard-proven", "cross-checked", "sdk-policy"}
+    allowed_profiles = {"protocol", "interoperability", "sdk-policy"}
+    required_sources = {
+        "node-proven": "go-zenon",
+        "standard-proven": "external-standard",
+        "sdk-policy": "spec-policy",
+    }
+    for item in provenance_items:
+        item_id = item.get("id", "")
+        classification = item.get("classification")
+        profile = item.get("profile")
+        evidence = item.get("evidence", [])
+        require(classification in allowed_classes,
+                f"provenance {item_id}: invalid classification {classification}", errors)
+        require(profile in allowed_profiles,
+                f"provenance {item_id}: invalid profile {profile}", errors)
+        require(isinstance(evidence, list) and bool(evidence),
+                f"provenance {item_id}: evidence must be non-empty", errors)
+        sources = {entry.get("source") for entry in evidence if isinstance(entry, dict)}
+        required_source = required_sources.get(classification)
+        if required_source:
+            require(required_source in sources,
+                    f"provenance {item_id}: {classification} lacks {required_source} evidence", errors)
+        if classification == "cross-checked":
+            require(len(sources) >= 2,
+                    f"provenance {item_id}: cross-checked claim needs two source classes", errors)
+
+    source_by_id = {
+        source.get("id"): source
+        for source in provenance_doc.get("sources", [])
+        if isinstance(source, dict)
+    }
+    node_commit = spec.get("source", {}).get("canonicalProtocol", {}).get("commit")
+    require(source_by_id.get("go-zenon", {}).get("commit") == node_commit,
+            "provenance go-zenon commit does not match canonicalProtocol commit", errors)
+    require(source_by_id.get("typescript-sdk", {}).get("commit") == spec.get("source", {}).get("commit"),
+            "provenance TypeScript commit does not match spec source commit", errors)
+    dart_crosscheck = next((
+        item for item in divergences_doc.get("crossChecks", [])
+        if item.get("repository") == "https://github.com/zenon-network/znn_sdk_dart"
+    ), {})
+    require(source_by_id.get("dart-sdk", {}).get("commit") == dart_crosscheck.get("commit"),
+            "provenance Dart commit does not match reference-divergences cross-check", errors)
+
     known_vector_ids: list[str] = []
+    model_vector_cases: list[dict[str, Any]] = []
+    vector_groups: dict[str, list[dict[str, Any]]] = {}
     for path in sorted(VECTOR_DIR.glob("*.json")):
         vector_file = load_json(path)
         require(vector_file.get("format") == "znn-sdk-vectors/1",
@@ -171,10 +311,37 @@ def validate_repository() -> list[str]:
             case_id = case.get("id", "")
             require(bool(case_id), f"{path}: vector missing id", errors)
             known_vector_ids.append(case_id)
+        if vector_file.get("group") == "models":
+            model_vector_cases.extend(vector_file.get("cases", []))
+        vector_groups.setdefault(vector_file.get("group", ""), []).extend(vector_file.get("cases", []))
     for repeated in duplicates(known_vector_ids):
         errors.append(f"duplicate vector id: {repeated}")
 
-    declared = set(spec.get("requirements", {}).keys())
+    fixtures_by_model = {
+        case.get("input", {}).get("model"): case
+        for case in model_vector_cases
+        if case.get("operation") == "model.wire"
+    }
+    require(len(model_vector_cases) == len(models),
+            f"model vectors must contain exactly one case per model: got {len(model_vector_cases)}, want {len(models)}", errors)
+    for model in models:
+        model_name = model.get("name")
+        case = fixtures_by_model.get(model_name)
+        require(case is not None, f"model {model_name}: missing wire fixture", errors)
+        if case is None:
+            continue
+        require(case.get("id") == f"model.wire.{model_name}",
+                f"model {model_name}: invalid fixture id", errors)
+        require(case.get("expected") == case.get("input", {}).get("json"),
+                f"model {model_name}: fixture input and expected JSON differ", errors)
+        expected = case.get("expected")
+        paths = model.get("observedJsonPaths") or [field.get("wire", {}).get("key") for field in model.get("fields", [])]
+        for wire_path in paths:
+            valid_root_path = bool(wire_path) or model.get("wireRoot") == "array"
+            require(valid_root_path and object_has_path(expected, wire_path),
+                    f"model {model_name}: fixture missing wire path {wire_path}", errors)
+
+    declared = declared_requirements
     for namespace in namespaces:
         require(namespace.get("id") in declared,
                 f"API namespace has no matching requirement: {namespace.get('id')}", errors)
@@ -186,6 +353,30 @@ def validate_repository() -> list[str]:
             required_capabilities(spec, [level])
         except SpecError as exc:
             errors.append(str(exc))
+
+    if spec.get("status") == "stable":
+        require(len(provenance_items) == len(expected_provenance),
+                "stable gate: provenance must cover every normative claim exactly", errors)
+        require(len(vector_groups.get("abi-boundaries", [])) == 491,
+                "stable gate: exhaustive 491-case ABI matrix is required", errors)
+        required_transport = {
+            "transport.json-rpc.positional-read",
+            "transport.error.normalization",
+            "transport.publish.success-null",
+            "transport.pagination.page-size-error",
+            "transport.subscription.address",
+            "transport.subscription.notification",
+            "transport.websocket.reconnect",
+        }
+        actual_transport = {case.get("id") for case in vector_groups.get("transport", [])}
+        require(required_transport <= actual_transport,
+                "stable gate: HTTP/WebSocket transport transcript cases are incomplete", errors)
+        for required_file in (
+            ROOT / "tools" / "transport_fixture.py",
+            ROOT / "conformance" / "go" / "nodeconformance" / "node_test.go",
+            ROOT / "conformance" / "vectors" / "models.json",
+        ):
+            require(required_file.exists(), f"stable gate: missing executable artifact {required_file}", errors)
     return errors
 
 
@@ -624,12 +815,33 @@ def normative_builders(extracted: list[dict[str, Any]]) -> list[dict[str, Any]]:
         "qsrPercentages",
         "minAmounts.map(base-10 string)",
     ]
+
+    for builder_id in (
+        "builder.pillar.depositQsr",
+        "builder.sentinel.depositQsr",
+    ):
+        builder = by_id[builder_id]
+        builder["referenceDivergence"] = {
+            "referenceTokenStandard": builder["tokenStandard"],
+            "reason": "v1.0.5 sends ZNN; go-zenon requires QSR for DepositQsr and the canonical Dart and Go SDKs send QSR.",
+        }
+        builder["tokenStandard"] = "QSR_ZTS"
+
+    cancel_fuse = by_id["builder.plasma.cancel"]
+    cancel_fuse["referenceDivergence"] = {
+        "referenceTokenStandard": cancel_fuse["tokenStandard"],
+        "reason": "v1.0.5 sends QSR; the canonical Dart and Go SDKs use ZNN for the zero-amount CancelFuse call.",
+    }
+    cancel_fuse["tokenStandard"] = "ZNN_ZTS"
     return builders
 
 
 def normative_models(extracted: dict[str, Any]) -> dict[str, Any]:
     """Apply canonical node wire encodings and precision corrections."""
     result = json.loads(json.dumps(extracted))
+    result["models"] = [
+        model for model in result["models"] if model["name"] != "ExtraData"
+    ]
     by_name = {model["name"]: model for model in result["models"]}
 
     def field(model_name: str, field_name: str) -> dict[str, Any]:
@@ -671,8 +883,51 @@ def normative_models(extracted: dict[str, Any]) -> dict[str, Any]:
         target["sourceType"] = "bigint"
         target["wire"].update(type="decimal-string", encoding="base-10")
 
+    fusion = by_name["FusionEntry"]
+    fusion["referenceDivergence"] = {
+        "fields": ["isRevocable"],
+        "reason": "v1.0.5 expects isRevocable, but go-zenon never emits that field; the canonical Dart SDK also leaves it absent from JSON.",
+    }
+    fusion["fields"] = [
+        item for item in fusion["fields"] if item["name"] != "isRevocable"
+    ]
+    fusion["wireConstructor"] = [
+        item for item in fusion["wireConstructor"]
+        if item["name"] != "isRevocable"
+    ]
+    fusion["observedJsonPaths"] = [
+        item for item in fusion["observedJsonPaths"] if item != "isRevocable"
+    ]
+
+    time_challenge = by_name["TimeChallengeInfo"]
+    time_challenge["referenceDivergence"] = {
+        "fields": ["methodName", "paramsHash", "challengeStartHeight"],
+        "reason": "go-zenon uses exported struct field names without JSON tags, so the wire keys are MethodName, ParamsHash, and ChallengeStartHeight; the canonical Dart SDK matches them.",
+    }
+    challenge_keys = {
+        "methodName": "MethodName",
+        "paramsHash": "ParamsHash",
+        "challengeStartHeight": "ChallengeStartHeight",
+    }
+    for item in time_challenge["fields"]:
+        item["wire"]["key"] = challenge_keys[item["name"]]
+    for item in time_challenge["wireConstructor"]:
+        item["wirePath"] = challenge_keys[item["name"]]
+    time_challenge["observedJsonPaths"] = sorted(challenge_keys.values())
+
+    accelerator = by_name["AcceleratorProject"]
+    field("AcceleratorProject", "statusInt")["wire"]["key"] = "status"
+    field("AcceleratorProject", "voteBreakdown")["wire"]["key"] = "votes"
+    accelerator["wireNotes"] = (
+        "Project exposes status and votes directly; Phase nests its phase fields "
+        "under phase and exposes votes beside that object."
+    )
+
     by_name["SwapAssetList"]["wireRoot"] = "object-map"
     by_name["SwapLegacyPillarList"]["wireRoot"] = "array"
+    by_name["SwapAssetEntry"]["observedJsonPaths"] = [
+        "keyIdHash", "qsr", "znn"
+    ]
     return result
 
 
@@ -714,6 +969,10 @@ def normalized_rpc_methods(extracted_rpc: list[dict[str, Any]]) -> list[dict[str
     }
     methods: list[dict[str, Any]] = []
     for item in extracted_rpc:
+        # This convenience endpoint exists only in the pinned TypeScript SDK.
+        # It is absent from the canonical node and both independent SDKs.
+        if item["wireMethod"] == "stats.extraData":
+            continue
         params: list[dict[str, Any]] = []
         for param in item["params"]:
             source_type = param.get("sourceType", "any")
@@ -746,12 +1005,6 @@ def normalized_rpc_methods(extracted_rpc: list[dict[str, Any]]) -> list[dict[str
                 "type": "null",
                 "nullable": True,
                 "sdkReturn": "published AccountBlockTemplate input"
-            }
-        elif wire_method == "stats.extraData":
-            result = {
-                "type": "json-string",
-                "nullable": False,
-                "sdkReturn": "ExtraData"
             }
         methods.append({
             "id": f"rpc.{wire_method}",

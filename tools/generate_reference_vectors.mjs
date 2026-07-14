@@ -146,6 +146,13 @@ for (const builder of builderSpec.builders) {
   if (builder.id === "builder.accelerator.createProject") {
     normalized.amount = "100000000";
   }
+  if (builder.id === "builder.pillar.depositQsr" ||
+      builder.id === "builder.sentinel.depositQsr") {
+    normalized.tokenStandard = sdk.QSR_ZTS.toString();
+  }
+  if (builder.id === "builder.plasma.cancel") {
+    normalized.tokenStandard = sdk.ZNN_ZTS.toString();
+  }
   cases.push({
     id: builder.id,
     operation: "embedded.build",

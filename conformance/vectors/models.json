@@ -1,0 +1,1489 @@
+{
+  "format": "znn-sdk-vectors/1",
+  "group": "models",
+  "provenance": {
+    "generator": "tools/generate_model_vectors.py",
+    "modelSpec": "spec/models.json",
+    "rule": "One fixture per model containing every observed JSON path, or every declared wire field when no observation inventory exists."
+  },
+  "cases": [
+    {
+      "id": "model.wire.AcceleratorProject",
+      "operation": "model.wire",
+      "input": {
+        "model": "AcceleratorProject",
+        "json": {
+          "creationTimestamp": 1,
+          "description": "fixture",
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "name": "fixture",
+          "qsrFundsNeeded": "1",
+          "status": 1,
+          "url": "fixture",
+          "votes": {},
+          "znnFundsNeeded": "1"
+        }
+      },
+      "expected": {
+        "creationTimestamp": 1,
+        "description": "fixture",
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "name": "fixture",
+        "qsrFundsNeeded": "1",
+        "status": 1,
+        "url": "fixture",
+        "votes": {},
+        "znnFundsNeeded": "1"
+      }
+    },
+    {
+      "id": "model.wire.AccountBlock",
+      "operation": "model.wire",
+      "input": {
+        "model": "AccountBlock",
+        "json": {
+          "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "amount": "1",
+          "basePlasma": 1,
+          "blockType": 1,
+          "chainIdentifier": 1,
+          "changesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "confirmationDetail": {},
+          "data": "",
+          "descendantBlocks": [],
+          "difficulty": 1,
+          "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "fusedPlasma": 1,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "height": 1,
+          "momentumAcknowledged": {},
+          "nonce": "fixture",
+          "pairedAccountBlock": {},
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "publicKey": "",
+          "signature": "",
+          "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "token": {},
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+          "usedPlasma": 1,
+          "version": 1
+        }
+      },
+      "expected": {
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "amount": "1",
+        "basePlasma": 1,
+        "blockType": 1,
+        "chainIdentifier": 1,
+        "changesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "confirmationDetail": {},
+        "data": "",
+        "descendantBlocks": [],
+        "difficulty": 1,
+        "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "fusedPlasma": 1,
+        "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "height": 1,
+        "momentumAcknowledged": {},
+        "nonce": "fixture",
+        "pairedAccountBlock": {},
+        "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "publicKey": "",
+        "signature": "",
+        "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "token": {},
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+        "usedPlasma": 1,
+        "version": 1
+      }
+    },
+    {
+      "id": "model.wire.AccountBlockConfirmationDetail",
+      "operation": "model.wire",
+      "input": {
+        "model": "AccountBlockConfirmationDetail",
+        "json": {
+          "momentumHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "momentumHeight": 1,
+          "momentumTimestamp": 1,
+          "numConfirmations": 1
+        }
+      },
+      "expected": {
+        "momentumHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "momentumHeight": 1,
+        "momentumTimestamp": 1,
+        "numConfirmations": 1
+      }
+    },
+    {
+      "id": "model.wire.AccountBlockList",
+      "operation": "model.wire",
+      "input": {
+        "model": "AccountBlockList",
+        "json": {
+          "count": 1,
+          "list": [],
+          "more": true
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": [],
+        "more": true
+      }
+    },
+    {
+      "id": "model.wire.AccountBlockTemplate",
+      "operation": "model.wire",
+      "input": {
+        "model": "AccountBlockTemplate",
+        "json": {
+          "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "amount": "1",
+          "blockType": 1,
+          "chainIdentifier": 1,
+          "data": "",
+          "difficulty": 1,
+          "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "fusedPlasma": 1,
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "height": 1,
+          "momentumAcknowledged": {},
+          "nonce": "fixture",
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "publicKey": "",
+          "signature": "",
+          "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+          "version": 1
+        }
+      },
+      "expected": {
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "amount": "1",
+        "blockType": 1,
+        "chainIdentifier": 1,
+        "data": "",
+        "difficulty": 1,
+        "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "fusedPlasma": 1,
+        "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "height": 1,
+        "momentumAcknowledged": {},
+        "nonce": "fixture",
+        "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "publicKey": "",
+        "signature": "",
+        "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+        "version": 1
+      }
+    },
+    {
+      "id": "model.wire.AccountHeader",
+      "operation": "model.wire",
+      "input": {
+        "model": "AccountHeader",
+        "json": {
+          "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "height": 1
+        }
+      },
+      "expected": {
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "height": 1
+      }
+    },
+    {
+      "id": "model.wire.AccountInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "AccountInfo",
+        "json": {
+          "accountHeight": 1,
+          "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "balanceInfoMap": {}
+        }
+      },
+      "expected": {
+        "accountHeight": 1,
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "balanceInfoMap": {}
+      }
+    },
+    {
+      "id": "model.wire.Address",
+      "operation": "model.wire",
+      "input": {
+        "model": "Address",
+        "json": {
+          "core": "fixture",
+          "hrp": "fixture"
+        }
+      },
+      "expected": {
+        "core": "fixture",
+        "hrp": "fixture"
+      }
+    },
+    {
+      "id": "model.wire.BalanceInfoListItem",
+      "operation": "model.wire",
+      "input": {
+        "model": "BalanceInfoListItem",
+        "json": {
+          "balance": "1",
+          "token": {}
+        }
+      },
+      "expected": {
+        "balance": "1",
+        "token": {}
+      }
+    },
+    {
+      "id": "model.wire.BridgeInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "BridgeInfo",
+        "json": {
+          "administrator": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "allowKeyGen": true,
+          "compressedTssECDSAPubKey": "fixture",
+          "decompressedTssECDSAPubKey": "fixture",
+          "halted": true,
+          "metadata": "fixture",
+          "tssNonce": 1,
+          "unhaltDurationInMomentums": 1,
+          "unhaltedAt": 1
+        }
+      },
+      "expected": {
+        "administrator": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "allowKeyGen": true,
+        "compressedTssECDSAPubKey": "fixture",
+        "decompressedTssECDSAPubKey": "fixture",
+        "halted": true,
+        "metadata": "fixture",
+        "tssNonce": 1,
+        "unhaltDurationInMomentums": 1,
+        "unhaltedAt": 1
+      }
+    },
+    {
+      "id": "model.wire.BridgeNetworkInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "BridgeNetworkInfo",
+        "json": {
+          "chainId": 1,
+          "contractAddress": "fixture",
+          "metadata": "fixture",
+          "name": "fixture",
+          "networkClass": 1,
+          "tokenPairs": []
+        }
+      },
+      "expected": {
+        "chainId": 1,
+        "contractAddress": "fixture",
+        "metadata": "fixture",
+        "name": "fixture",
+        "networkClass": 1,
+        "tokenPairs": []
+      }
+    },
+    {
+      "id": "model.wire.BridgeNetworkInfoList",
+      "operation": "model.wire",
+      "input": {
+        "model": "BridgeNetworkInfoList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.DelegationInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "DelegationInfo",
+        "json": {
+          "name": "fixture",
+          "status": 1,
+          "weight": "1"
+        }
+      },
+      "expected": {
+        "name": "fixture",
+        "status": 1,
+        "weight": "1"
+      }
+    },
+    {
+      "id": "model.wire.DetailedMomentum",
+      "operation": "model.wire",
+      "input": {
+        "model": "DetailedMomentum",
+        "json": {
+          "blocks": [],
+          "momentum": {}
+        }
+      },
+      "expected": {
+        "blocks": [],
+        "momentum": {}
+      }
+    },
+    {
+      "id": "model.wire.DetailedMomentumList",
+      "operation": "model.wire",
+      "input": {
+        "model": "DetailedMomentumList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.FusionEntry",
+      "operation": "model.wire",
+      "input": {
+        "model": "FusionEntry",
+        "json": {
+          "beneficiary": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "expirationHeight": 1,
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "qsrAmount": "1"
+        }
+      },
+      "expected": {
+        "beneficiary": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "expirationHeight": 1,
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "qsrAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.FusionEntryList",
+      "operation": "model.wire",
+      "input": {
+        "model": "FusionEntryList",
+        "json": {
+          "count": 1,
+          "list": [],
+          "qsrAmount": "1"
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": [],
+        "qsrAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.GetRequiredPowParam",
+      "operation": "model.wire",
+      "input": {
+        "model": "GetRequiredPowParam",
+        "json": {
+          "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "blockType": 1,
+          "data": "",
+          "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        }
+      },
+      "expected": {
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "blockType": 1,
+        "data": "",
+        "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+      }
+    },
+    {
+      "id": "model.wire.GetRequiredPowResponse",
+      "operation": "model.wire",
+      "input": {
+        "model": "GetRequiredPowResponse",
+        "json": {
+          "availablePlasma": 1,
+          "basePlasma": 1,
+          "requiredDifficulty": 1
+        }
+      },
+      "expected": {
+        "availablePlasma": 1,
+        "basePlasma": 1,
+        "requiredDifficulty": 1
+      }
+    },
+    {
+      "id": "model.wire.Hash",
+      "operation": "model.wire",
+      "input": {
+        "model": "Hash",
+        "json": {
+          "core": "fixture"
+        }
+      },
+      "expected": {
+        "core": "fixture"
+      }
+    },
+    {
+      "id": "model.wire.HashHeight",
+      "operation": "model.wire",
+      "input": {
+        "model": "HashHeight",
+        "json": {
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "height": 1
+        }
+      },
+      "expected": {
+        "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "height": 1
+      }
+    },
+    {
+      "id": "model.wire.HtlcInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "HtlcInfo",
+        "json": {
+          "amount": "1",
+          "expirationTime": 1,
+          "hashLock": "",
+          "hashLocked": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "hashType": 1,
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "keyMaxSize": 1,
+          "timeLocked": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y"
+        }
+      },
+      "expected": {
+        "amount": "1",
+        "expirationTime": 1,
+        "hashLock": "",
+        "hashLocked": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "hashType": 1,
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "keyMaxSize": 1,
+        "timeLocked": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y"
+      }
+    },
+    {
+      "id": "model.wire.LiquidityInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "LiquidityInfo",
+        "json": {
+          "administrator": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "isHalted": true,
+          "qsrReward": "1",
+          "tokenTuples": [],
+          "znnReward": "1"
+        }
+      },
+      "expected": {
+        "administrator": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "isHalted": true,
+        "qsrReward": "1",
+        "tokenTuples": [],
+        "znnReward": "1"
+      }
+    },
+    {
+      "id": "model.wire.LiquidityStakeEntry",
+      "operation": "model.wire",
+      "input": {
+        "model": "LiquidityStakeEntry",
+        "json": {
+          "amount": "1",
+          "expirationTime": 1,
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "revokeTime": 1,
+          "stakeAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "startTime": 1,
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+          "weightedAmount": "1"
+        }
+      },
+      "expected": {
+        "amount": "1",
+        "expirationTime": 1,
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "revokeTime": 1,
+        "stakeAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "startTime": 1,
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+        "weightedAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.LiquidityStakeList",
+      "operation": "model.wire",
+      "input": {
+        "model": "LiquidityStakeList",
+        "json": {
+          "count": 1,
+          "list": [],
+          "totalAmount": "1",
+          "totalWeightedAmount": "1"
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": [],
+        "totalAmount": "1",
+        "totalWeightedAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.Model",
+      "operation": "model.wire",
+      "input": {
+        "model": "Model",
+        "json": {}
+      },
+      "expected": {}
+    },
+    {
+      "id": "model.wire.Momentum",
+      "operation": "model.wire",
+      "input": {
+        "model": "Momentum",
+        "json": {
+          "chainIdentifier": 1,
+          "changesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "content": [],
+          "data": "",
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "height": 1,
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "producer": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "publicKey": "",
+          "signature": "",
+          "timestamp": 1,
+          "version": 1
+        }
+      },
+      "expected": {
+        "chainIdentifier": 1,
+        "changesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "content": [],
+        "data": "",
+        "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "height": 1,
+        "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "producer": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "publicKey": "",
+        "signature": "",
+        "timestamp": 1,
+        "version": 1
+      }
+    },
+    {
+      "id": "model.wire.MomentumList",
+      "operation": "model.wire",
+      "input": {
+        "model": "MomentumList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.NetworkInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "NetworkInfo",
+        "json": {
+          "numPeers": 1,
+          "peers": [],
+          "self": {}
+        }
+      },
+      "expected": {
+        "numPeers": 1,
+        "peers": [],
+        "self": {}
+      }
+    },
+    {
+      "id": "model.wire.OrchestratorInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "OrchestratorInfo",
+        "json": {
+          "allowKeyGenHeight": 1,
+          "confirmationsToFinality": 1,
+          "estimatedMomentumTime": 1,
+          "keyGenThreshold": 1,
+          "windowSize": 1
+        }
+      },
+      "expected": {
+        "allowKeyGenHeight": 1,
+        "confirmationsToFinality": 1,
+        "estimatedMomentumTime": 1,
+        "keyGenThreshold": 1,
+        "windowSize": 1
+      }
+    },
+    {
+      "id": "model.wire.OsInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "OsInfo",
+        "json": {
+          "kernelVersion": "fixture",
+          "memoryFree": 1,
+          "memoryTotal": 1,
+          "numCPU": 1,
+          "numGoroutine": 1,
+          "os": "fixture",
+          "platform": "fixture",
+          "platformFamily": "fixture",
+          "platformVersion": "fixture"
+        }
+      },
+      "expected": {
+        "kernelVersion": "fixture",
+        "memoryFree": 1,
+        "memoryTotal": 1,
+        "numCPU": 1,
+        "numGoroutine": 1,
+        "os": "fixture",
+        "platform": "fixture",
+        "platformFamily": "fixture",
+        "platformVersion": "fixture"
+      }
+    },
+    {
+      "id": "model.wire.Peer",
+      "operation": "model.wire",
+      "input": {
+        "model": "Peer",
+        "json": {
+          "ip": "fixture",
+          "publicKey": "fixture"
+        }
+      },
+      "expected": {
+        "ip": "fixture",
+        "publicKey": "fixture"
+      }
+    },
+    {
+      "id": "model.wire.Phase",
+      "operation": "model.wire",
+      "input": {
+        "model": "Phase",
+        "json": {
+          "phase": {
+            "acceptedTimestamp": 1,
+            "creationTimestamp": 1,
+            "description": "fixture",
+            "id": "0000000000000000000000000000000000000000000000000000000000000000",
+            "name": "fixture",
+            "projectID": "0000000000000000000000000000000000000000000000000000000000000000",
+            "qsrFundsNeeded": "1",
+            "status": 1,
+            "url": "fixture",
+            "znnFundsNeeded": "1"
+          },
+          "votes": {}
+        }
+      },
+      "expected": {
+        "phase": {
+          "acceptedTimestamp": 1,
+          "creationTimestamp": 1,
+          "description": "fixture",
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "name": "fixture",
+          "projectID": "0000000000000000000000000000000000000000000000000000000000000000",
+          "qsrFundsNeeded": "1",
+          "status": 1,
+          "url": "fixture",
+          "znnFundsNeeded": "1"
+        },
+        "votes": {}
+      }
+    },
+    {
+      "id": "model.wire.PillarEpochHistory",
+      "operation": "model.wire",
+      "input": {
+        "model": "PillarEpochHistory",
+        "json": {
+          "epoch": 1,
+          "expectedBlockNum": 1,
+          "giveBlockRewardPercentage": 1,
+          "giveDelegateRewardPercentage": 1,
+          "name": "fixture",
+          "producedBlockNum": 1,
+          "weight": "1"
+        }
+      },
+      "expected": {
+        "epoch": 1,
+        "expectedBlockNum": 1,
+        "giveBlockRewardPercentage": 1,
+        "giveDelegateRewardPercentage": 1,
+        "name": "fixture",
+        "producedBlockNum": 1,
+        "weight": "1"
+      }
+    },
+    {
+      "id": "model.wire.PillarEpochHistoryList",
+      "operation": "model.wire",
+      "input": {
+        "model": "PillarEpochHistoryList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.PillarEpochStats",
+      "operation": "model.wire",
+      "input": {
+        "model": "PillarEpochStats",
+        "json": {
+          "expectedMomentums": 1,
+          "producedMomentums": 1
+        }
+      },
+      "expected": {
+        "expectedMomentums": 1,
+        "producedMomentums": 1
+      }
+    },
+    {
+      "id": "model.wire.PillarInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "PillarInfo",
+        "json": {
+          "currentStats": {},
+          "giveDelegateRewardPercentage": 1,
+          "giveMomentumRewardPercentage": 1,
+          "isRevocable": true,
+          "name": "fixture",
+          "ownerAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "producerAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "rank": 1,
+          "revokeCooldown": 1,
+          "revokeTimestamp": 1,
+          "type": 1,
+          "weight": "1",
+          "withdrawAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        }
+      },
+      "expected": {
+        "currentStats": {},
+        "giveDelegateRewardPercentage": 1,
+        "giveMomentumRewardPercentage": 1,
+        "isRevocable": true,
+        "name": "fixture",
+        "ownerAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "producerAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "rank": 1,
+        "revokeCooldown": 1,
+        "revokeTimestamp": 1,
+        "type": 1,
+        "weight": "1",
+        "withdrawAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+      }
+    },
+    {
+      "id": "model.wire.PillarInfoList",
+      "operation": "model.wire",
+      "input": {
+        "model": "PillarInfoList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.PillarVote",
+      "operation": "model.wire",
+      "input": {
+        "model": "PillarVote",
+        "json": {
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "name": "fixture",
+          "vote": 1
+        }
+      },
+      "expected": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "name": "fixture",
+        "vote": 1
+      }
+    },
+    {
+      "id": "model.wire.PlasmaInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "PlasmaInfo",
+        "json": {
+          "currentPlasma": 1,
+          "maxPlasma": 1,
+          "qsrAmount": "1"
+        }
+      },
+      "expected": {
+        "currentPlasma": 1,
+        "maxPlasma": 1,
+        "qsrAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.ProcessInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "ProcessInfo",
+        "json": {
+          "commit": "fixture",
+          "version": "fixture"
+        }
+      },
+      "expected": {
+        "commit": "fixture",
+        "version": "fixture"
+      }
+    },
+    {
+      "id": "model.wire.Project",
+      "operation": "model.wire",
+      "input": {
+        "model": "Project",
+        "json": {
+          "creationTimestamp": 1,
+          "description": "fixture",
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "lastUpdateTimestamp": 1,
+          "name": "fixture",
+          "owner": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "phaseIds": [],
+          "phases": [],
+          "qsrFundsNeeded": "1",
+          "status": 1,
+          "url": "fixture",
+          "votes": {},
+          "znnFundsNeeded": "1"
+        }
+      },
+      "expected": {
+        "creationTimestamp": 1,
+        "description": "fixture",
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "lastUpdateTimestamp": 1,
+        "name": "fixture",
+        "owner": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "phaseIds": [],
+        "phases": [],
+        "qsrFundsNeeded": "1",
+        "status": 1,
+        "url": "fixture",
+        "votes": {},
+        "znnFundsNeeded": "1"
+      }
+    },
+    {
+      "id": "model.wire.ProjectList",
+      "operation": "model.wire",
+      "input": {
+        "model": "ProjectList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.RewardDeposit",
+      "operation": "model.wire",
+      "input": {
+        "model": "RewardDeposit",
+        "json": {
+          "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "qsrAmount": "1",
+          "znnAmount": "1"
+        }
+      },
+      "expected": {
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "qsrAmount": "1",
+        "znnAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.RewardHistoryEntry",
+      "operation": "model.wire",
+      "input": {
+        "model": "RewardHistoryEntry",
+        "json": {
+          "epoch": 1,
+          "qsrAmount": "1",
+          "znnAmount": "1"
+        }
+      },
+      "expected": {
+        "epoch": 1,
+        "qsrAmount": "1",
+        "znnAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.RewardHistoryList",
+      "operation": "model.wire",
+      "input": {
+        "model": "RewardHistoryList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.SecurityInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "SecurityInfo",
+        "json": {
+          "administratorDelay": 1,
+          "guardians": [],
+          "guardiansVotes": [],
+          "softDelay": 1
+        }
+      },
+      "expected": {
+        "administratorDelay": 1,
+        "guardians": [],
+        "guardiansVotes": [],
+        "softDelay": 1
+      }
+    },
+    {
+      "id": "model.wire.SentinelInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "SentinelInfo",
+        "json": {
+          "active": true,
+          "isRevocable": true,
+          "owner": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "registrationTimestamp": 1,
+          "revokeCooldown": 1
+        }
+      },
+      "expected": {
+        "active": true,
+        "isRevocable": true,
+        "owner": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "registrationTimestamp": 1,
+        "revokeCooldown": 1
+      }
+    },
+    {
+      "id": "model.wire.SentinelInfoList",
+      "operation": "model.wire",
+      "input": {
+        "model": "SentinelInfoList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.Spork",
+      "operation": "model.wire",
+      "input": {
+        "model": "Spork",
+        "json": {
+          "activated": true,
+          "description": "fixture",
+          "enforcementHeight": 1,
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "name": "fixture"
+        }
+      },
+      "expected": {
+        "activated": true,
+        "description": "fixture",
+        "enforcementHeight": 1,
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "name": "fixture"
+      }
+    },
+    {
+      "id": "model.wire.SporkList",
+      "operation": "model.wire",
+      "input": {
+        "model": "SporkList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.StakeEntry",
+      "operation": "model.wire",
+      "input": {
+        "model": "StakeEntry",
+        "json": {
+          "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "amount": "1",
+          "expirationTimestamp": 1,
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "startTimestamp": 1,
+          "weightedAmount": "1"
+        }
+      },
+      "expected": {
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "amount": "1",
+        "expirationTimestamp": 1,
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "startTimestamp": 1,
+        "weightedAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.StakeList",
+      "operation": "model.wire",
+      "input": {
+        "model": "StakeList",
+        "json": {
+          "count": 1,
+          "list": [],
+          "totalAmount": "1",
+          "totalWeightedAmount": "1"
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": [],
+        "totalAmount": "1",
+        "totalWeightedAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.SwapAssetEntry",
+      "operation": "model.wire",
+      "input": {
+        "model": "SwapAssetEntry",
+        "json": {
+          "keyIdHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "qsr": "1",
+          "znn": "1"
+        }
+      },
+      "expected": {
+        "keyIdHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "qsr": "1",
+        "znn": "1"
+      }
+    },
+    {
+      "id": "model.wire.SwapAssetList",
+      "operation": "model.wire",
+      "input": {
+        "model": "SwapAssetList",
+        "json": {
+          "list": {}
+        }
+      },
+      "expected": {
+        "list": {}
+      }
+    },
+    {
+      "id": "model.wire.SwapLegacyPillarEntry",
+      "operation": "model.wire",
+      "input": {
+        "model": "SwapLegacyPillarEntry",
+        "json": {
+          "keyIdHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "numPillars": 1
+        }
+      },
+      "expected": {
+        "keyIdHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "numPillars": 1
+      }
+    },
+    {
+      "id": "model.wire.SwapLegacyPillarList",
+      "operation": "model.wire",
+      "input": {
+        "model": "SwapLegacyPillarList",
+        "json": []
+      },
+      "expected": []
+    },
+    {
+      "id": "model.wire.SyncInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "SyncInfo",
+        "json": {
+          "currentHeight": 1,
+          "state": {},
+          "targetHeight": 1
+        }
+      },
+      "expected": {
+        "currentHeight": 1,
+        "state": {},
+        "targetHeight": 1
+      }
+    },
+    {
+      "id": "model.wire.TimeChallengeInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "TimeChallengeInfo",
+        "json": {
+          "ChallengeStartHeight": 1,
+          "MethodName": "fixture",
+          "ParamsHash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "expected": {
+        "ChallengeStartHeight": 1,
+        "MethodName": "fixture",
+        "ParamsHash": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "model.wire.TimeChallengesList",
+      "operation": "model.wire",
+      "input": {
+        "model": "TimeChallengesList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.Token",
+      "operation": "model.wire",
+      "input": {
+        "model": "Token",
+        "json": {
+          "decimals": 1,
+          "domain": "fixture",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true,
+          "maxSupply": "1",
+          "name": "fixture",
+          "owner": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "symbol": "fixture",
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+          "totalSupply": "1"
+        }
+      },
+      "expected": {
+        "decimals": 1,
+        "domain": "fixture",
+        "isBurnable": true,
+        "isMintable": true,
+        "isUtility": true,
+        "maxSupply": "1",
+        "name": "fixture",
+        "owner": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "symbol": "fixture",
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+        "totalSupply": "1"
+      }
+    },
+    {
+      "id": "model.wire.TokenList",
+      "operation": "model.wire",
+      "input": {
+        "model": "TokenList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.TokenPair",
+      "operation": "model.wire",
+      "input": {
+        "model": "TokenPair",
+        "json": {
+          "bridgeable": true,
+          "feePercentage": 1,
+          "metadata": "fixture",
+          "minAmount": "1",
+          "owned": true,
+          "redeemDelay": 1,
+          "redeemable": true,
+          "tokenAddress": "fixture",
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y"
+        }
+      },
+      "expected": {
+        "bridgeable": true,
+        "feePercentage": 1,
+        "metadata": "fixture",
+        "minAmount": "1",
+        "owned": true,
+        "redeemDelay": 1,
+        "redeemable": true,
+        "tokenAddress": "fixture",
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y"
+      }
+    },
+    {
+      "id": "model.wire.TokenStandard",
+      "operation": "model.wire",
+      "input": {
+        "model": "TokenStandard",
+        "json": {
+          "core": "fixture"
+        }
+      },
+      "expected": {
+        "core": "fixture"
+      }
+    },
+    {
+      "id": "model.wire.TokenTuple",
+      "operation": "model.wire",
+      "input": {
+        "model": "TokenTuple",
+        "json": {
+          "minAmount": "1",
+          "qsrPercentage": 1,
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+          "znnPercentage": 1
+        }
+      },
+      "expected": {
+        "minAmount": "1",
+        "qsrPercentage": 1,
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+        "znnPercentage": 1
+      }
+    },
+    {
+      "id": "model.wire.UncollectedReward",
+      "operation": "model.wire",
+      "input": {
+        "model": "UncollectedReward",
+        "json": {
+          "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "qsrAmount": "1",
+          "znnAmount": "1"
+        }
+      },
+      "expected": {
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "qsrAmount": "1",
+        "znnAmount": "1"
+      }
+    },
+    {
+      "id": "model.wire.UnwrapTokenRequest",
+      "operation": "model.wire",
+      "input": {
+        "model": "UnwrapTokenRequest",
+        "json": {
+          "amount": "1",
+          "chainId": 1,
+          "logIndex": 1,
+          "networkClass": 1,
+          "redeemableIn": 1,
+          "redeemed": 1,
+          "registrationMomentumHeight": 1,
+          "revoked": 1,
+          "signature": "fixture",
+          "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "tokenAddress": "fixture",
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+          "transactionHash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "expected": {
+        "amount": "1",
+        "chainId": 1,
+        "logIndex": 1,
+        "networkClass": 1,
+        "redeemableIn": 1,
+        "redeemed": 1,
+        "registrationMomentumHeight": 1,
+        "revoked": 1,
+        "signature": "fixture",
+        "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+        "tokenAddress": "fixture",
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+        "transactionHash": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "model.wire.UnwrapTokenRequestList",
+      "operation": "model.wire",
+      "input": {
+        "model": "UnwrapTokenRequestList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.VoteBreakdown",
+      "operation": "model.wire",
+      "input": {
+        "model": "VoteBreakdown",
+        "json": {
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "no": 1,
+          "total": 1,
+          "yes": 1
+        }
+      },
+      "expected": {
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "no": 1,
+        "total": 1,
+        "yes": 1
+      }
+    },
+    {
+      "id": "model.wire.WrapTokenRequest",
+      "operation": "model.wire",
+      "input": {
+        "model": "WrapTokenRequest",
+        "json": {
+          "amount": "1",
+          "chainId": 1,
+          "confirmationsToFinality": 1,
+          "creationMomentumHeight": 1,
+          "fee": "1",
+          "id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "networkClass": 1,
+          "signature": "fixture",
+          "toAddress": "fixture",
+          "tokenAddress": "fixture",
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y"
+        }
+      },
+      "expected": {
+        "amount": "1",
+        "chainId": 1,
+        "confirmationsToFinality": 1,
+        "creationMomentumHeight": 1,
+        "fee": "1",
+        "id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "networkClass": 1,
+        "signature": "fixture",
+        "toAddress": "fixture",
+        "tokenAddress": "fixture",
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y"
+      }
+    },
+    {
+      "id": "model.wire.WrapTokenRequestList",
+      "operation": "model.wire",
+      "input": {
+        "model": "WrapTokenRequestList",
+        "json": {
+          "count": 1,
+          "list": []
+        }
+      },
+      "expected": {
+        "count": 1,
+        "list": []
+      }
+    },
+    {
+      "id": "model.wire.ZtsFeesInfo",
+      "operation": "model.wire",
+      "input": {
+        "model": "ZtsFeesInfo",
+        "json": {
+          "accumulatedFee": "1",
+          "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y"
+        }
+      },
+      "expected": {
+        "accumulatedFee": "1",
+        "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y"
+      }
+    }
+  ]
+}

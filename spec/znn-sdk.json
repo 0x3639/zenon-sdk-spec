@@ -22,6 +22,8 @@
     "spec/protocol.json",
     "spec/api-surface.json",
     "spec/reference-divergences.json",
+    "spec/profiles.json",
+    "spec/provenance.json",
     "conformance/vectors/*.json"
   ],
   "conformance": {
@@ -181,7 +183,8 @@
       "coreBytes": 20,
       "encoding": "bech32",
       "hrp": "z",
-      "publicKeyDerivation": "0x00 || SHA3-256(ed25519_public_key)[0:19]"
+      "publicKeyDerivation": "0x00 || SHA3-256(ed25519_public_key)[0:19]",
+      "validation": "Reject a wrong HRP, invalid checksum, non-canonical encoding, or any core length other than 20 bytes."
     },
     "Hash": {
       "coreBytes": 32,
@@ -194,7 +197,8 @@
       "hrp": "zts"
     },
     "HashHeight": {
-      "bytes": "Hash core bytes followed by height as unsigned 64-bit big-endian"
+      "bytes": "Hash core bytes followed by height as unsigned 64-bit big-endian",
+      "validation": "Reject heights below 0 or above 18446744073709551615; do not truncate or wrap."
     }
   },
   "constants": {
@@ -259,10 +263,18 @@
       "int8..int256",
       "uint8..uint256",
       "array",
-      "tuple",
       "hash",
       "tokenStandard"
-    ]
+    ],
+    "validation": {
+      "arity": "Function encoding MUST receive exactly one value per declared input.",
+      "integerWidths": "intN and uintN use N in 8, 16, 24, ..., 256; other widths are rejected.",
+      "fixedBytes": "bytesN requires exactly N input bytes for every N from 1 through 32.",
+      "unsignedIntegers": "uintN accepts only 0 through 2^N - 1 and rejects all other values.",
+      "signedIntegers": "intN accepts only -2^(N-1) through 2^(N-1) - 1, encodes two's-complement, and decodes back to a signed value.",
+      "boolean": "Encode only boolean values; decode only canonical words 0 and 1 and reject other values.",
+      "arrays": "Validate declared fixed lengths and recursively validate every element. The canonical node ABI accepts one-dimensional fixed or dynamic arrays; tuple and multi-dimensional array syntax are not part of the protocol profile."
+    }
   },
   "wallet": {
     "mnemonic": "BIP39 English",

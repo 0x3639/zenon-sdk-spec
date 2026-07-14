@@ -50,6 +50,35 @@
         "method": "ledger.getFrontierMomentum",
         "parameters": []
       }
+    },
+    {
+      "id": "transport.publish.success-null",
+      "operation": "transport.publish-null",
+      "input": {
+        "id": 10,
+        "method": "ledger.publishRawTransaction",
+        "params": [{}]
+      },
+      "expected": null
+    },
+    {
+      "id": "transport.pagination.page-size-error",
+      "operation": "transport.pagination-error",
+      "input": {
+        "id": 11,
+        "method": "ledger.getAccountBlocksByPage",
+        "params": ["z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f", 0, 1025]
+      },
+      "expected": {"code": -32000, "message": "page-size parameter is too big"}
+    },
+    {
+      "id": "transport.websocket.reconnect",
+      "operation": "transport.reconnect",
+      "input": {
+        "method": "ledger.subscribe",
+        "params": ["accountBlocksByAddress", "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"]
+      },
+      "expected": {"subscription": "sub-1", "updateHeight": 42}
     }
   ]
 }

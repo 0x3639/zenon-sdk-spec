@@ -1326,11 +1326,15 @@
         }
       ],
       "addressConstant": "PILLAR_ADDRESS",
-      "tokenStandard": "ZNN_ZTS",
+      "tokenStandard": "QSR_ZTS",
       "amount": "amount",
       "abiFunction": "DepositQsr",
       "abiArguments": [],
-      "source": "src/api/embedded/pillar.ts"
+      "source": "src/api/embedded/pillar.ts",
+      "referenceDivergence": {
+        "referenceTokenStandard": "ZNN_ZTS",
+        "reason": "v1.0.5 sends ZNN; go-zenon requires QSR for DepositQsr and the canonical Dart and Go SDKs send QSR."
+      }
     },
     {
       "id": "builder.pillar.register",
@@ -1545,13 +1549,17 @@
         }
       ],
       "addressConstant": "PLASMA_ADDRESS",
-      "tokenStandard": "QSR_ZTS",
+      "tokenStandard": "ZNN_ZTS",
       "amount": "0n",
       "abiFunction": "CancelFuse",
       "abiArguments": [
         "id.getBytes()"
       ],
-      "source": "src/api/embedded/plasma.ts"
+      "source": "src/api/embedded/plasma.ts",
+      "referenceDivergence": {
+        "referenceTokenStandard": "QSR_ZTS",
+        "reason": "v1.0.5 sends QSR; the canonical Dart and Go SDKs use ZNN for the zero-amount CancelFuse call."
+      }
     },
     {
       "id": "builder.plasma.fuse",
@@ -1605,11 +1613,15 @@
         }
       ],
       "addressConstant": "SENTINEL_ADDRESS",
-      "tokenStandard": "ZNN_ZTS",
+      "tokenStandard": "QSR_ZTS",
       "amount": "amount",
       "abiFunction": "DepositQsr",
       "abiArguments": [],
-      "source": "src/api/embedded/sentinel.ts"
+      "source": "src/api/embedded/sentinel.ts",
+      "referenceDivergence": {
+        "referenceTokenStandard": "ZNN_ZTS",
+        "reason": "v1.0.5 sends ZNN; go-zenon requires QSR for DepositQsr and the canonical Dart and Go SDKs send QSR."
+      }
     },
     {
       "id": "builder.sentinel.register",

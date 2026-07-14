@@ -2152,9 +2152,10 @@
         "blockType": 2,
         "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
         "amount": "2",
-        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
         "dataHex": "d49577f4"
-      }
+      },
+      "referenceDivergence": "v1.0.5 sends ZNN; go-zenon requires QSR for DepositQsr and the canonical Dart and Go SDKs send QSR."
     },
     {
       "id": "builder.pillar.register",
@@ -2281,9 +2282,10 @@
         "blockType": 2,
         "toAddress": "z1qxemdeddedxplasmaxxxxxxxxxxxxxxxxsctrp",
         "amount": "0",
-        "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
         "dataHex": "f9ca9dc31111111111111111111111111111111111111111111111111111111111111111"
-      }
+      },
+      "referenceDivergence": "v1.0.5 sends QSR; the canonical Dart and Go SDKs use ZNN for the zero-amount CancelFuse call."
     },
     {
       "id": "builder.plasma.fuse",
@@ -2331,9 +2333,10 @@
         "blockType": 2,
         "toAddress": "z1qxemdeddedxsentynelxxxxxxxxxxxxxwy0r2r",
         "amount": "2",
-        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
         "dataHex": "d49577f4"
-      }
+      },
+      "referenceDivergence": "v1.0.5 sends ZNN; go-zenon requires QSR for DepositQsr and the canonical Dart and Go SDKs send QSR."
     },
     {
       "id": "builder.sentinel.register",

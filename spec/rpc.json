@@ -1695,21 +1695,6 @@
       }
     },
     {
-      "id": "rpc.stats.extraData",
-      "sdkMethod": "extraData",
-      "wireMethod": "stats.extraData",
-      "transport": [
-        "http",
-        "websocket"
-      ],
-      "params": [],
-      "result": {
-        "type": "json-string",
-        "nullable": false,
-        "sdkReturn": "ExtraData"
-      }
-    },
-    {
       "id": "rpc.stats.networkInfo",
       "sdkMethod": "networkInfo",
       "wireMethod": "stats.networkInfo",

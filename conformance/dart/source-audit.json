@@ -1,0 +1,1008 @@
+{
+  "format": "znn-dart-source-audit/1",
+  "implementation": {
+    "repository": "https://github.com/zenon-network/znn_sdk_dart",
+    "commit": "b21f0f866f4a0d5ae15d86c76b7ae414ca0b973a",
+    "tag": "v1.0.0"
+  },
+  "rpc": {
+    "expectedCount": 76,
+    "foundUniqueCount": 77,
+    "missing": [],
+    "extra": [
+      "embedded.plasma.getRequiredFusionAmount"
+    ],
+    "parameterCountMismatches": [],
+    "parameterOrderMismatches": [
+      {
+        "wireMethod": "embedded.bridge.getAllNetworks",
+        "expected": [
+          "pageIndex",
+          "pageSize"
+        ],
+        "actualExpressions": [
+          "pageIndex",
+          "rpcMaxPageSize"
+        ],
+        "file": "lib/src/api/embedded/bridge.dart"
+      }
+    ],
+    "zeroArgumentCallsOmittingParamsArray": [
+      "embedded.bridge.getBridgeInfo",
+      "embedded.bridge.getSecurityInfo",
+      "embedded.bridge.getTimeChallengesInfo",
+      "embedded.liquidity.getLiquidityInfo",
+      "embedded.liquidity.getSecurityInfo",
+      "embedded.liquidity.getTimeChallengesInfo"
+    ],
+    "calls": {
+      "embedded.accelerator.getAll": [
+        {
+          "file": "lib/src/api/embedded/accelerator.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.accelerator.getProjectById": [
+        {
+          "file": "lib/src/api/embedded/accelerator.dart",
+          "parameters": [
+            "id"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.accelerator.getPhaseById": [
+        {
+          "file": "lib/src/api/embedded/accelerator.dart",
+          "parameters": [
+            "id"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.accelerator.getPillarVotes": [
+        {
+          "file": "lib/src/api/embedded/accelerator.dart",
+          "parameters": [
+            "name",
+            "hashes"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.accelerator.getVoteBreakdown": [
+        {
+          "file": "lib/src/api/embedded/accelerator.dart",
+          "parameters": [
+            "id.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.bridge.getSecurityInfo": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": null,
+          "parameterCount": null
+        }
+      ],
+      "embedded.bridge.getTimeChallengesInfo": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": null,
+          "parameterCount": null
+        }
+      ],
+      "embedded.bridge.getBridgeInfo": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": null,
+          "parameterCount": null
+        }
+      ],
+      "embedded.bridge.getOrchestratorInfo": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "embedded.bridge.getNetworkInfo": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "networkClass",
+            "chainId"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.bridge.getAllNetworks": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "pageIndex",
+            "rpcMaxPageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.bridge.getWrapTokenRequestById": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "id.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.bridge.getAllWrapTokenRequests": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.bridge.getAllWrapTokenRequestsByToAddress": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "toAddress",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.bridge.getAllWrapTokenRequestsByToAddressNetworkClassAndChainId": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "toAddress",
+            "networkClass",
+            "chainId",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 5
+        }
+      ],
+      "embedded.bridge.getAllUnsignedWrapTokenRequests": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.bridge.getUnwrapTokenRequestByHashAndLog": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "txHash.toString()",
+            "logIndex"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.bridge.getAllUnwrapTokenRequests": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.bridge.getAllUnwrapTokenRequestsByToAddress": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "toAddress",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.bridge.getFeeTokenPair": [
+        {
+          "file": "lib/src/api/embedded/bridge.dart",
+          "parameters": [
+            "zts.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.htlc.getById": [
+        {
+          "file": "lib/src/api/embedded/htlc.dart",
+          "parameters": [
+            "id.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.htlc.getProxyUnlockStatus": [
+        {
+          "file": "lib/src/api/embedded/htlc.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.liquidity.getUncollectedReward": [
+        {
+          "file": "lib/src/api/embedded/liquidity.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.liquidity.getFrontierRewardByPage": [
+        {
+          "file": "lib/src/api/embedded/liquidity.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.liquidity.getSecurityInfo": [
+        {
+          "file": "lib/src/api/embedded/liquidity.dart",
+          "parameters": null,
+          "parameterCount": null
+        }
+      ],
+      "embedded.liquidity.getTimeChallengesInfo": [
+        {
+          "file": "lib/src/api/embedded/liquidity.dart",
+          "parameters": null,
+          "parameterCount": null
+        }
+      ],
+      "embedded.liquidity.getLiquidityInfo": [
+        {
+          "file": "lib/src/api/embedded/liquidity.dart",
+          "parameters": null,
+          "parameterCount": null
+        }
+      ],
+      "embedded.liquidity.getLiquidityStakeEntriesByAddress": [
+        {
+          "file": "lib/src/api/embedded/liquidity.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.pillar.getDepositedQsr": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.pillar.getUncollectedReward": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.pillar.getFrontierRewardByPage": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.pillar.getQsrRegistrationCost": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "embedded.pillar.getAll": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.pillar.getByOwner": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.pillar.getByName": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "name"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.pillar.checkNameAvailability": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "name"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.pillar.getDelegatedPillar": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.pillar.getPillarEpochHistory": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "name",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.pillar.getPillarsHistoryByEpoch": [
+        {
+          "file": "lib/src/api/embedded/pillar.dart",
+          "parameters": [
+            "epoch",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.plasma.get": [
+        {
+          "file": "lib/src/api/embedded/plasma.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.plasma.getEntriesByAddress": [
+        {
+          "file": "lib/src/api/embedded/plasma.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.plasma.getRequiredFusionAmount": [
+        {
+          "file": "lib/src/api/embedded/plasma.dart",
+          "parameters": [
+            "requiredPlasma"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.plasma.getRequiredPoWForAccountBlock": [
+        {
+          "file": "lib/src/api/embedded/plasma.dart",
+          "parameters": [
+            "powParam.toJson()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.sentinel.getAllActive": [
+        {
+          "file": "lib/src/api/embedded/sentinel.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.sentinel.getByOwner": [
+        {
+          "file": "lib/src/api/embedded/sentinel.dart",
+          "parameters": [
+            "owner.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.sentinel.getDepositedQsr": [
+        {
+          "file": "lib/src/api/embedded/sentinel.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.sentinel.getUncollectedReward": [
+        {
+          "file": "lib/src/api/embedded/sentinel.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.sentinel.getFrontierRewardByPage": [
+        {
+          "file": "lib/src/api/embedded/sentinel.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.spork.getAll": [
+        {
+          "file": "lib/src/api/embedded/spork.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.stake.getEntriesByAddress": [
+        {
+          "file": "lib/src/api/embedded/stake.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.stake.getUncollectedReward": [
+        {
+          "file": "lib/src/api/embedded/stake.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.stake.getFrontierRewardByPage": [
+        {
+          "file": "lib/src/api/embedded/stake.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.swap.getAssetsByKeyIdHash": [
+        {
+          "file": "lib/src/api/embedded/swap.dart",
+          "parameters": [
+            "keyIdHash"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "embedded.swap.getAssets": [
+        {
+          "file": "lib/src/api/embedded/swap.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "embedded.swap.getLegacyPillars": [
+        {
+          "file": "lib/src/api/embedded/swap.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "embedded.token.getAll": [
+        {
+          "file": "lib/src/api/embedded/token.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "embedded.token.getByOwner": [
+        {
+          "file": "lib/src/api/embedded/token.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "embedded.token.getByZts": [
+        {
+          "file": "lib/src/api/embedded/token.dart",
+          "parameters": [
+            "tokenStandard.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "ledger.publishRawTransaction": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "accountBlockTemplate.toJson()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "ledger.getUnconfirmedBlocksByAddress": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "ledger.getUnreceivedBlocksByAddress": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "ledger.getFrontierAccountBlock": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "ledger.getAccountBlockByHash": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "hash.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "ledger.getAccountBlocksByHeight": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "address.toString()",
+            "height",
+            "count"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "ledger.getAccountBlocksByPage": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "address.toString()",
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 3
+        }
+      ],
+      "ledger.getFrontierMomentum": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "ledger.getMomentumBeforeTime": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "time"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "ledger.getMomentumByHash": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "hash.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "ledger.getMomentumsByHeight": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "height",
+            "count"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "ledger.getMomentumsByPage": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "ledger.getDetailedMomentumsByHeight": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "height",
+            "count"
+          ],
+          "parameterCount": 2
+        }
+      ],
+      "ledger.getAccountInfoByAddress": [
+        {
+          "file": "lib/src/api/ledger.dart",
+          "parameters": [
+            "address.toString()"
+          ],
+          "parameterCount": 1
+        }
+      ],
+      "stats.osInfo": [
+        {
+          "file": "lib/src/api/stats.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "stats.processInfo": [
+        {
+          "file": "lib/src/api/stats.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "stats.networkInfo": [
+        {
+          "file": "lib/src/api/stats.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "stats.syncInfo": [
+        {
+          "file": "lib/src/api/stats.dart",
+          "parameters": [],
+          "parameterCount": 0
+        }
+      ],
+      "ledger.subscribe": [
+        {
+          "file": "lib/src/api/subscribe.dart",
+          "parameters": [
+            "'momentums'"
+          ],
+          "parameterCount": 1
+        },
+        {
+          "file": "lib/src/api/subscribe.dart",
+          "parameters": [
+            "'allAccountBlocks'"
+          ],
+          "parameterCount": 1
+        },
+        {
+          "file": "lib/src/api/subscribe.dart",
+          "parameters": [
+            "'accountBlocksByAddress'",
+            "address.toString()"
+          ],
+          "parameterCount": 2
+        },
+        {
+          "file": "lib/src/api/subscribe.dart",
+          "parameters": [
+            "'unreceivedAccountBlocksByAddress'",
+            "address.toString()"
+          ],
+          "parameterCount": 2
+        }
+      ]
+    }
+  },
+  "embeddedAbi": {
+    "expectedFunctionCount": 84,
+    "foundFunctionCount": 73,
+    "contracts": {
+      "Accelerator": {
+        "expectedCount": 7,
+        "foundCount": 6,
+        "missing": [
+          "Update()"
+        ],
+        "extra": []
+      },
+      "Bridge": {
+        "expectedCount": 21,
+        "foundCount": 21,
+        "missing": [],
+        "extra": []
+      },
+      "Common": {
+        "expectedCount": 7,
+        "foundCount": 7,
+        "missing": [],
+        "extra": []
+      },
+      "Htlc": {
+        "expectedCount": 5,
+        "foundCount": 5,
+        "missing": [],
+        "extra": []
+      },
+      "Liquidity": {
+        "expectedCount": 15,
+        "foundCount": 15,
+        "missing": [],
+        "extra": []
+      },
+      "Pillar": {
+        "expectedCount": 10,
+        "foundCount": 6,
+        "missing": [
+          "CollectReward()",
+          "DepositQsr()",
+          "Update()",
+          "WithdrawQsr()"
+        ],
+        "extra": []
+      },
+      "Plasma": {
+        "expectedCount": 2,
+        "foundCount": 2,
+        "missing": [],
+        "extra": []
+      },
+      "Sentinel": {
+        "expectedCount": 6,
+        "foundCount": 2,
+        "missing": [
+          "CollectReward()",
+          "DepositQsr()",
+          "Update()",
+          "WithdrawQsr()"
+        ],
+        "extra": []
+      },
+      "Spork": {
+        "expectedCount": 2,
+        "foundCount": 2,
+        "missing": [],
+        "extra": []
+      },
+      "Stake": {
+        "expectedCount": 4,
+        "foundCount": 2,
+        "missing": [
+          "CollectReward()",
+          "Update()"
+        ],
+        "extra": []
+      },
+      "Swap": {
+        "expectedCount": 1,
+        "foundCount": 1,
+        "missing": [],
+        "extra": []
+      },
+      "Token": {
+        "expectedCount": 4,
+        "foundCount": 4,
+        "missing": [],
+        "extra": []
+      }
+    }
+  },
+  "builders": {
+    "expectedCount": 68,
+    "foundCount": 68,
+    "missing": [],
+    "extra": [],
+    "idiomaticMethodAliases": {
+      "builder.pillar.collectRewards": "collectReward",
+      "builder.sentinel.collectRewards": "collectReward",
+      "builder.token.mint": "mintToken"
+    },
+    "runtimeVectorCoverageCount": 68
+  },
+  "models": {
+    "specModelCount": 72,
+    "sdkDeclaredClassCount": 70,
+    "sameNameOrAliasCount": 69,
+    "missingDirectOrAlias": [
+      "Model",
+      "SwapAssetList",
+      "SwapLegacyPillarList"
+    ],
+    "idiomaticAliases": {
+      "GetRequiredPowParam": "GetRequiredParam",
+      "GetRequiredPowResponse": "GetRequiredResponse"
+    },
+    "sdkClassesNotNamedBySpec": [
+      "MomentumShort"
+    ],
+    "specEnums": [
+      "AcceleratorProjectStatus",
+      "AcceleratorProjectVote",
+      "BlockTypeEnum",
+      "ReceiveBlockTypeEnum",
+      "SendBlockTypeEnum",
+      "SyncState"
+    ],
+    "sdkEnums": [
+      "AcceleratorProjectStatus",
+      "AcceleratorProjectVote",
+      "BlockTypeEnum",
+      "SyncState"
+    ],
+    "missingEnums": [
+      "ReceiveBlockTypeEnum",
+      "SendBlockTypeEnum"
+    ],
+    "extraEnums": []
+  },
+  "apiSurface": {
+    "expectedOperationCount": 55,
+    "mappedOperationCount": 45,
+    "missing": [
+      "abi.decodeCallData",
+      "hash.id",
+      "keyFile.needsUpgrade",
+      "keyPair.clear",
+      "pow.verify",
+      "sdk.clearPowProvider",
+      "sdk.getNetworkId",
+      "sdk.prepareBlock",
+      "sdk.setNetworkId",
+      "sdk.setPowProvider"
+    ],
+    "mappings": {
+      "abi.decodeCall": "AbiFunction.decode",
+      "abi.decodeCallData": null,
+      "abi.encodeCall": "Abi.encodeFunction",
+      "abi.functions": "Abi.entries",
+      "address.bytes": "Address.getBytes",
+      "address.fromCore": "Address('z', core)",
+      "address.fromPublicKey": "Address.fromPublicKey",
+      "address.parse": "Address.parse",
+      "address.string": "Address.toString",
+      "amount.fromBaseUnits": "AmountUtils.addDecimals",
+      "amount.toBaseUnits": "AmountUtils.extractDecimals",
+      "block.callContract": "AccountBlockTemplate.callContract",
+      "block.fromJson": "AccountBlockTemplate.fromJson",
+      "block.hash": "BlockUtils.getTransactionHash",
+      "block.receive": "AccountBlockTemplate.receive",
+      "block.send": "AccountBlockTemplate.send",
+      "block.toJson": "AccountBlockTemplate.toJson",
+      "hash.bytes": "Hash.getBytes",
+      "hash.digest": "Hash.digest",
+      "hash.id": null,
+      "hash.parse": "Hash.parse",
+      "hash.string": "Hash.toString",
+      "hashHeight.bytes": "HashHeight.getBytes",
+      "hashHeight.create": "HashHeight",
+      "hashHeight.fromJson": "HashHeight.fromJson",
+      "hashHeight.toJson": "HashHeight.toJson",
+      "keyFile.decrypt": "EncryptedFile.decrypt / KeyStoreManager.readKeyStore",
+      "keyFile.encrypt": "EncryptedFile.encrypt / KeyStoreManager.saveKeyStore",
+      "keyFile.needsUpgrade": null,
+      "keyPair.address": "KeyPair.getAddress",
+      "keyPair.clear": null,
+      "keyPair.fromPrivateKey": "KeyPair(privateKey)",
+      "keyPair.publicKey": "KeyPair.getPublicKey",
+      "keyPair.sign": "KeyPair.sign",
+      "keyStore.derive": "KeyStore.getKeyPair",
+      "keyStore.fromEntropy": "KeyStore.fromEntropy",
+      "keyStore.fromMnemonic": "KeyStore.fromMnemonic",
+      "keyStore.random": "KeyStore.newRandom",
+      "pow.generate": "generatePoW",
+      "pow.verify": null,
+      "sdk.clearPowProvider": null,
+      "sdk.disconnect": "Zenon().wsClient.stop",
+      "sdk.getChainId": "getChainIdentifier",
+      "sdk.getNetworkId": null,
+      "sdk.initialize": "Zenon().wsClient.initialize",
+      "sdk.instance": "Zenon()",
+      "sdk.prepareBlock": null,
+      "sdk.send": "Zenon.send",
+      "sdk.setChainId": "setChainIdentifier",
+      "sdk.setNetworkId": null,
+      "sdk.setPowProvider": null,
+      "tokenStandard.bytes": "TokenStandard.getBytes",
+      "tokenStandard.fromCore": "TokenStandard.fromBytes",
+      "tokenStandard.parse": "TokenStandard.parse",
+      "tokenStandard.string": "TokenStandard.toString"
+    }
+  },
+  "transport": {
+    "sdkLifecycleAccepts": [
+      "ws",
+      "wss"
+    ],
+    "httpClientExposed": false,
+    "websocketClientExposed": true,
+    "normalizedRpcErrorTypeExposed": false,
+    "subscriptionNotificationNormalizationExposed": false,
+    "disconnectClearsCallbacks": false,
+    "defaultReconnectIntervalMilliseconds": 5000
+  },
+  "transaction": {
+    "publicPrepareWithoutPublish": false,
+    "contractReceivePredicateUsesEnumInsteadOfIndex": true
+  }
+}

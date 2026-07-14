@@ -1,0 +1,5864 @@
+{
+  "format": "znn-sdk-vectors/1",
+  "group": "abi-boundaries",
+  "provenance": {
+    "generator": "tools/generate_abi_vectors.py",
+    "rule": "Independent 32-byte-word oracle for all integer widths and fixed-byte lengths in the SDK-policy ABI profile."
+  },
+  "cases": [
+    {
+      "id": "abi.boundary.bytes1.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes1"
+        ],
+        "values": [
+          "0x01"
+        ]
+      },
+      "expected": "0x0100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes1.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes1"
+        ],
+        "values": [
+          "0x"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes1.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes1"
+        ],
+        "values": [
+          "0x01ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes2.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes2"
+        ],
+        "values": [
+          "0x0102"
+        ]
+      },
+      "expected": "0x0102000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes2.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes2"
+        ],
+        "values": [
+          "0x01"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes2.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes2"
+        ],
+        "values": [
+          "0x0102ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes3.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes3"
+        ],
+        "values": [
+          "0x010203"
+        ]
+      },
+      "expected": "0x0102030000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes3.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes3"
+        ],
+        "values": [
+          "0x0102"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes3.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes3"
+        ],
+        "values": [
+          "0x010203ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes4.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes4"
+        ],
+        "values": [
+          "0x01020304"
+        ]
+      },
+      "expected": "0x0102030400000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes4.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes4"
+        ],
+        "values": [
+          "0x010203"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes4.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes4"
+        ],
+        "values": [
+          "0x01020304ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes5.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes5"
+        ],
+        "values": [
+          "0x0102030405"
+        ]
+      },
+      "expected": "0x0102030405000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes5.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes5"
+        ],
+        "values": [
+          "0x01020304"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes5.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes5"
+        ],
+        "values": [
+          "0x0102030405ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes6.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes6"
+        ],
+        "values": [
+          "0x010203040506"
+        ]
+      },
+      "expected": "0x0102030405060000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes6.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes6"
+        ],
+        "values": [
+          "0x0102030405"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes6.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes6"
+        ],
+        "values": [
+          "0x010203040506ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes7.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes7"
+        ],
+        "values": [
+          "0x01020304050607"
+        ]
+      },
+      "expected": "0x0102030405060700000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes7.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes7"
+        ],
+        "values": [
+          "0x010203040506"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes7.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes7"
+        ],
+        "values": [
+          "0x01020304050607ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes8.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes8"
+        ],
+        "values": [
+          "0x0102030405060708"
+        ]
+      },
+      "expected": "0x0102030405060708000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes8.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes8"
+        ],
+        "values": [
+          "0x01020304050607"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes8.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes8"
+        ],
+        "values": [
+          "0x0102030405060708ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes9.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes9"
+        ],
+        "values": [
+          "0x010203040506070809"
+        ]
+      },
+      "expected": "0x0102030405060708090000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes9.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes9"
+        ],
+        "values": [
+          "0x0102030405060708"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes9.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes9"
+        ],
+        "values": [
+          "0x010203040506070809ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes10.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes10"
+        ],
+        "values": [
+          "0x0102030405060708090a"
+        ]
+      },
+      "expected": "0x0102030405060708090a00000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes10.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes10"
+        ],
+        "values": [
+          "0x010203040506070809"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes10.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes10"
+        ],
+        "values": [
+          "0x0102030405060708090aff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes11.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes11"
+        ],
+        "values": [
+          "0x0102030405060708090a0b"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes11.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes11"
+        ],
+        "values": [
+          "0x0102030405060708090a"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes11.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes11"
+        ],
+        "values": [
+          "0x0102030405060708090a0bff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes12.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes12"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes12.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes12"
+        ],
+        "values": [
+          "0x0102030405060708090a0b"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes12.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes12"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0cff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes13.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes13"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d00000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes13.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes13"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes13.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes13"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0dff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes14.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes14"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes14.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes14"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes14.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes14"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0eff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes15.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes15"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f0000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes15.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes15"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes15.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes15"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0fff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes16.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes16"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes16.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes16"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes16.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes16"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes17.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes17"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011000000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes17.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes17"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes17.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes17"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes18.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes18"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011120000000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes18.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes18"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes18.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes18"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes19.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes19"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011121300000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes19.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes19"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes19.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes19"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes20.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes20"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011121314"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011121314000000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes20.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes20"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes20.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes20"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011121314ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes21.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes21"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011121314150000000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes21.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes21"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011121314"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes21.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes21"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes22.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes22"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213141516"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011121314151600000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes22.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes22"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes22.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes22"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213141516ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes23.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes23"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011121314151617"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011121314151617000000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes23.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes23"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213141516"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes23.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes23"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011121314151617ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes24.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes24"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011121314151617180000000000000000"
+    },
+    {
+      "id": "abi.reject.bytes24.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes24"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f1011121314151617"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes24.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes24"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes25.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes25"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213141516171819"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f1011121314151617181900000000000000"
+    },
+    {
+      "id": "abi.reject.bytes25.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes25"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes25.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes25"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213141516171819ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes26.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes26"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a000000000000"
+    },
+    {
+      "id": "abi.reject.bytes26.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes26"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f10111213141516171819"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes26.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes26"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191aff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes27.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes27"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b0000000000"
+    },
+    {
+      "id": "abi.reject.bytes27.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes27"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes27.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes27"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1bff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes28.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes28"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c00000000"
+    },
+    {
+      "id": "abi.reject.bytes28.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes28"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes28.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes28"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1cff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes29.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes29"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d000000"
+    },
+    {
+      "id": "abi.reject.bytes29.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes29"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes29.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes29"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1dff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes30.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes30"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e0000"
+    },
+    {
+      "id": "abi.reject.bytes30.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes30"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes30.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes30"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1eff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes31.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes31"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00"
+    },
+    {
+      "id": "abi.reject.bytes31.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes31"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes31.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes31"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1fff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.bytes32.exact",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes32"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+        ]
+      },
+      "expected": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+    },
+    {
+      "id": "abi.reject.bytes32.short",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes32"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bytes32.long",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bytes32"
+        ],
+        "values": [
+          "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20ff"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.boundary.uint8.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint8"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint8.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint8"
+        ],
+        "values": [
+          "255"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff"
+    },
+    {
+      "id": "abi.reject.uint8.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint8"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint8.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint8"
+        ],
+        "values": [
+          "256"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint8.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint8",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint8.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint8",
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000ff"
+      },
+      "expected": "255"
+    },
+    {
+      "id": "abi.boundary.int8.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int8"
+        ],
+        "values": [
+          "-128"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80"
+    },
+    {
+      "id": "abi.boundary.int8.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int8"
+        ],
+        "values": [
+          "127"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000007f"
+    },
+    {
+      "id": "abi.reject.int8.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int8"
+        ],
+        "values": [
+          "-129"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int8.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int8"
+        ],
+        "values": [
+          "128"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int8.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int8",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80"
+      },
+      "expected": "-128"
+    },
+    {
+      "id": "abi.decode.int8.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int8",
+        "data": "0x000000000000000000000000000000000000000000000000000000000000007f"
+      },
+      "expected": "127"
+    },
+    {
+      "id": "abi.boundary.uint16.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint16"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint16.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint16"
+        ],
+        "values": [
+          "65535"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000ffff"
+    },
+    {
+      "id": "abi.reject.uint16.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint16"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint16.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint16"
+        ],
+        "values": [
+          "65536"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint16.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint16",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint16.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint16",
+        "data": "0x000000000000000000000000000000000000000000000000000000000000ffff"
+      },
+      "expected": "65535"
+    },
+    {
+      "id": "abi.boundary.int16.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int16"
+        ],
+        "values": [
+          "-32768"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8000"
+    },
+    {
+      "id": "abi.boundary.int16.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int16"
+        ],
+        "values": [
+          "32767"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000007fff"
+    },
+    {
+      "id": "abi.reject.int16.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int16"
+        ],
+        "values": [
+          "-32769"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int16.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int16"
+        ],
+        "values": [
+          "32768"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int16.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int16",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8000"
+      },
+      "expected": "-32768"
+    },
+    {
+      "id": "abi.decode.int16.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int16",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000007fff"
+      },
+      "expected": "32767"
+    },
+    {
+      "id": "abi.boundary.uint24.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint24"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint24.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint24"
+        ],
+        "values": [
+          "16777215"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000ffffff"
+    },
+    {
+      "id": "abi.reject.uint24.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint24"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint24.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint24"
+        ],
+        "values": [
+          "16777216"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint24.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint24",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint24.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint24",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000ffffff"
+      },
+      "expected": "16777215"
+    },
+    {
+      "id": "abi.boundary.int24.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int24"
+        ],
+        "values": [
+          "-8388608"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff800000"
+    },
+    {
+      "id": "abi.boundary.int24.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int24"
+        ],
+        "values": [
+          "8388607"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000000000000000000000007fffff"
+    },
+    {
+      "id": "abi.reject.int24.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int24"
+        ],
+        "values": [
+          "-8388609"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int24.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int24"
+        ],
+        "values": [
+          "8388608"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int24.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int24",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff800000"
+      },
+      "expected": "-8388608"
+    },
+    {
+      "id": "abi.decode.int24.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int24",
+        "data": "0x00000000000000000000000000000000000000000000000000000000007fffff"
+      },
+      "expected": "8388607"
+    },
+    {
+      "id": "abi.boundary.uint32.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint32"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint32.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint32"
+        ],
+        "values": [
+          "4294967295"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000000000000000000000ffffffff"
+    },
+    {
+      "id": "abi.reject.uint32.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint32"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint32.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint32"
+        ],
+        "values": [
+          "4294967296"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint32.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint32",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint32.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint32",
+        "data": "0x00000000000000000000000000000000000000000000000000000000ffffffff"
+      },
+      "expected": "4294967295"
+    },
+    {
+      "id": "abi.boundary.int32.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int32"
+        ],
+        "values": [
+          "-2147483648"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff80000000"
+    },
+    {
+      "id": "abi.boundary.int32.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int32"
+        ],
+        "values": [
+          "2147483647"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000007fffffff"
+    },
+    {
+      "id": "abi.reject.int32.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int32"
+        ],
+        "values": [
+          "-2147483649"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int32.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int32"
+        ],
+        "values": [
+          "2147483648"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int32.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int32",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffff80000000"
+      },
+      "expected": "-2147483648"
+    },
+    {
+      "id": "abi.decode.int32.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int32",
+        "data": "0x000000000000000000000000000000000000000000000000000000007fffffff"
+      },
+      "expected": "2147483647"
+    },
+    {
+      "id": "abi.boundary.uint40.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint40"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint40.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint40"
+        ],
+        "values": [
+          "1099511627775"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000ffffffffff"
+    },
+    {
+      "id": "abi.reject.uint40.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint40"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint40.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint40"
+        ],
+        "values": [
+          "1099511627776"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint40.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint40",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint40.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint40",
+        "data": "0x000000000000000000000000000000000000000000000000000000ffffffffff"
+      },
+      "expected": "1099511627775"
+    },
+    {
+      "id": "abi.boundary.int40.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int40"
+        ],
+        "values": [
+          "-549755813888"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffff8000000000"
+    },
+    {
+      "id": "abi.boundary.int40.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int40"
+        ],
+        "values": [
+          "549755813887"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000007fffffffff"
+    },
+    {
+      "id": "abi.reject.int40.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int40"
+        ],
+        "values": [
+          "-549755813889"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int40.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int40"
+        ],
+        "values": [
+          "549755813888"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int40.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int40",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffff8000000000"
+      },
+      "expected": "-549755813888"
+    },
+    {
+      "id": "abi.decode.int40.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int40",
+        "data": "0x0000000000000000000000000000000000000000000000000000007fffffffff"
+      },
+      "expected": "549755813887"
+    },
+    {
+      "id": "abi.boundary.uint48.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint48"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint48.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint48"
+        ],
+        "values": [
+          "281474976710655"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000ffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint48.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint48"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint48.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint48"
+        ],
+        "values": [
+          "281474976710656"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint48.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint48",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint48.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint48",
+        "data": "0x0000000000000000000000000000000000000000000000000000ffffffffffff"
+      },
+      "expected": "281474976710655"
+    },
+    {
+      "id": "abi.boundary.int48.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int48"
+        ],
+        "values": [
+          "-140737488355328"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffffffff800000000000"
+    },
+    {
+      "id": "abi.boundary.int48.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int48"
+        ],
+        "values": [
+          "140737488355327"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000000000000000007fffffffffff"
+    },
+    {
+      "id": "abi.reject.int48.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int48"
+        ],
+        "values": [
+          "-140737488355329"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int48.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int48"
+        ],
+        "values": [
+          "140737488355328"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int48.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int48",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffff800000000000"
+      },
+      "expected": "-140737488355328"
+    },
+    {
+      "id": "abi.decode.int48.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int48",
+        "data": "0x00000000000000000000000000000000000000000000000000007fffffffffff"
+      },
+      "expected": "140737488355327"
+    },
+    {
+      "id": "abi.boundary.uint56.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint56"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint56.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint56"
+        ],
+        "values": [
+          "72057594037927935"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000000000000000ffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint56.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint56"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint56.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint56"
+        ],
+        "values": [
+          "72057594037927936"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint56.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint56",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint56.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint56",
+        "data": "0x00000000000000000000000000000000000000000000000000ffffffffffffff"
+      },
+      "expected": "72057594037927935"
+    },
+    {
+      "id": "abi.boundary.int56.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int56"
+        ],
+        "values": [
+          "-36028797018963968"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffffff80000000000000"
+    },
+    {
+      "id": "abi.boundary.int56.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int56"
+        ],
+        "values": [
+          "36028797018963967"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000007fffffffffffff"
+    },
+    {
+      "id": "abi.reject.int56.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int56"
+        ],
+        "values": [
+          "-36028797018963969"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int56.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int56"
+        ],
+        "values": [
+          "36028797018963968"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int56.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int56",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffff80000000000000"
+      },
+      "expected": "-36028797018963968"
+    },
+    {
+      "id": "abi.decode.int56.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int56",
+        "data": "0x000000000000000000000000000000000000000000000000007fffffffffffff"
+      },
+      "expected": "36028797018963967"
+    },
+    {
+      "id": "abi.boundary.uint64.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint64"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint64.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint64"
+        ],
+        "values": [
+          "18446744073709551615"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000ffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint64.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint64"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint64.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint64"
+        ],
+        "values": [
+          "18446744073709551616"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint64.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint64",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint64.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint64",
+        "data": "0x000000000000000000000000000000000000000000000000ffffffffffffffff"
+      },
+      "expected": "18446744073709551615"
+    },
+    {
+      "id": "abi.boundary.int64.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int64"
+        ],
+        "values": [
+          "-9223372036854775808"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffff8000000000000000"
+    },
+    {
+      "id": "abi.boundary.int64.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int64"
+        ],
+        "values": [
+          "9223372036854775807"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000007fffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int64.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int64"
+        ],
+        "values": [
+          "-9223372036854775809"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int64.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int64"
+        ],
+        "values": [
+          "9223372036854775808"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int64.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int64",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffff8000000000000000"
+      },
+      "expected": "-9223372036854775808"
+    },
+    {
+      "id": "abi.decode.int64.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int64",
+        "data": "0x0000000000000000000000000000000000000000000000007fffffffffffffff"
+      },
+      "expected": "9223372036854775807"
+    },
+    {
+      "id": "abi.boundary.uint72.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint72"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint72.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint72"
+        ],
+        "values": [
+          "4722366482869645213695"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000ffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint72.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint72"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint72.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint72"
+        ],
+        "values": [
+          "4722366482869645213696"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint72.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint72",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint72.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint72",
+        "data": "0x0000000000000000000000000000000000000000000000ffffffffffffffffff"
+      },
+      "expected": "4722366482869645213695"
+    },
+    {
+      "id": "abi.boundary.int72.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int72"
+        ],
+        "values": [
+          "-2361183241434822606848"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffff800000000000000000"
+    },
+    {
+      "id": "abi.boundary.int72.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int72"
+        ],
+        "values": [
+          "2361183241434822606847"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000000000007fffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int72.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int72"
+        ],
+        "values": [
+          "-2361183241434822606849"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int72.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int72"
+        ],
+        "values": [
+          "2361183241434822606848"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int72.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int72",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffff800000000000000000"
+      },
+      "expected": "-2361183241434822606848"
+    },
+    {
+      "id": "abi.decode.int72.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int72",
+        "data": "0x00000000000000000000000000000000000000000000007fffffffffffffffff"
+      },
+      "expected": "2361183241434822606847"
+    },
+    {
+      "id": "abi.boundary.uint80.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint80"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint80.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint80"
+        ],
+        "values": [
+          "1208925819614629174706175"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000000000ffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint80.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint80"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint80.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint80"
+        ],
+        "values": [
+          "1208925819614629174706176"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint80.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint80",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint80.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint80",
+        "data": "0x00000000000000000000000000000000000000000000ffffffffffffffffffff"
+      },
+      "expected": "1208925819614629174706175"
+    },
+    {
+      "id": "abi.boundary.int80.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int80"
+        ],
+        "values": [
+          "-604462909807314587353088"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffff80000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int80.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int80"
+        ],
+        "values": [
+          "604462909807314587353087"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000007fffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int80.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int80"
+        ],
+        "values": [
+          "-604462909807314587353089"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int80.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int80"
+        ],
+        "values": [
+          "604462909807314587353088"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int80.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int80",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffff80000000000000000000"
+      },
+      "expected": "-604462909807314587353088"
+    },
+    {
+      "id": "abi.decode.int80.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int80",
+        "data": "0x000000000000000000000000000000000000000000007fffffffffffffffffff"
+      },
+      "expected": "604462909807314587353087"
+    },
+    {
+      "id": "abi.boundary.uint88.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint88"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint88.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint88"
+        ],
+        "values": [
+          "309485009821345068724781055"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000ffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint88.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint88"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint88.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint88"
+        ],
+        "values": [
+          "309485009821345068724781056"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint88.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint88",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint88.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint88",
+        "data": "0x000000000000000000000000000000000000000000ffffffffffffffffffffff"
+      },
+      "expected": "309485009821345068724781055"
+    },
+    {
+      "id": "abi.boundary.int88.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int88"
+        ],
+        "values": [
+          "-154742504910672534362390528"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffff8000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int88.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int88"
+        ],
+        "values": [
+          "154742504910672534362390527"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000007fffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int88.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int88"
+        ],
+        "values": [
+          "-154742504910672534362390529"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int88.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int88"
+        ],
+        "values": [
+          "154742504910672534362390528"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int88.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int88",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffff8000000000000000000000"
+      },
+      "expected": "-154742504910672534362390528"
+    },
+    {
+      "id": "abi.decode.int88.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int88",
+        "data": "0x0000000000000000000000000000000000000000007fffffffffffffffffffff"
+      },
+      "expected": "154742504910672534362390527"
+    },
+    {
+      "id": "abi.boundary.uint96.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint96"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint96.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint96"
+        ],
+        "values": [
+          "79228162514264337593543950335"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000ffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint96.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint96"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint96.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint96"
+        ],
+        "values": [
+          "79228162514264337593543950336"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint96.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint96",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint96.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint96",
+        "data": "0x0000000000000000000000000000000000000000ffffffffffffffffffffffff"
+      },
+      "expected": "79228162514264337593543950335"
+    },
+    {
+      "id": "abi.boundary.int96.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int96"
+        ],
+        "values": [
+          "-39614081257132168796771975168"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffff800000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int96.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int96"
+        ],
+        "values": [
+          "39614081257132168796771975167"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000007fffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int96.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int96"
+        ],
+        "values": [
+          "-39614081257132168796771975169"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int96.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int96"
+        ],
+        "values": [
+          "39614081257132168796771975168"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int96.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int96",
+        "data": "0xffffffffffffffffffffffffffffffffffffffff800000000000000000000000"
+      },
+      "expected": "-39614081257132168796771975168"
+    },
+    {
+      "id": "abi.decode.int96.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int96",
+        "data": "0x00000000000000000000000000000000000000007fffffffffffffffffffffff"
+      },
+      "expected": "39614081257132168796771975167"
+    },
+    {
+      "id": "abi.boundary.uint104.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint104"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint104.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint104"
+        ],
+        "values": [
+          "20282409603651670423947251286015"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000ffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint104.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint104"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint104.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint104"
+        ],
+        "values": [
+          "20282409603651670423947251286016"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint104.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint104",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint104.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint104",
+        "data": "0x00000000000000000000000000000000000000ffffffffffffffffffffffffff"
+      },
+      "expected": "20282409603651670423947251286015"
+    },
+    {
+      "id": "abi.boundary.int104.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int104"
+        ],
+        "values": [
+          "-10141204801825835211973625643008"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffff80000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int104.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int104"
+        ],
+        "values": [
+          "10141204801825835211973625643007"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000007fffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int104.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int104"
+        ],
+        "values": [
+          "-10141204801825835211973625643009"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int104.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int104"
+        ],
+        "values": [
+          "10141204801825835211973625643008"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int104.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int104",
+        "data": "0xffffffffffffffffffffffffffffffffffffff80000000000000000000000000"
+      },
+      "expected": "-10141204801825835211973625643008"
+    },
+    {
+      "id": "abi.decode.int104.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int104",
+        "data": "0x000000000000000000000000000000000000007fffffffffffffffffffffffff"
+      },
+      "expected": "10141204801825835211973625643007"
+    },
+    {
+      "id": "abi.boundary.uint112.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint112"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint112.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint112"
+        ],
+        "values": [
+          "5192296858534827628530496329220095"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000ffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint112.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint112"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint112.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint112"
+        ],
+        "values": [
+          "5192296858534827628530496329220096"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint112.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint112",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint112.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint112",
+        "data": "0x000000000000000000000000000000000000ffffffffffffffffffffffffffff"
+      },
+      "expected": "5192296858534827628530496329220095"
+    },
+    {
+      "id": "abi.boundary.int112.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int112"
+        ],
+        "values": [
+          "-2596148429267413814265248164610048"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffff8000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int112.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int112"
+        ],
+        "values": [
+          "2596148429267413814265248164610047"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000007fffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int112.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int112"
+        ],
+        "values": [
+          "-2596148429267413814265248164610049"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int112.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int112"
+        ],
+        "values": [
+          "2596148429267413814265248164610048"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int112.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int112",
+        "data": "0xffffffffffffffffffffffffffffffffffff8000000000000000000000000000"
+      },
+      "expected": "-2596148429267413814265248164610048"
+    },
+    {
+      "id": "abi.decode.int112.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int112",
+        "data": "0x0000000000000000000000000000000000007fffffffffffffffffffffffffff"
+      },
+      "expected": "2596148429267413814265248164610047"
+    },
+    {
+      "id": "abi.boundary.uint120.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint120"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint120.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint120"
+        ],
+        "values": [
+          "1329227995784915872903807060280344575"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000ffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint120.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint120"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint120.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint120"
+        ],
+        "values": [
+          "1329227995784915872903807060280344576"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint120.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint120",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint120.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint120",
+        "data": "0x0000000000000000000000000000000000ffffffffffffffffffffffffffffff"
+      },
+      "expected": "1329227995784915872903807060280344575"
+    },
+    {
+      "id": "abi.boundary.int120.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int120"
+        ],
+        "values": [
+          "-664613997892457936451903530140172288"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffff800000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int120.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int120"
+        ],
+        "values": [
+          "664613997892457936451903530140172287"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000007fffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int120.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int120"
+        ],
+        "values": [
+          "-664613997892457936451903530140172289"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int120.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int120"
+        ],
+        "values": [
+          "664613997892457936451903530140172288"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int120.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int120",
+        "data": "0xffffffffffffffffffffffffffffffffff800000000000000000000000000000"
+      },
+      "expected": "-664613997892457936451903530140172288"
+    },
+    {
+      "id": "abi.decode.int120.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int120",
+        "data": "0x00000000000000000000000000000000007fffffffffffffffffffffffffffff"
+      },
+      "expected": "664613997892457936451903530140172287"
+    },
+    {
+      "id": "abi.boundary.uint128.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint128"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint128.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint128"
+        ],
+        "values": [
+          "340282366920938463463374607431768211455"
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000ffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint128.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint128"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint128.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint128"
+        ],
+        "values": [
+          "340282366920938463463374607431768211456"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint128.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint128",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint128.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint128",
+        "data": "0x00000000000000000000000000000000ffffffffffffffffffffffffffffffff"
+      },
+      "expected": "340282366920938463463374607431768211455"
+    },
+    {
+      "id": "abi.boundary.int128.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int128"
+        ],
+        "values": [
+          "-170141183460469231731687303715884105728"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffff80000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int128.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int128"
+        ],
+        "values": [
+          "170141183460469231731687303715884105727"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000007fffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int128.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int128"
+        ],
+        "values": [
+          "-170141183460469231731687303715884105729"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int128.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int128"
+        ],
+        "values": [
+          "170141183460469231731687303715884105728"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int128.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int128",
+        "data": "0xffffffffffffffffffffffffffffffff80000000000000000000000000000000"
+      },
+      "expected": "-170141183460469231731687303715884105728"
+    },
+    {
+      "id": "abi.decode.int128.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int128",
+        "data": "0x000000000000000000000000000000007fffffffffffffffffffffffffffffff"
+      },
+      "expected": "170141183460469231731687303715884105727"
+    },
+    {
+      "id": "abi.boundary.uint136.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint136"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint136.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint136"
+        ],
+        "values": [
+          "87112285931760246646623899502532662132735"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000ffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint136.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint136"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint136.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint136"
+        ],
+        "values": [
+          "87112285931760246646623899502532662132736"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint136.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint136",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint136.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint136",
+        "data": "0x000000000000000000000000000000ffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "87112285931760246646623899502532662132735"
+    },
+    {
+      "id": "abi.boundary.int136.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int136"
+        ],
+        "values": [
+          "-43556142965880123323311949751266331066368"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffff8000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int136.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int136"
+        ],
+        "values": [
+          "43556142965880123323311949751266331066367"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000007fffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int136.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int136"
+        ],
+        "values": [
+          "-43556142965880123323311949751266331066369"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int136.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int136"
+        ],
+        "values": [
+          "43556142965880123323311949751266331066368"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int136.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int136",
+        "data": "0xffffffffffffffffffffffffffffff8000000000000000000000000000000000"
+      },
+      "expected": "-43556142965880123323311949751266331066368"
+    },
+    {
+      "id": "abi.decode.int136.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int136",
+        "data": "0x0000000000000000000000000000007fffffffffffffffffffffffffffffffff"
+      },
+      "expected": "43556142965880123323311949751266331066367"
+    },
+    {
+      "id": "abi.boundary.uint144.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint144"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint144.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint144"
+        ],
+        "values": [
+          "22300745198530623141535718272648361505980415"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint144.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint144"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint144.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint144"
+        ],
+        "values": [
+          "22300745198530623141535718272648361505980416"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint144.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint144",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint144.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint144",
+        "data": "0x0000000000000000000000000000ffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "22300745198530623141535718272648361505980415"
+    },
+    {
+      "id": "abi.boundary.int144.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int144"
+        ],
+        "values": [
+          "-11150372599265311570767859136324180752990208"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffff800000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int144.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int144"
+        ],
+        "values": [
+          "11150372599265311570767859136324180752990207"
+        ]
+      },
+      "expected": "0x00000000000000000000000000007fffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int144.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int144"
+        ],
+        "values": [
+          "-11150372599265311570767859136324180752990209"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int144.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int144"
+        ],
+        "values": [
+          "11150372599265311570767859136324180752990208"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int144.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int144",
+        "data": "0xffffffffffffffffffffffffffff800000000000000000000000000000000000"
+      },
+      "expected": "-11150372599265311570767859136324180752990208"
+    },
+    {
+      "id": "abi.decode.int144.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int144",
+        "data": "0x00000000000000000000000000007fffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "11150372599265311570767859136324180752990207"
+    },
+    {
+      "id": "abi.boundary.uint152.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint152"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint152.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint152"
+        ],
+        "values": [
+          "5708990770823839524233143877797980545530986495"
+        ]
+      },
+      "expected": "0x00000000000000000000000000ffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint152.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint152"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint152.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint152"
+        ],
+        "values": [
+          "5708990770823839524233143877797980545530986496"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint152.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint152",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint152.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint152",
+        "data": "0x00000000000000000000000000ffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "5708990770823839524233143877797980545530986495"
+    },
+    {
+      "id": "abi.boundary.int152.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int152"
+        ],
+        "values": [
+          "-2854495385411919762116571938898990272765493248"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffff80000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int152.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int152"
+        ],
+        "values": [
+          "2854495385411919762116571938898990272765493247"
+        ]
+      },
+      "expected": "0x000000000000000000000000007fffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int152.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int152"
+        ],
+        "values": [
+          "-2854495385411919762116571938898990272765493249"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int152.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int152"
+        ],
+        "values": [
+          "2854495385411919762116571938898990272765493248"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int152.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int152",
+        "data": "0xffffffffffffffffffffffffff80000000000000000000000000000000000000"
+      },
+      "expected": "-2854495385411919762116571938898990272765493248"
+    },
+    {
+      "id": "abi.decode.int152.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int152",
+        "data": "0x000000000000000000000000007fffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "2854495385411919762116571938898990272765493247"
+    },
+    {
+      "id": "abi.boundary.uint160.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint160"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint160.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint160"
+        ],
+        "values": [
+          "1461501637330902918203684832716283019655932542975"
+        ]
+      },
+      "expected": "0x000000000000000000000000ffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint160.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint160"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint160.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint160"
+        ],
+        "values": [
+          "1461501637330902918203684832716283019655932542976"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint160.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint160",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint160.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint160",
+        "data": "0x000000000000000000000000ffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "1461501637330902918203684832716283019655932542975"
+    },
+    {
+      "id": "abi.boundary.int160.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int160"
+        ],
+        "values": [
+          "-730750818665451459101842416358141509827966271488"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffff8000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int160.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int160"
+        ],
+        "values": [
+          "730750818665451459101842416358141509827966271487"
+        ]
+      },
+      "expected": "0x0000000000000000000000007fffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int160.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int160"
+        ],
+        "values": [
+          "-730750818665451459101842416358141509827966271489"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int160.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int160"
+        ],
+        "values": [
+          "730750818665451459101842416358141509827966271488"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int160.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int160",
+        "data": "0xffffffffffffffffffffffff8000000000000000000000000000000000000000"
+      },
+      "expected": "-730750818665451459101842416358141509827966271488"
+    },
+    {
+      "id": "abi.decode.int160.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int160",
+        "data": "0x0000000000000000000000007fffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "730750818665451459101842416358141509827966271487"
+    },
+    {
+      "id": "abi.boundary.uint168.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint168"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint168.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint168"
+        ],
+        "values": [
+          "374144419156711147060143317175368453031918731001855"
+        ]
+      },
+      "expected": "0x0000000000000000000000ffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint168.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint168"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint168.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint168"
+        ],
+        "values": [
+          "374144419156711147060143317175368453031918731001856"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint168.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint168",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint168.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint168",
+        "data": "0x0000000000000000000000ffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "374144419156711147060143317175368453031918731001855"
+    },
+    {
+      "id": "abi.boundary.int168.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int168"
+        ],
+        "values": [
+          "-187072209578355573530071658587684226515959365500928"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffff800000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int168.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int168"
+        ],
+        "values": [
+          "187072209578355573530071658587684226515959365500927"
+        ]
+      },
+      "expected": "0x00000000000000000000007fffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int168.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int168"
+        ],
+        "values": [
+          "-187072209578355573530071658587684226515959365500929"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int168.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int168"
+        ],
+        "values": [
+          "187072209578355573530071658587684226515959365500928"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int168.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int168",
+        "data": "0xffffffffffffffffffffff800000000000000000000000000000000000000000"
+      },
+      "expected": "-187072209578355573530071658587684226515959365500928"
+    },
+    {
+      "id": "abi.decode.int168.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int168",
+        "data": "0x00000000000000000000007fffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "187072209578355573530071658587684226515959365500927"
+    },
+    {
+      "id": "abi.boundary.uint176.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint176"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint176.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint176"
+        ],
+        "values": [
+          "95780971304118053647396689196894323976171195136475135"
+        ]
+      },
+      "expected": "0x00000000000000000000ffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint176.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint176"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint176.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint176"
+        ],
+        "values": [
+          "95780971304118053647396689196894323976171195136475136"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint176.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint176",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint176.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint176",
+        "data": "0x00000000000000000000ffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "95780971304118053647396689196894323976171195136475135"
+    },
+    {
+      "id": "abi.boundary.int176.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int176"
+        ],
+        "values": [
+          "-47890485652059026823698344598447161988085597568237568"
+        ]
+      },
+      "expected": "0xffffffffffffffffffff80000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int176.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int176"
+        ],
+        "values": [
+          "47890485652059026823698344598447161988085597568237567"
+        ]
+      },
+      "expected": "0x000000000000000000007fffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int176.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int176"
+        ],
+        "values": [
+          "-47890485652059026823698344598447161988085597568237569"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int176.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int176"
+        ],
+        "values": [
+          "47890485652059026823698344598447161988085597568237568"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int176.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int176",
+        "data": "0xffffffffffffffffffff80000000000000000000000000000000000000000000"
+      },
+      "expected": "-47890485652059026823698344598447161988085597568237568"
+    },
+    {
+      "id": "abi.decode.int176.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int176",
+        "data": "0x000000000000000000007fffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "47890485652059026823698344598447161988085597568237567"
+    },
+    {
+      "id": "abi.boundary.uint184.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint184"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint184.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint184"
+        ],
+        "values": [
+          "24519928653854221733733552434404946937899825954937634815"
+        ]
+      },
+      "expected": "0x000000000000000000ffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint184.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint184"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint184.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint184"
+        ],
+        "values": [
+          "24519928653854221733733552434404946937899825954937634816"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint184.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint184",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint184.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint184",
+        "data": "0x000000000000000000ffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "24519928653854221733733552434404946937899825954937634815"
+    },
+    {
+      "id": "abi.boundary.int184.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int184"
+        ],
+        "values": [
+          "-12259964326927110866866776217202473468949912977468817408"
+        ]
+      },
+      "expected": "0xffffffffffffffffff8000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int184.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int184"
+        ],
+        "values": [
+          "12259964326927110866866776217202473468949912977468817407"
+        ]
+      },
+      "expected": "0x0000000000000000007fffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int184.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int184"
+        ],
+        "values": [
+          "-12259964326927110866866776217202473468949912977468817409"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int184.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int184"
+        ],
+        "values": [
+          "12259964326927110866866776217202473468949912977468817408"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int184.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int184",
+        "data": "0xffffffffffffffffff8000000000000000000000000000000000000000000000"
+      },
+      "expected": "-12259964326927110866866776217202473468949912977468817408"
+    },
+    {
+      "id": "abi.decode.int184.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int184",
+        "data": "0x0000000000000000007fffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "12259964326927110866866776217202473468949912977468817407"
+    },
+    {
+      "id": "abi.boundary.uint192.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint192"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint192.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint192"
+        ],
+        "values": [
+          "6277101735386680763835789423207666416102355444464034512895"
+        ]
+      },
+      "expected": "0x0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint192.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint192"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint192.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint192"
+        ],
+        "values": [
+          "6277101735386680763835789423207666416102355444464034512896"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint192.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint192",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint192.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint192",
+        "data": "0x0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "6277101735386680763835789423207666416102355444464034512895"
+    },
+    {
+      "id": "abi.boundary.int192.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int192"
+        ],
+        "values": [
+          "-3138550867693340381917894711603833208051177722232017256448"
+        ]
+      },
+      "expected": "0xffffffffffffffff800000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int192.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int192"
+        ],
+        "values": [
+          "3138550867693340381917894711603833208051177722232017256447"
+        ]
+      },
+      "expected": "0x00000000000000007fffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int192.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int192"
+        ],
+        "values": [
+          "-3138550867693340381917894711603833208051177722232017256449"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int192.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int192"
+        ],
+        "values": [
+          "3138550867693340381917894711603833208051177722232017256448"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int192.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int192",
+        "data": "0xffffffffffffffff800000000000000000000000000000000000000000000000"
+      },
+      "expected": "-3138550867693340381917894711603833208051177722232017256448"
+    },
+    {
+      "id": "abi.decode.int192.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int192",
+        "data": "0x00000000000000007fffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "3138550867693340381917894711603833208051177722232017256447"
+    },
+    {
+      "id": "abi.boundary.uint200.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint200"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint200.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint200"
+        ],
+        "values": [
+          "1606938044258990275541962092341162602522202993782792835301375"
+        ]
+      },
+      "expected": "0x00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint200.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint200"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint200.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint200"
+        ],
+        "values": [
+          "1606938044258990275541962092341162602522202993782792835301376"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint200.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint200",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint200.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint200",
+        "data": "0x00000000000000ffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "1606938044258990275541962092341162602522202993782792835301375"
+    },
+    {
+      "id": "abi.boundary.int200.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int200"
+        ],
+        "values": [
+          "-803469022129495137770981046170581301261101496891396417650688"
+        ]
+      },
+      "expected": "0xffffffffffffff80000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int200.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int200"
+        ],
+        "values": [
+          "803469022129495137770981046170581301261101496891396417650687"
+        ]
+      },
+      "expected": "0x000000000000007fffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int200.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int200"
+        ],
+        "values": [
+          "-803469022129495137770981046170581301261101496891396417650689"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int200.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int200"
+        ],
+        "values": [
+          "803469022129495137770981046170581301261101496891396417650688"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int200.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int200",
+        "data": "0xffffffffffffff80000000000000000000000000000000000000000000000000"
+      },
+      "expected": "-803469022129495137770981046170581301261101496891396417650688"
+    },
+    {
+      "id": "abi.decode.int200.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int200",
+        "data": "0x000000000000007fffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "803469022129495137770981046170581301261101496891396417650687"
+    },
+    {
+      "id": "abi.boundary.uint208.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint208"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint208.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint208"
+        ],
+        "values": [
+          "411376139330301510538742295639337626245683966408394965837152255"
+        ]
+      },
+      "expected": "0x000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint208.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint208"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint208.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint208"
+        ],
+        "values": [
+          "411376139330301510538742295639337626245683966408394965837152256"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint208.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint208",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint208.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint208",
+        "data": "0x000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "411376139330301510538742295639337626245683966408394965837152255"
+    },
+    {
+      "id": "abi.boundary.int208.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int208"
+        ],
+        "values": [
+          "-205688069665150755269371147819668813122841983204197482918576128"
+        ]
+      },
+      "expected": "0xffffffffffff8000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int208.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int208"
+        ],
+        "values": [
+          "205688069665150755269371147819668813122841983204197482918576127"
+        ]
+      },
+      "expected": "0x0000000000007fffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int208.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int208"
+        ],
+        "values": [
+          "-205688069665150755269371147819668813122841983204197482918576129"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int208.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int208"
+        ],
+        "values": [
+          "205688069665150755269371147819668813122841983204197482918576128"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int208.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int208",
+        "data": "0xffffffffffff8000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "-205688069665150755269371147819668813122841983204197482918576128"
+    },
+    {
+      "id": "abi.decode.int208.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int208",
+        "data": "0x0000000000007fffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "205688069665150755269371147819668813122841983204197482918576127"
+    },
+    {
+      "id": "abi.boundary.uint216.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint216"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint216.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint216"
+        ],
+        "values": [
+          "105312291668557186697918027683670432318895095400549111254310977535"
+        ]
+      },
+      "expected": "0x0000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint216.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint216"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint216.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint216"
+        ],
+        "values": [
+          "105312291668557186697918027683670432318895095400549111254310977536"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint216.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint216",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint216.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint216",
+        "data": "0x0000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "105312291668557186697918027683670432318895095400549111254310977535"
+    },
+    {
+      "id": "abi.boundary.int216.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int216"
+        ],
+        "values": [
+          "-52656145834278593348959013841835216159447547700274555627155488768"
+        ]
+      },
+      "expected": "0xffffffffff800000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int216.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int216"
+        ],
+        "values": [
+          "52656145834278593348959013841835216159447547700274555627155488767"
+        ]
+      },
+      "expected": "0x00000000007fffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int216.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int216"
+        ],
+        "values": [
+          "-52656145834278593348959013841835216159447547700274555627155488769"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int216.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int216"
+        ],
+        "values": [
+          "52656145834278593348959013841835216159447547700274555627155488768"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int216.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int216",
+        "data": "0xffffffffff800000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "-52656145834278593348959013841835216159447547700274555627155488768"
+    },
+    {
+      "id": "abi.decode.int216.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int216",
+        "data": "0x00000000007fffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "52656145834278593348959013841835216159447547700274555627155488767"
+    },
+    {
+      "id": "abi.boundary.uint224.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint224"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint224.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint224"
+        ],
+        "values": [
+          "26959946667150639794667015087019630673637144422540572481103610249215"
+        ]
+      },
+      "expected": "0x00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint224.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint224"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint224.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint224"
+        ],
+        "values": [
+          "26959946667150639794667015087019630673637144422540572481103610249216"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint224.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint224",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint224.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint224",
+        "data": "0x00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "26959946667150639794667015087019630673637144422540572481103610249215"
+    },
+    {
+      "id": "abi.boundary.int224.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int224"
+        ],
+        "values": [
+          "-13479973333575319897333507543509815336818572211270286240551805124608"
+        ]
+      },
+      "expected": "0xffffffff80000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int224.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int224"
+        ],
+        "values": [
+          "13479973333575319897333507543509815336818572211270286240551805124607"
+        ]
+      },
+      "expected": "0x000000007fffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int224.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int224"
+        ],
+        "values": [
+          "-13479973333575319897333507543509815336818572211270286240551805124609"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int224.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int224"
+        ],
+        "values": [
+          "13479973333575319897333507543509815336818572211270286240551805124608"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int224.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int224",
+        "data": "0xffffffff80000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "-13479973333575319897333507543509815336818572211270286240551805124608"
+    },
+    {
+      "id": "abi.decode.int224.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int224",
+        "data": "0x000000007fffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "13479973333575319897333507543509815336818572211270286240551805124607"
+    },
+    {
+      "id": "abi.boundary.uint232.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint232"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint232.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint232"
+        ],
+        "values": [
+          "6901746346790563787434755862277025452451108972170386555162524223799295"
+        ]
+      },
+      "expected": "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint232.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint232"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint232.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint232"
+        ],
+        "values": [
+          "6901746346790563787434755862277025452451108972170386555162524223799296"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint232.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint232",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint232.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint232",
+        "data": "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "6901746346790563787434755862277025452451108972170386555162524223799295"
+    },
+    {
+      "id": "abi.boundary.int232.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int232"
+        ],
+        "values": [
+          "-3450873173395281893717377931138512726225554486085193277581262111899648"
+        ]
+      },
+      "expected": "0xffffff8000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int232.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int232"
+        ],
+        "values": [
+          "3450873173395281893717377931138512726225554486085193277581262111899647"
+        ]
+      },
+      "expected": "0x0000007fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int232.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int232"
+        ],
+        "values": [
+          "-3450873173395281893717377931138512726225554486085193277581262111899649"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int232.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int232"
+        ],
+        "values": [
+          "3450873173395281893717377931138512726225554486085193277581262111899648"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int232.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int232",
+        "data": "0xffffff8000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "-3450873173395281893717377931138512726225554486085193277581262111899648"
+    },
+    {
+      "id": "abi.decode.int232.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int232",
+        "data": "0x0000007fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "3450873173395281893717377931138512726225554486085193277581262111899647"
+    },
+    {
+      "id": "abi.boundary.uint240.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint240"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint240.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint240"
+        ],
+        "values": [
+          "1766847064778384329583297500742918515827483896875618958121606201292619775"
+        ]
+      },
+      "expected": "0x0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint240.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint240"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint240.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint240"
+        ],
+        "values": [
+          "1766847064778384329583297500742918515827483896875618958121606201292619776"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint240.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint240",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint240.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint240",
+        "data": "0x0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "1766847064778384329583297500742918515827483896875618958121606201292619775"
+    },
+    {
+      "id": "abi.boundary.int240.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int240"
+        ],
+        "values": [
+          "-883423532389192164791648750371459257913741948437809479060803100646309888"
+        ]
+      },
+      "expected": "0xffff800000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int240.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int240"
+        ],
+        "values": [
+          "883423532389192164791648750371459257913741948437809479060803100646309887"
+        ]
+      },
+      "expected": "0x00007fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int240.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int240"
+        ],
+        "values": [
+          "-883423532389192164791648750371459257913741948437809479060803100646309889"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int240.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int240"
+        ],
+        "values": [
+          "883423532389192164791648750371459257913741948437809479060803100646309888"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int240.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int240",
+        "data": "0xffff800000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "-883423532389192164791648750371459257913741948437809479060803100646309888"
+    },
+    {
+      "id": "abi.decode.int240.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int240",
+        "data": "0x00007fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "883423532389192164791648750371459257913741948437809479060803100646309887"
+    },
+    {
+      "id": "abi.boundary.uint248.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint248"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint248.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint248"
+        ],
+        "values": [
+          "452312848583266388373324160190187140051835877600158453279131187530910662655"
+        ]
+      },
+      "expected": "0x00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint248.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint248"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint248.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint248"
+        ],
+        "values": [
+          "452312848583266388373324160190187140051835877600158453279131187530910662656"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint248.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint248",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint248.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint248",
+        "data": "0x00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "452312848583266388373324160190187140051835877600158453279131187530910662655"
+    },
+    {
+      "id": "abi.boundary.int248.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int248"
+        ],
+        "values": [
+          "-226156424291633194186662080095093570025917938800079226639565593765455331328"
+        ]
+      },
+      "expected": "0xff80000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int248.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int248"
+        ],
+        "values": [
+          "226156424291633194186662080095093570025917938800079226639565593765455331327"
+        ]
+      },
+      "expected": "0x007fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int248.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int248"
+        ],
+        "values": [
+          "-226156424291633194186662080095093570025917938800079226639565593765455331329"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int248.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int248"
+        ],
+        "values": [
+          "226156424291633194186662080095093570025917938800079226639565593765455331328"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int248.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int248",
+        "data": "0xff80000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "-226156424291633194186662080095093570025917938800079226639565593765455331328"
+    },
+    {
+      "id": "abi.decode.int248.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int248",
+        "data": "0x007fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "226156424291633194186662080095093570025917938800079226639565593765455331327"
+    },
+    {
+      "id": "abi.boundary.uint256.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint256"
+        ],
+        "values": [
+          "0"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.uint256.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint256"
+        ],
+        "values": [
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "expected": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.uint256.negative",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint256"
+        ],
+        "values": [
+          "-1"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.uint256.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint256"
+        ],
+        "values": [
+          "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.uint256.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint256",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "0"
+    },
+    {
+      "id": "abi.decode.uint256.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "uint256",
+        "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+    },
+    {
+      "id": "abi.boundary.int256.min",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int256"
+        ],
+        "values": [
+          "-57896044618658097711785492504343953926634992332820282019728792003956564819968"
+        ]
+      },
+      "expected": "0x8000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.int256.max",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int256"
+        ],
+        "values": [
+          "57896044618658097711785492504343953926634992332820282019728792003956564819967"
+        ]
+      },
+      "expected": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "id": "abi.reject.int256.underflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int256"
+        ],
+        "values": [
+          "-57896044618658097711785492504343953926634992332820282019728792003956564819969"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.int256.overflow",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "int256"
+        ],
+        "values": [
+          "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode.int256.min",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int256",
+        "data": "0x8000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "-57896044618658097711785492504343953926634992332820282019728792003956564819968"
+    },
+    {
+      "id": "abi.decode.int256.max",
+      "operation": "abi.decode",
+      "input": {
+        "type": "int256",
+        "data": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "expected": "57896044618658097711785492504343953926634992332820282019728792003956564819967"
+    },
+    {
+      "id": "abi.boundary.bool.false",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bool"
+        ],
+        "values": [
+          false
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.boundary.bool.true",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bool"
+        ],
+        "values": [
+          true
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "id": "abi.decode.bool.false",
+      "operation": "abi.decode",
+      "input": {
+        "type": "bool",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": false
+    },
+    {
+      "id": "abi.decode.bool.true",
+      "operation": "abi.decode",
+      "input": {
+        "type": "bool",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bool.numeric-zero",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bool"
+        ],
+        "values": [
+          0
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bool.numeric-one",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bool"
+        ],
+        "values": [
+          1
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.bool.string",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "bool"
+        ],
+        "values": [
+          "true"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.arity.missing",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint8"
+        ],
+        "values": []
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.reject.arity.extra",
+      "operation": "abi.reject",
+      "input": {
+        "types": [
+          "uint8"
+        ],
+        "values": [
+          "1",
+          "2"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode-reject.bool.two",
+      "operation": "abi.decode-reject",
+      "input": {
+        "type": "bool",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "expected": true
+    },
+    {
+      "id": "abi.decode-reject.bool.high-byte",
+      "operation": "abi.decode-reject",
+      "input": {
+        "type": "bool",
+        "data": "0x0100000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": true
+    }
+  ]
+}

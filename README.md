@@ -22,6 +22,8 @@ The project has two jobs:
 - `spec/api-surface.json` defines language-neutral SDK lifecycle, primitive,
   wallet, block, amount, ABI, and PoW operations.
 - `spec/reference-divergences.json` records reviewed cases where canonical protocol behavior differs from the pinned SDK.
+- `spec/profiles.json` separates node protocol, interoperability standards, and SDK policy requirements.
+- `spec/provenance.json` ties every normative inventory item and rule to pinned node source, an external standard, or explicit SDK policy.
 - `conformance/vectors/*.json` contains implementation-independent test vectors.
 - `schema/*.schema.json` defines the accepted shape of spec, manifest, and result
   files.
@@ -29,6 +31,14 @@ The project has two jobs:
 Documentation and generated source inventories are informative. If the
 reference SDK and this specification disagree, that is a spec issue to resolve;
 it should not be silently treated as a target SDK failure.
+
+No SDK is treated as protocol authority. Canonical node behavior wins for
+node-facing rules; SDKs are independent witnesses and sources for ergonomic API
+policy. See [`docs/authority.md`](docs/authority.md) for the evidence hierarchy,
+conflict rules, and the stable-status criteria.
+
+The completed evidence and cross-SDK results are summarized in the
+[`stabilization findings`](docs/stabilization-report.md).
 
 ## Quick start
 
@@ -57,15 +67,25 @@ The adapter is intentionally not standardized as an in-process plugin. It can be
 written in any language and run in that SDK's normal build environment. See
 [`conformance/README.md`](conformance/README.md).
 
+The first complete target audit covers `0x3639/znn-sdk-go` v0.1.19. See the
+severity-ranked [`Go SDK findings`](docs/go-sdk-audit.md) and the reproducible
+[`Go adapter`](conformance/go/README.md).
+
+The official `zenon-network/znn_sdk_dart` v1.0.0 cross-check is documented in
+the [`Dart SDK findings`](docs/dart-sdk-audit.md), with reproducible source,
+vector, analyzer, native-test, and focused-probe evidence under
+[`conformance/dart`](conformance/dart/README.md).
+
 ## Scope and maturity
 
-Version `1.0` covers the complete language-neutral protocol surface of the
-pinned SDK: 77 RPC methods, 73 model classes, 6 enums, 68 embedded builders, 84
-embedded ABI functions, transaction hashing/signing, PoW verification, key-file
-interoperability, transports, and subscriptions. Deterministic vectors include
-reviewed corrections for known reference defects. Live-node tests are optional
-because their results depend on mutable network state. See
-[`docs/coverage.md`](docs/coverage.md).
+The current `1.0` stable specification inventories 76 RPC methods, 72 model
+classes, 6 enums, 68 embedded builders, and 84 embedded ABI functions, plus
+transaction hashing/signing, PoW, key-file interoperability, transports, and
+subscriptions. It includes 852 machine-checked provenance claims, 72 exhaustive
+model wire fixtures covering 344 paths, a 491-case ABI boundary matrix, focused
+canonical-node tests, and executable local HTTP/WebSocket transcripts. The full
+portable corpus contains 764 cases. Mutable live-network tests remain optional.
+See [`docs/coverage.md`](docs/coverage.md).
 
 ## Design rules
 

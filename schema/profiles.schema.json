@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/profiles.schema.json",
+  "title": "Zenon conformance authority profiles",
+  "type": "object",
+  "required": ["format", "classes", "requirements", "operations"],
+  "properties": {
+    "format": {"const": "znn-sdk-profiles/1"},
+    "classes": {"type": "object"},
+    "requirements": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["authority", "profile"],
+        "properties": {
+          "authority": {"enum": ["node-proven", "standard-proven", "mixed", "sdk-policy"]},
+          "profile": {"enum": ["protocol", "interoperability", "sdk-policy"]},
+          "note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["authority", "profile"],
+        "properties": {
+          "authority": {"enum": ["node-proven", "standard-proven", "mixed", "sdk-policy"]},
+          "profile": {"enum": ["protocol", "interoperability", "sdk-policy"]},
+          "note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -81,6 +81,10 @@ Current operation IDs:
 - `wallet.from-entropy`: return mnemonic and selected derived addresses.
 - `abi.selector`: return the lowercase four-byte selector without `0x`.
 - `abi.encode`: encode the supplied ABI types and JSON-normalized values.
+- `abi.reject`: return `true` only when invalid values are rejected.
+- `abi.decode`: decode one ABI word and normalize integers as decimal strings.
+- `abi.decode-reject`: return `true` only when a non-canonical word is rejected.
+- `model.wire`: decode and re-encode the named model's complete wire fixture.
 - `embedded.encode`: encode a named embedded-contract function call.
 - `embedded.build`: invoke the canonical builder ID and normalize the resulting block.
 - `account-block.hash`: hash a fully populated account-block JSON object.
@@ -91,6 +95,16 @@ Current operation IDs:
 - `transport.subscription-params`: build topic parameters.
 - `transport.subscription-notification`: normalize an incoming subscription update.
 - `transport.error`: preserve structured JSON-RPC error context.
+- `transport.publish-null`: require a `null` successful publish result.
+- `transport.pagination-error`: preserve the node page-limit error.
+- `transport.reconnect`: disconnect, reconnect, resubscribe, and normalize the
+  first update after reconnection.
+
+The independent local fixture can be executed without a live Zenon node:
+
+```sh
+python3 tools/transport_fixture.py --self-test
+```
 
 Live-node tests are a separate profile because node state and network access are
 not deterministic. They must record endpoint software/version, network and chain

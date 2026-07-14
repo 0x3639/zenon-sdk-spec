@@ -7,10 +7,10 @@ it does not mean every target SDK implements it.
 ## Normative coverage in 1.0
 
 - [x] pinned reference repository, tag, and commit
-- [x] all 77 reference JSON-RPC wire method names
+- [x] all 76 canonical JSON-RPC wire method names
 - [x] RPC parameter order, defaults, transport, and result model names
 - [x] all embedded ABI definitions (11 addressed contracts and shared mixin)
-- [x] all 73 source model classes and 6 enums, including nested wire paths
+- [x] all 72 canonical model classes and 6 enums, including nested wire paths
 - [x] all 68 embedded transaction builders
 - [x] primitive encodings and network constants
 - [x] language-neutral lifecycle and public protocol operation inventory
@@ -20,8 +20,14 @@ it does not mean every target SDK implements it.
 - [x] account block hash and Ed25519 signature vectors
 - [x] PoW threshold, verification, and generation rules with valid nonces
 - [x] Argon2id/AES-256-GCM key-file format and legacy decrypt vectors
-- [x] HTTP/WebSocket JSON-RPC and subscription transcript fixtures
+- [x] executable HTTP/WebSocket request, error, publish, pagination,
+  subscription, disconnect, and reconnect transcript fixtures
 - [x] 68 builder vectors and all 84 embedded ABI function vectors
+- [x] one fixture per model, covering all 344 inventoried wire paths
+- [x] 491 ABI width, boundary, decode, and rejection vectors
+- [x] exact provenance for all 852 normative claims
+- [x] focused canonical-node tests for ABI catalogs, constants, primitives,
+  account-block hashing, PoW, embedded token validation, and disputed JSON keys
 - [x] reviewed and corrected reference/protocol divergences
 - [x] capability-manifest and vector-result checking
 - [x] source drift auditing for RPC, ABI, models, builders, and package version
@@ -29,7 +35,7 @@ it does not mean every target SDK implements it.
 ## Optional ecosystem work
 
 - [ ] opt-in live-node test profile
-- [ ] adapters for at least two non-TypeScript SDKs
+- [x] adapters for the official Dart SDK and the independent Go SDK
 - [ ] CI matrix that runs independently maintained target adapters
 
 ## Known reference quirks to resolve
