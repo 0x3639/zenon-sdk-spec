@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/embedded-abi.schema.json",
+  "title": "Zenon embedded ABI inventory",
+  "type": "object",
+  "required": ["format", "wordSizeBytes", "byteOrder", "contracts"],
+  "properties": {
+    "format": {"const": "znn-sdk-embedded-abi/1"},
+    "wordSizeBytes": {"const": 32},
+    "byteOrder": {"const": "big-endian"},
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "addressConstant", "kind", "entries"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "addressConstant": {"type": ["string", "null"]},
+          "kind": {"enum": ["contract", "mixin"]},
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "name", "inputs"],
+              "properties": {
+                "type": {"enum": ["function", "variable"]},
+                "name": {"type": "string"},
+                "inputs": {"type": "array", "items": {"type": "object"}}
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

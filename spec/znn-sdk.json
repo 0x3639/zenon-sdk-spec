@@ -1,0 +1,276 @@
+{
+  "format": "znn-sdk-spec/1",
+  "specVersion": "0.1.0",
+  "status": "draft",
+  "source": {
+    "repository": "https://github.com/digitalSloth/znn-typescript-sdk",
+    "tag": "v1.0.5",
+    "commit": "f56d62e9942821a7d5685ba832fa121af3784f0f",
+    "packageVersion": "1.0.5",
+    "retrieved": "2026-07-14"
+  },
+  "normativeDocuments": [
+    "spec/znn-sdk.json",
+    "spec/rpc.json",
+    "spec/embedded-abi.json",
+    "conformance/vectors/*.json"
+  ],
+  "conformance": {
+    "levels": {
+      "core": {
+        "requires": [
+          "primitive.address",
+          "primitive.hash",
+          "primitive.token-standard",
+          "serialization.json",
+          "amount.decimals"
+        ]
+      },
+      "rpc-read": {
+        "includes": ["core"],
+        "requires": ["transport.http", "rpc.read"]
+      },
+      "contracts": {
+        "includes": ["core"],
+        "requires": ["embedded.abi", "embedded.builders"]
+      },
+      "wallet": {
+        "includes": ["core"],
+        "requires": ["wallet.keys", "wallet.derivation"]
+      },
+      "transactions": {
+        "includes": ["rpc-read", "contracts", "wallet"],
+        "requires": [
+          "transaction.blocks",
+          "transaction.hashing",
+          "transaction.signing",
+          "pow.generate",
+          "rpc.ledger.publishRawTransaction"
+        ]
+      },
+      "subscriptions": {
+        "includes": ["core"],
+        "requires": ["transport.websocket", "rpc.ledger.subscribe"]
+      },
+      "full": {
+        "includes": ["transactions", "subscriptions"],
+        "requires": ["wallet.keyfile"]
+      }
+    }
+  },
+  "requirements": {
+    "primitive.address": {
+      "summary": "Parse, encode, and construct Zenon addresses."
+    },
+    "primitive.hash": {
+      "summary": "Parse and compute 32-byte SHA3-256 hashes."
+    },
+    "primitive.token-standard": {
+      "summary": "Parse, encode, and construct Zenon Token Standards."
+    },
+    "serialization.json": {
+      "summary": "Encode protocol models using the specified JSON boundary rules."
+    },
+    "amount.decimals": {
+      "summary": "Convert integer base units and human decimal amounts without precision loss."
+    },
+    "transport.http": {
+      "summary": "Send positional JSON-RPC 2.0 requests over HTTP(S)."
+    },
+    "transport.websocket": {
+      "summary": "Send JSON-RPC and receive subscriptions over WebSocket(S)."
+    },
+    "rpc.read": {
+      "summary": "All non-publishing, non-subscription methods in spec/rpc.json.",
+      "members": {
+        "source": "rpc",
+        "exclude": [
+          "rpc.ledger.publishRawTransaction",
+          "rpc.ledger.subscribe"
+        ]
+      }
+    },
+    "embedded.abi": {
+      "summary": "Encode and decode all entries in spec/embedded-abi.json."
+    },
+    "embedded.builders": {
+      "summary": "Build contract-call account blocks with the correct address, token, amount, and ABI data."
+    },
+    "wallet.keys": {
+      "summary": "Create Ed25519 key pairs, derive addresses, sign, and clear key material."
+    },
+    "wallet.derivation": {
+      "summary": "Create BIP39 seeds and derive SLIP-0010 Ed25519 keys at the specified paths."
+    },
+    "wallet.keyfile": {
+      "summary": "Encrypt and decrypt interoperable key files."
+    },
+    "transaction.blocks": {
+      "summary": "Build send, receive, and contract-call account block templates."
+    },
+    "transaction.hashing": {
+      "summary": "Serialize and hash account blocks exactly as specified."
+    },
+    "transaction.signing": {
+      "summary": "Sign prepared account block hashes with Ed25519."
+    },
+    "pow.generate": {
+      "summary": "Produce an eight-byte nonce satisfying the requested plasma difficulty."
+    },
+    "rpc.ledger.publishRawTransaction": {
+      "summary": "Publish a fully prepared raw account block."
+    },
+    "rpc.ledger.subscribe": {
+      "summary": "Create and consume ledger subscriptions."
+    }
+  },
+  "wire": {
+    "rpc": {
+      "protocol": "JSON-RPC 2.0",
+      "parameterStyle": "positional",
+      "httpReadWrite": true,
+      "websocketReadWrite": true,
+      "websocketRequiredForSubscriptions": true
+    },
+    "integers": {
+      "byteOrder": "big-endian",
+      "jsonAmounts": "base-10 string",
+      "jsonSafeCounters": "JSON number",
+      "precisionRule": "Values outside a language's exact integer range MUST use an arbitrary-precision integer or decimal string."
+    },
+    "binary": {
+      "modelJson": "unpadded or padded standard base64 as accepted by the node",
+      "abiAndHashNotation": "lowercase hexadecimal; ABI values have a 0x prefix, model hashes do not"
+    }
+  },
+  "primitives": {
+    "Address": {
+      "coreBytes": 20,
+      "encoding": "bech32",
+      "hrp": "z",
+      "publicKeyDerivation": "0x00 || SHA3-256(ed25519_public_key)[0:19]"
+    },
+    "Hash": {
+      "coreBytes": 32,
+      "encoding": "64 lowercase hexadecimal characters without 0x",
+      "digest": "SHA3-256"
+    },
+    "TokenStandard": {
+      "coreBytes": 10,
+      "encoding": "bech32",
+      "hrp": "zts"
+    },
+    "HashHeight": {
+      "bytes": "Hash core bytes followed by height as unsigned 64-bit big-endian"
+    }
+  },
+  "constants": {
+    "networkId": 1,
+    "chainId": 1,
+    "rpcMaxPageSize": 1024,
+    "memoryPoolPageSize": 50,
+    "emptyHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "addresses": {
+      "EMPTY_ADDRESS": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+      "PLASMA_ADDRESS": "z1qxemdeddedxplasmaxxxxxxxxxxxxxxxxsctrp",
+      "PILLAR_ADDRESS": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+      "TOKEN_ADDRESS": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+      "SENTINEL_ADDRESS": "z1qxemdeddedxsentynelxxxxxxxxxxxxxwy0r2r",
+      "SWAP_ADDRESS": "z1qxemdeddedxswapxxxxxxxxxxxxxxxxxxl4yww",
+      "STAKE_ADDRESS": "z1qxemdeddedxstakexxxxxxxxxxxxxxxxjv8v62",
+      "LIQUIDITY_ADDRESS": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+      "SPORK_ADDRESS": "z1qxemdeddedxsp0rkxxxxxxxxxxxxxxxx956u48",
+      "ACCELERATOR_ADDRESS": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+      "BRIDGE_ADDRESS": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+      "HTLC_ADDRESS": "z1qxemdeddedxhtlcxxxxxxxxxxxxxxxxxygecvw"
+    },
+    "tokenStandards": {
+      "ZNN_ZTS": "zts1znnxxxxxxxxxxxxx9z4ulx",
+      "QSR_ZTS": "zts1qsrxxxxxxxxxxxxxmrhjll",
+      "EMPTY_ZTS": "zts1qqqqqqqqqqqqqqqqtq587y"
+    },
+    "blockTypes": {
+      "Unknown": 0,
+      "GenesisReceive": 1,
+      "UserSend": 2,
+      "UserReceive": 3,
+      "ContractSend": 4,
+      "ContractReceive": 5
+    }
+  },
+  "abi": {
+    "wordSizeBytes": 32,
+    "byteOrder": "big-endian",
+    "functionSelector": "first 4 bytes of SHA3-256(UTF-8 canonical_signature)",
+    "supportedTypes": [
+      "address",
+      "bool",
+      "string",
+      "bytes",
+      "bytes1..bytes32",
+      "int8..int256",
+      "uint8..uint256",
+      "array",
+      "tuple",
+      "hash",
+      "tokenStandard"
+    ]
+  },
+  "wallet": {
+    "mnemonic": "BIP39 English",
+    "seed": "BIP39 mnemonic-to-seed with an empty passphrase",
+    "keyDerivation": "SLIP-0010 Ed25519",
+    "accountPath": "m/44'/73404'/<account>'",
+    "signature": "deterministic Ed25519, 64 bytes"
+  },
+  "accountBlock": {
+    "json": {
+      "amount": "base-10 string",
+      "data": "base64",
+      "publicKey": "base64",
+      "signature": "base64",
+      "hashes": "64 lowercase hex characters without 0x",
+      "addresses": "bech32 string",
+      "tokenStandard": "bech32 string"
+    },
+    "hashPreimage": [
+      "version:u64be",
+      "chainIdentifier:u64be",
+      "blockType:u64be",
+      "previousHash:32-bytes",
+      "height:u64be",
+      "momentumAcknowledged.hash:32-bytes",
+      "momentumAcknowledged.height:u64be",
+      "address:20-bytes",
+      "toAddress:20-bytes",
+      "amount:u256be",
+      "tokenStandard:10-bytes",
+      "fromBlockHash:32-bytes",
+      "SHA3-256(empty):32-bytes",
+      "SHA3-256(data):32-bytes",
+      "fusedPlasma:u64be",
+      "difficulty:u64be",
+      "nonce:8-byte left-zero-padded hex"
+    ],
+    "hash": "SHA3-256(hashPreimage)",
+    "signature": "Ed25519 signature of the 32-byte account block hash"
+  },
+  "behaviors": [
+    {
+      "id": "behavior.publish-success-null",
+      "rule": "ledger.publishRawTransaction succeeds only when the node result is null."
+    },
+    {
+      "id": "behavior.pagination",
+      "rule": "Page indexes are zero or greater; page sizes and counts MUST NOT exceed the endpoint default maximum."
+    },
+    {
+      "id": "behavior.prepare-order",
+      "rule": "Prepare fills account/frontier fields, obtains required PoW, sets nonce, hashes, then signs; publish occurs afterward."
+    },
+    {
+      "id": "behavior.receive-validation",
+      "rule": "A receive block requires a non-empty source hash, a matching destination account, and empty data."
+    }
+  ]
+}

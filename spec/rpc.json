@@ -1,0 +1,1769 @@
+{
+  "format": "znn-sdk-rpc/1",
+  "parameterStyle": "positional",
+  "methods": [
+    {
+      "id": "rpc.embedded.accelerator.getAll",
+      "sdkMethod": "getAll",
+      "wireMethod": "embedded.accelerator.getAll",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "ProjectList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.accelerator.getPhaseById",
+      "sdkMethod": "getPhaseById",
+      "wireMethod": "embedded.accelerator.getPhaseById",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": "Hash",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "Phase",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.accelerator.getPillarVotes",
+      "sdkMethod": "getPillarVotes",
+      "wireMethod": "embedded.accelerator.getPillarVotes",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hashes",
+          "type": "array",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "array",
+        "nullable": false,
+        "elementNullable": true
+      }
+    },
+    {
+      "id": "rpc.embedded.accelerator.getProjectById",
+      "sdkMethod": "getProjectById",
+      "wireMethod": "embedded.accelerator.getProjectById",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "Project",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.accelerator.getVoteBreakdown",
+      "sdkMethod": "getVoteBreakdown",
+      "wireMethod": "embedded.accelerator.getVoteBreakdown",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": "Hash",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "VoteBreakdown",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getAllNetworks",
+      "sdkMethod": "getAllNetworks",
+      "wireMethod": "embedded.bridge.getAllNetworks",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "BridgeNetworkInfoList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getAllUnsignedWrapTokenRequests",
+      "sdkMethod": "getAllUnsignedWrapTokenRequests",
+      "wireMethod": "embedded.bridge.getAllUnsignedWrapTokenRequests",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "WrapTokenRequestList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getAllUnwrapTokenRequests",
+      "sdkMethod": "getAllUnwrapTokenRequests",
+      "wireMethod": "embedded.bridge.getAllUnwrapTokenRequests",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "UnwrapTokenRequestList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getAllUnwrapTokenRequestsByToAddress",
+      "sdkMethod": "getAllUnwrapTokenRequestsByToAddress",
+      "wireMethod": "embedded.bridge.getAllUnwrapTokenRequestsByToAddress",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "toAddress",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "UnwrapTokenRequestList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getAllWrapTokenRequests",
+      "sdkMethod": "getAllWrapTokenRequests",
+      "wireMethod": "embedded.bridge.getAllWrapTokenRequests",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "WrapTokenRequestList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getAllWrapTokenRequestsByToAddress",
+      "sdkMethod": "getAllWrapTokenRequestsByToAddress",
+      "wireMethod": "embedded.bridge.getAllWrapTokenRequestsByToAddress",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "toAddress",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "WrapTokenRequestList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getAllWrapTokenRequestsByToAddressNetworkClassAndChainId",
+      "sdkMethod": "getAllWrapTokenRequestsByToAddressNetworkClassAndChainId",
+      "wireMethod": "embedded.bridge.getAllWrapTokenRequestsByToAddressNetworkClassAndChainId",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "toAddress",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "networkClass",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "WrapTokenRequestList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getBridgeInfo",
+      "sdkMethod": "getBridgeInfo",
+      "wireMethod": "embedded.bridge.getBridgeInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "BridgeInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getFeeTokenPair",
+      "sdkMethod": "getFeeTokenPair",
+      "wireMethod": "embedded.bridge.getFeeTokenPair",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "zts",
+          "type": "TokenStandard",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "ZtsFeesInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getNetworkInfo",
+      "sdkMethod": "getNetworkInfo",
+      "wireMethod": "embedded.bridge.getNetworkInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "networkClass",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "BridgeNetworkInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getOrchestratorInfo",
+      "sdkMethod": "getOrchestratorInfo",
+      "wireMethod": "embedded.bridge.getOrchestratorInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "OrchestratorInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getSecurityInfo",
+      "sdkMethod": "getSecurityInfo",
+      "wireMethod": "embedded.bridge.getSecurityInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "SecurityInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getTimeChallengesInfo",
+      "sdkMethod": "getTimeChallengesInfo",
+      "wireMethod": "embedded.bridge.getTimeChallengesInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "TimeChallengesList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getUnwrapTokenRequestByHashAndLog",
+      "sdkMethod": "getUnwrapTokenRequestByHashAndLog",
+      "wireMethod": "embedded.bridge.getUnwrapTokenRequestByHashAndLog",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "txHash",
+          "type": "Hash",
+          "required": true
+        },
+        {
+          "name": "logIndex",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "UnwrapTokenRequest",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.bridge.getWrapTokenRequestById",
+      "sdkMethod": "getWrapTokenRequestById",
+      "wireMethod": "embedded.bridge.getWrapTokenRequestById",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": "Hash",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "WrapTokenRequest",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.htlc.getById",
+      "sdkMethod": "getById",
+      "wireMethod": "embedded.htlc.getById",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "id",
+          "type": "Hash",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "HtlcInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.htlc.getProxyUnlockStatus",
+      "sdkMethod": "getProxyUnlockStatus",
+      "wireMethod": "embedded.htlc.getProxyUnlockStatus",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "boolean",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.liquidity.getFrontierRewardByPage",
+      "sdkMethod": "getFrontierRewardByPage",
+      "wireMethod": "embedded.liquidity.getFrontierRewardByPage",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "RewardHistoryList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.liquidity.getLiquidityInfo",
+      "sdkMethod": "getLiquidityInfo",
+      "wireMethod": "embedded.liquidity.getLiquidityInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "LiquidityInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.liquidity.getLiquidityStakeEntriesByAddress",
+      "sdkMethod": "getLiquidityStakeEntriesByAddress",
+      "wireMethod": "embedded.liquidity.getLiquidityStakeEntriesByAddress",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 50
+        }
+      ],
+      "result": {
+        "type": "LiquidityStakeList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.liquidity.getSecurityInfo",
+      "sdkMethod": "getSecurityInfo",
+      "wireMethod": "embedded.liquidity.getSecurityInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "SecurityInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.liquidity.getTimeChallengesInfo",
+      "sdkMethod": "getTimeChallengesInfo",
+      "wireMethod": "embedded.liquidity.getTimeChallengesInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "TimeChallengesList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.liquidity.getUncollectedReward",
+      "sdkMethod": "getUncollectedReward",
+      "wireMethod": "embedded.liquidity.getUncollectedReward",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "RewardDeposit",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.checkNameAvailability",
+      "sdkMethod": "checkNameAvailability",
+      "wireMethod": "embedded.pillar.checkNameAvailability",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "boolean",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getAll",
+      "sdkMethod": "getAll",
+      "wireMethod": "embedded.pillar.getAll",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "PillarInfoList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getByName",
+      "sdkMethod": "getByName",
+      "wireMethod": "embedded.pillar.getByName",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "PillarInfo",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getByOwner",
+      "sdkMethod": "getByOwner",
+      "wireMethod": "embedded.pillar.getByOwner",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "array",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getDelegatedPillar",
+      "sdkMethod": "getDelegatedPillar",
+      "wireMethod": "embedded.pillar.getDelegatedPillar",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "DelegationInfo",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getDepositedQsr",
+      "sdkMethod": "getDepositedQsr",
+      "wireMethod": "embedded.pillar.getDepositedQsr",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "decimal-string",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getFrontierRewardByPage",
+      "sdkMethod": "getFrontierRewardByPage",
+      "wireMethod": "embedded.pillar.getFrontierRewardByPage",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "RewardHistoryList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getPillarEpochHistory",
+      "sdkMethod": "getPillarEpochHistory",
+      "wireMethod": "embedded.pillar.getPillarEpochHistory",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "PillarEpochHistoryList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getPillarsHistoryByEpoch",
+      "sdkMethod": "getPillarsHistoryByEpoch",
+      "wireMethod": "embedded.pillar.getPillarsHistoryByEpoch",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "epoch",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "PillarEpochHistoryList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getQsrRegistrationCost",
+      "sdkMethod": "getQsrRegistrationCost",
+      "wireMethod": "embedded.pillar.getQsrRegistrationCost",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "decimal-string",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.pillar.getUncollectedReward",
+      "sdkMethod": "getUncollectedReward",
+      "wireMethod": "embedded.pillar.getUncollectedReward",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "UncollectedReward",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.plasma.get",
+      "sdkMethod": "get",
+      "wireMethod": "embedded.plasma.get",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "PlasmaInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.plasma.getEntriesByAddress",
+      "sdkMethod": "getEntriesByAddress",
+      "wireMethod": "embedded.plasma.getEntriesByAddress",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "FusionEntryList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.plasma.getRequiredPoWForAccountBlock",
+      "sdkMethod": "getRequiredPoWForAccountBlock",
+      "wireMethod": "embedded.plasma.getRequiredPoWForAccountBlock",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "powParam",
+          "type": "GetRequiredPowParam",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "GetRequiredPowResponse",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.sentinel.getAllActive",
+      "sdkMethod": "getAllActive",
+      "wireMethod": "embedded.sentinel.getAllActive",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "SentinelInfoList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.sentinel.getByOwner",
+      "sdkMethod": "getByOwner",
+      "wireMethod": "embedded.sentinel.getByOwner",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "owner",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "SentinelInfo",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.embedded.sentinel.getDepositedQsr",
+      "sdkMethod": "getDepositedQsr",
+      "wireMethod": "embedded.sentinel.getDepositedQsr",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "decimal-string",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.sentinel.getFrontierRewardByPage",
+      "sdkMethod": "getFrontierRewardByPage",
+      "wireMethod": "embedded.sentinel.getFrontierRewardByPage",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "RewardHistoryList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.sentinel.getUncollectedReward",
+      "sdkMethod": "getUncollectedReward",
+      "wireMethod": "embedded.sentinel.getUncollectedReward",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "UncollectedReward",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.spork.getAll",
+      "sdkMethod": "getAll",
+      "wireMethod": "embedded.spork.getAll",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "SporkList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.stake.getEntriesByAddress",
+      "sdkMethod": "getEntriesByAddress",
+      "wireMethod": "embedded.stake.getEntriesByAddress",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "StakeList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.stake.getFrontierRewardByPage",
+      "sdkMethod": "getFrontierRewardByPage",
+      "wireMethod": "embedded.stake.getFrontierRewardByPage",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "RewardHistoryList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.stake.getUncollectedReward",
+      "sdkMethod": "getUncollectedReward",
+      "wireMethod": "embedded.stake.getUncollectedReward",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "UncollectedReward",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.swap.getAssets",
+      "sdkMethod": "getAssets",
+      "wireMethod": "embedded.swap.getAssets",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "SwapAssetList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.swap.getAssetsByKeyIdHash",
+      "sdkMethod": "getAssetsByKeyIdHash",
+      "wireMethod": "embedded.swap.getAssetsByKeyIdHash",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "keyIdHash",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "SwapAssetEntry",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.embedded.swap.getLegacyPillars",
+      "sdkMethod": "getLegacyPillars",
+      "wireMethod": "embedded.swap.getLegacyPillars",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "SwapLegacyPillarList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.token.getAll",
+      "sdkMethod": "getAll",
+      "wireMethod": "embedded.token.getAll",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "TokenList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.token.getByOwner",
+      "sdkMethod": "getByOwner",
+      "wireMethod": "embedded.token.getByOwner",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "TokenList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.embedded.token.getByZts",
+      "sdkMethod": "getByZts",
+      "wireMethod": "embedded.token.getByZts",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "tokenStandard",
+          "type": "TokenStandard",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "Token",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.ledger.getAccountBlockByHash",
+      "sdkMethod": "getAccountBlockByHash",
+      "wireMethod": "ledger.getAccountBlockByHash",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "hash",
+          "type": "Hash",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "AccountBlock",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.ledger.getAccountBlocksByHeight",
+      "sdkMethod": "getAccountBlocksByHeight",
+      "wireMethod": "ledger.getAccountBlocksByHeight",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "AccountBlockList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.ledger.getAccountBlocksByPage",
+      "sdkMethod": "getAccountBlocksByPage",
+      "wireMethod": "ledger.getAccountBlocksByPage",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "AccountBlockList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.ledger.getAccountInfoByAddress",
+      "sdkMethod": "getAccountInfoByAddress",
+      "wireMethod": "ledger.getAccountInfoByAddress",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "AccountInfo",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.ledger.getDetailedMomentumsByHeight",
+      "sdkMethod": "getDetailedMomentumsByHeight",
+      "wireMethod": "ledger.getDetailedMomentumsByHeight",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "height",
+          "type": "integer",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "DetailedMomentumList",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.ledger.getFrontierAccountBlock",
+      "sdkMethod": "getFrontierAccountBlock",
+      "wireMethod": "ledger.getFrontierAccountBlock",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "AccountBlock",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.ledger.getFrontierMomentum",
+      "sdkMethod": "getFrontierMomentum",
+      "wireMethod": "ledger.getFrontierMomentum",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "Momentum",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.ledger.getMomentumBeforeTime",
+      "sdkMethod": "getMomentumBeforeTime",
+      "wireMethod": "ledger.getMomentumBeforeTime",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "time",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "Momentum",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.ledger.getMomentumByHash",
+      "sdkMethod": "getMomentumByHash",
+      "wireMethod": "ledger.getMomentumByHash",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "hash",
+          "type": "Hash",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "Momentum",
+        "nullable": true
+      }
+    },
+    {
+      "id": "rpc.ledger.getMomentumsByHeight",
+      "sdkMethod": "getMomentumsByHeight",
+      "wireMethod": "ledger.getMomentumsByHeight",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "height",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "MomentumList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.ledger.getMomentumsByPage",
+      "sdkMethod": "getMomentumsByPage",
+      "wireMethod": "ledger.getMomentumsByPage",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 1024
+        }
+      ],
+      "result": {
+        "type": "MomentumList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.ledger.getUnconfirmedBlocksByAddress",
+      "sdkMethod": "getUnconfirmedBlocksByAddress",
+      "wireMethod": "ledger.getUnconfirmedBlocksByAddress",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 50
+        }
+      ],
+      "result": {
+        "type": "AccountBlockList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.ledger.getUnreceivedBlocksByAddress",
+      "sdkMethod": "getUnreceivedBlocksByAddress",
+      "wireMethod": "ledger.getUnreceivedBlocksByAddress",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "address",
+          "type": "Address",
+          "required": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "default": 50
+        }
+      ],
+      "result": {
+        "type": "AccountBlockList",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.ledger.publishRawTransaction",
+      "sdkMethod": "publishRawTransaction",
+      "wireMethod": "ledger.publishRawTransaction",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "accountBlockTemplate",
+          "type": "AccountBlockTemplate",
+          "required": true
+        }
+      ],
+      "result": {
+        "type": "null",
+        "nullable": true,
+        "sdkReturn": "published AccountBlockTemplate input"
+      }
+    },
+    {
+      "id": "rpc.ledger.subscribe",
+      "sdkMethod": "subscribeTo",
+      "wireMethod": "ledger.subscribe",
+      "transport": [
+        "websocket"
+      ],
+      "params": [
+        {
+          "name": "topic",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "result": {
+        "type": "subscription-id",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.stats.extraData",
+      "sdkMethod": "extraData",
+      "wireMethod": "stats.extraData",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "json-string",
+        "nullable": false,
+        "sdkReturn": "ExtraData"
+      }
+    },
+    {
+      "id": "rpc.stats.networkInfo",
+      "sdkMethod": "networkInfo",
+      "wireMethod": "stats.networkInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "NetworkInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.stats.osInfo",
+      "sdkMethod": "osInfo",
+      "wireMethod": "stats.osInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "OsInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.stats.processInfo",
+      "sdkMethod": "processInfo",
+      "wireMethod": "stats.processInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "ProcessInfo",
+        "nullable": false
+      }
+    },
+    {
+      "id": "rpc.stats.syncInfo",
+      "sdkMethod": "syncInfo",
+      "wireMethod": "stats.syncInfo",
+      "transport": [
+        "http",
+        "websocket"
+      ],
+      "params": [],
+      "result": {
+        "type": "SyncInfo",
+        "nullable": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/vectors.schema.json",
+  "title": "Zenon SDK deterministic vectors",
+  "type": "object",
+  "required": ["format", "group", "cases"],
+  "properties": {
+    "format": {"const": "znn-sdk-vectors/1"},
+    "group": {"type": "string", "minLength": 1},
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "operation", "input", "expected"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "operation": {"type": "string", "minLength": 1},
+          "input": {"type": "object"},
+          "expected": true
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

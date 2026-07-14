@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/rpc.schema.json",
+  "title": "Zenon JSON-RPC inventory",
+  "type": "object",
+  "required": ["format", "parameterStyle", "methods"],
+  "properties": {
+    "format": {"const": "znn-sdk-rpc/1"},
+    "parameterStyle": {"const": "positional"},
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sdkMethod", "wireMethod", "transport", "params", "result"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^rpc\\."},
+          "sdkMethod": {"type": "string"},
+          "wireMethod": {"type": "string"},
+          "transport": {
+            "type": "array",
+            "items": {"enum": ["http", "websocket"]},
+            "uniqueItems": true
+          },
+          "params": {"type": "array", "items": {"type": "object"}},
+          "result": {"type": "object", "required": ["type", "nullable"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

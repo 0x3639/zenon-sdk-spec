@@ -1,0 +1,18 @@
+{
+  "format": "znn-sdk-manifest/1",
+  "implementation": {
+    "name": "example-znn-sdk",
+    "version": "0.1.0",
+    "language": "Example",
+    "repository": "https://example.invalid/example-znn-sdk",
+    "commit": "0123456789abcdef"
+  },
+  "levels": ["core"],
+  "capabilities": {
+    "primitive.address": {"symbol": "types.Address"},
+    "primitive.hash": {"symbol": "types.Hash"},
+    "primitive.token-standard": {"symbol": "types.TokenStandard"},
+    "serialization.json": {"symbol": "encoding.ProtocolJSON"},
+    "amount.decimals": {"symbol": "amount.Convert"}
+  }
+}

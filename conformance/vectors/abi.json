@@ -1,0 +1,18 @@
+{
+  "format": "znn-sdk-vectors/1",
+  "group": "abi",
+  "cases": [
+    {
+      "id": "abi.selector.collect-reward",
+      "operation": "abi.selector",
+      "input": {"signature": "CollectReward()"},
+      "expected": "af43d3f0"
+    },
+    {
+      "id": "abi.selector.transfer",
+      "operation": "abi.selector",
+      "input": {"signature": "transfer(address,uint256)"},
+      "expected": "4b40e901"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/results.schema.json",
+  "title": "Zenon SDK vector results",
+  "type": "object",
+  "required": ["format", "implementation", "complete", "results"],
+  "properties": {
+    "format": {"const": "znn-sdk-results/1"},
+    "implementation": {"type": "object"},
+    "complete": {"type": "boolean"},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "actual": true,
+          "error": {"type": "string"}
+        },
+        "oneOf": [
+          {"required": ["actual"], "not": {"required": ["error"]}},
+          {"required": ["error"], "not": {"required": ["actual"]}}
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

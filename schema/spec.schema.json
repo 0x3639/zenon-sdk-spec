@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/spec.schema.json",
+  "title": "Zenon language-neutral SDK specification root",
+  "type": "object",
+  "required": [
+    "format",
+    "specVersion",
+    "status",
+    "source",
+    "conformance",
+    "requirements",
+    "wire",
+    "primitives",
+    "constants",
+    "abi",
+    "wallet",
+    "accountBlock"
+  ],
+  "properties": {
+    "format": {"const": "znn-sdk-spec/1"},
+    "specVersion": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {"enum": ["draft", "stable", "deprecated"]},
+    "source": {
+      "type": "object",
+      "required": ["repository", "tag", "commit", "packageVersion", "retrieved"],
+      "properties": {
+        "repository": {"type": "string"},
+        "tag": {"type": "string"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "packageVersion": {"type": "string"},
+        "retrieved": {"type": "string", "format": "date"}
+      },
+      "additionalProperties": false
+    },
+    "normativeDocuments": {"type": "array", "items": {"type": "string"}},
+    "conformance": {"type": "object"},
+    "requirements": {"type": "object"},
+    "wire": {"type": "object"},
+    "primitives": {"type": "object"},
+    "constants": {"type": "object"},
+    "abi": {"type": "object"},
+    "wallet": {"type": "object"},
+    "accountBlock": {"type": "object"},
+    "behaviors": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": false
+}

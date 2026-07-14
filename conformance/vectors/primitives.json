@@ -1,0 +1,45 @@
+{
+  "format": "znn-sdk-vectors/1",
+  "group": "core-primitives",
+  "cases": [
+    {
+      "id": "hash.sha3-256.hello-world",
+      "operation": "hash.sha3-256",
+      "input": {"utf8": "hello world"},
+      "expected": "644bcc7e564373040999aac89e7622f3ca71fba1d972fd94a31c3bfbf24e3938"
+    },
+    {
+      "id": "hash.sha3-256.empty",
+      "operation": "hash.sha3-256",
+      "input": {"hex": ""},
+      "expected": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+    },
+    {
+      "id": "address.from-core.zero",
+      "operation": "address.from-core",
+      "input": {"coreHex": "0000000000000000000000000000000000000000"},
+      "expected": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+    },
+    {
+      "id": "address.from-public-key.reference",
+      "operation": "address.from-public-key",
+      "input": {"publicKeyHex": "881967d6529347a07f73ee2c5f0596b1b4bce44b828ac0a1fd77a0c3f1903559"},
+      "expected": "z1qq9n7fpaqd8lpcljandzmx4xtku9w4ftwyg0mq"
+    },
+    {
+      "id": "token-standard.from-core.zero",
+      "operation": "token-standard.from-core",
+      "input": {"coreHex": "00000000000000000000"},
+      "expected": "zts1qqqqqqqqqqqqqqqqtq587y"
+    },
+    {
+      "id": "hash-height.to-bytes.height-100",
+      "operation": "hash-height.to-bytes",
+      "input": {
+        "hash": "644bcc7e564373040999aac89e7622f3ca71fba1d972fd94a31c3bfbf24e3938",
+        "height": "100"
+      },
+      "expected": "644bcc7e564373040999aac89e7622f3ca71fba1d972fd94a31c3bfbf24e39380000000000000064"
+    }
+  ]
+}

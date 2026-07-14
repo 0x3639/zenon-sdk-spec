@@ -1,0 +1,36 @@
+{
+  "format": "znn-sdk-vectors/1",
+  "group": "amounts",
+  "cases": [
+    {
+      "id": "amount.to-base-units.znn",
+      "operation": "amount.to-base-units",
+      "input": {"amount": "1.5", "decimals": 8},
+      "expected": "150000000"
+    },
+    {
+      "id": "amount.to-base-units.truncate-positive",
+      "operation": "amount.to-base-units",
+      "input": {"amount": "123.456", "decimals": 2},
+      "expected": "12345"
+    },
+    {
+      "id": "amount.to-base-units.truncate-negative",
+      "operation": "amount.to-base-units",
+      "input": {"amount": "-123.456", "decimals": 2},
+      "expected": "-12345"
+    },
+    {
+      "id": "amount.from-base-units.znn",
+      "operation": "amount.from-base-units",
+      "input": {"amount": "150000000", "decimals": 8},
+      "expected": "1.5"
+    },
+    {
+      "id": "amount.from-base-units.smallest",
+      "operation": "amount.from-base-units",
+      "input": {"amount": "1", "decimals": 8},
+      "expected": "0.00000001"
+    }
+  ]
+}
