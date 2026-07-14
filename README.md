@@ -16,6 +16,12 @@ The project has two jobs:
   constants, capability levels, and behavior requirements.
 - `spec/rpc.json` defines positional JSON-RPC calls and result model names.
 - `spec/embedded-abi.json` defines the embedded-contract ABI.
+- `spec/models.json` defines all reference wire models and enums.
+- `spec/builders.json` defines every embedded transaction builder.
+- `spec/protocol.json` defines transaction preparation, PoW, key files, and transport behavior.
+- `spec/api-surface.json` defines language-neutral SDK lifecycle, primitive,
+  wallet, block, amount, ABI, and PoW operations.
+- `spec/reference-divergences.json` records reviewed cases where canonical protocol behavior differs from the pinned SDK.
 - `conformance/vectors/*.json` contains implementation-independent test vectors.
 - `schema/*.schema.json` defines the accepted shape of spec, manifest, and result
   files.
@@ -36,8 +42,9 @@ python3 tools/znn_spec.py check-manifest examples/target-manifest.example.json
 python3 tools/znn_spec.py check-results examples/results.example.json
 ```
 
-`audit-reference` is a drift detector: it compares the pinned spec with the RPC
-methods and embedded ABI extracted from a checkout of the TypeScript SDK.
+`audit-reference` is a drift detector: it compares the pinned spec with the RPC,
+model, enum, builder, and embedded ABI inventories extracted from a checkout of
+the TypeScript SDK.
 
 ## Checking another language SDK
 
@@ -52,11 +59,13 @@ written in any language and run in that SDK's normal build environment. See
 
 ## Scope and maturity
 
-Version `0.1` establishes the repository format, the complete reference RPC and
-embedded ABI inventories, core serialization rules, and deterministic primitive
-and wallet vectors. Model field schemas, block signing, PoW, encrypted key files,
-and live-node integration vectors remain explicit coverage gaps rather than
-being guessed from implementation details. See [`docs/coverage.md`](docs/coverage.md).
+Version `1.0` covers the complete language-neutral protocol surface of the
+pinned SDK: 77 RPC methods, 73 model classes, 6 enums, 68 embedded builders, 84
+embedded ABI functions, transaction hashing/signing, PoW verification, key-file
+interoperability, transports, and subscriptions. Deterministic vectors include
+reviewed corrections for known reference defects. Live-node tests are optional
+because their results depend on mutable network state. See
+[`docs/coverage.md`](docs/coverage.md).
 
 ## Design rules
 

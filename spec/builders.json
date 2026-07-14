@@ -1,0 +1,1954 @@
+{
+  "format": "znn-sdk-builders/1",
+  "builders": [
+    {
+      "id": "builder.accelerator.addPhase",
+      "contract": "Accelerator",
+      "abiContract": "Accelerator",
+      "sdkMethod": "addPhase",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "url",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "znnFundsNeeded",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "qsrFundsNeeded",
+          "sourceType": "bigint",
+          "required": true
+        }
+      ],
+      "addressConstant": "ACCELERATOR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "AddPhase",
+      "abiArguments": [
+        "id.getBytes()",
+        "name",
+        "description",
+        "url",
+        "znnFundsNeeded.toString()",
+        "qsrFundsNeeded.toString()"
+      ],
+      "source": "src/api/embedded/accelerator.ts"
+    },
+    {
+      "id": "builder.accelerator.createProject",
+      "contract": "Accelerator",
+      "abiContract": "Accelerator",
+      "sdkMethod": "createProject",
+      "params": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "url",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "znnFundsNeeded",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "qsrFundsNeeded",
+          "sourceType": "bigint",
+          "required": true
+        }
+      ],
+      "addressConstant": "ACCELERATOR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "100000000n",
+      "abiFunction": "CreateProject",
+      "abiArguments": [
+        "name",
+        "description",
+        "url",
+        "znnFundsNeeded.toString()",
+        "qsrFundsNeeded.toString()"
+      ],
+      "source": "src/api/embedded/accelerator.ts",
+      "referenceDivergence": {
+        "referenceAmount": "PROPOSAL_CREATION_COST_IN_ZNN",
+        "reason": "v1.0.5 uses 10 base units; go-zenon ProjectCreationAmount is 1 ZNN (100000000 base units)."
+      }
+    },
+    {
+      "id": "builder.accelerator.donate",
+      "contract": "Accelerator",
+      "abiContract": "Accelerator",
+      "sdkMethod": "donate",
+      "params": [
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "zts",
+          "sourceType": "TokenStandard",
+          "required": true
+        }
+      ],
+      "addressConstant": "ACCELERATOR_ADDRESS",
+      "tokenStandard": "zts",
+      "amount": "amount",
+      "abiFunction": "Donate",
+      "abiArguments": [],
+      "source": "src/api/embedded/accelerator.ts"
+    },
+    {
+      "id": "builder.accelerator.updatePhase",
+      "contract": "Accelerator",
+      "abiContract": "Accelerator",
+      "sdkMethod": "updatePhase",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "url",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "znnFundsNeeded",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "qsrFundsNeeded",
+          "sourceType": "bigint",
+          "required": true
+        }
+      ],
+      "addressConstant": "ACCELERATOR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "UpdatePhase",
+      "abiArguments": [
+        "id.getBytes()",
+        "name",
+        "description",
+        "url",
+        "znnFundsNeeded.toString()",
+        "qsrFundsNeeded.toString()"
+      ],
+      "source": "src/api/embedded/accelerator.ts"
+    },
+    {
+      "id": "builder.accelerator.voteByName",
+      "contract": "Accelerator",
+      "abiContract": "Accelerator",
+      "sdkMethod": "voteByName",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "pillarName",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "vote",
+          "sourceType": "number",
+          "required": true
+        }
+      ],
+      "addressConstant": "ACCELERATOR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "VoteByName",
+      "abiArguments": [
+        "id.getBytes()",
+        "pillarName",
+        "vote"
+      ],
+      "source": "src/api/embedded/accelerator.ts"
+    },
+    {
+      "id": "builder.accelerator.voteByProdAddress",
+      "contract": "Accelerator",
+      "abiContract": "Accelerator",
+      "sdkMethod": "voteByProdAddress",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "vote",
+          "sourceType": "number",
+          "required": true
+        }
+      ],
+      "addressConstant": "ACCELERATOR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "VoteByProdAddress",
+      "abiArguments": [
+        "id.getBytes()",
+        "vote"
+      ],
+      "source": "src/api/embedded/accelerator.ts"
+    },
+    {
+      "id": "builder.bridge.changeAdministrator",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "changeAdministrator",
+      "params": [
+        {
+          "name": "administrator",
+          "sourceType": "Address",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "ChangeAdministrator",
+      "abiArguments": [
+        "administrator.toString()"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.changeTssECDSAPubKey",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "changeTssECDSAPubKey",
+      "params": [
+        {
+          "name": "pubKey",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "oldPubKeySignature",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "newPubKeySignature",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "ChangeTssECDSAPubKey",
+      "abiArguments": [
+        "pubKey",
+        "oldPubKeySignature",
+        "newPubKeySignature"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.emergency",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "emergency",
+      "params": [],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Emergency",
+      "abiArguments": [],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.halt",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "halt",
+      "params": [
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Halt",
+      "abiArguments": [
+        "signature"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.nominateGuardians",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "nominateGuardians",
+      "params": [
+        {
+          "name": "guardians",
+          "sourceType": "Address[]",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "NominateGuardians",
+      "abiArguments": [
+        "guardians.map(address => address.toString())"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.proposeAdministrator",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "proposeAdministrator",
+      "params": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "ProposeAdministrator",
+      "abiArguments": [
+        "address.toString()"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.redeem",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "redeem",
+      "params": [
+        {
+          "name": "transactionHash",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "logIndex",
+          "sourceType": "number",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Redeem",
+      "abiArguments": [
+        "transactionHash.getBytes()",
+        "logIndex"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.removeNetwork",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "removeNetwork",
+      "params": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "RemoveNetwork",
+      "abiArguments": [
+        "networkClass",
+        "chainId"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.removeTokenPair",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "removeTokenPair",
+      "params": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "RemoveTokenPair",
+      "abiArguments": [
+        "networkClass",
+        "chainId",
+        "tokenStandard.toString()",
+        "tokenAddress"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.revokeUnwrapRequest",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "revokeUnwrapRequest",
+      "params": [
+        {
+          "name": "transactionHash",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "logIndex",
+          "sourceType": "number",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "RevokeUnwrapRequest",
+      "abiArguments": [
+        "transactionHash.getBytes()",
+        "logIndex"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.setAllowKeyGen",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "setAllowKeyGen",
+      "params": [
+        {
+          "name": "allowKeyGen",
+          "sourceType": "boolean",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetAllowKeyGen",
+      "abiArguments": [
+        "allowKeyGen"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.setBridgeMetadata",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "setBridgeMetadata",
+      "params": [
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetBridgeMetadata",
+      "abiArguments": [
+        "metadata"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.setNetwork",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "setNetwork",
+      "params": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "contractAddress",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetNetwork",
+      "abiArguments": [
+        "networkClass",
+        "chainId",
+        "name",
+        "contractAddress",
+        "metadata"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.setNetworkMetadata",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "setNetworkMetadata",
+      "params": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetNetworkMetadata",
+      "abiArguments": [
+        "networkClass",
+        "chainId",
+        "metadata"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.setOrchestratorInfo",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "setOrchestratorInfo",
+      "params": [
+        {
+          "name": "windowSize",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "keyGenThreshold",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "confirmationsToFinality",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "estimatedMomentumTime",
+          "sourceType": "number",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetOrchestratorInfo",
+      "abiArguments": [
+        "windowSize",
+        "keyGenThreshold",
+        "confirmationsToFinality",
+        "estimatedMomentumTime"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.setTokenPair",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "setTokenPair",
+      "params": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "bridgeable",
+          "sourceType": "boolean",
+          "required": true
+        },
+        {
+          "name": "redeemable",
+          "sourceType": "boolean",
+          "required": true
+        },
+        {
+          "name": "owned",
+          "sourceType": "boolean",
+          "required": true
+        },
+        {
+          "name": "minAmount",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "feePercentage",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "redeemDelay",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetTokenPair",
+      "abiArguments": [
+        "networkClass",
+        "chainId",
+        "tokenStandard.toString()",
+        "tokenAddress",
+        "bridgeable",
+        "redeemable",
+        "owned",
+        "minAmount.toString()",
+        "feePercentage",
+        "redeemDelay",
+        "metadata"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.unhalt",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "unhalt",
+      "params": [],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Unhalt",
+      "abiArguments": [],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.unwrapToken",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "unwrapToken",
+      "params": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "transactionHash",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "logIndex",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "UnwrapToken",
+      "abiArguments": [
+        "networkClass",
+        "chainId",
+        "transactionHash.getBytes()",
+        "logIndex",
+        "toAddress.toString()",
+        "tokenAddress",
+        "amount.toString()",
+        "signature"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.updateWrapRequest",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "updateWrapRequest",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "UpdateWrapRequest",
+      "abiArguments": [
+        "id.getBytes()",
+        "signature"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.bridge.wrapToken",
+      "contract": "Bridge",
+      "abiContract": "Bridge",
+      "sdkMethod": "wrapToken",
+      "params": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true
+        }
+      ],
+      "addressConstant": "BRIDGE_ADDRESS",
+      "tokenStandard": "tokenStandard",
+      "amount": "amount",
+      "abiFunction": "WrapToken",
+      "abiArguments": [
+        "networkClass",
+        "chainId",
+        "toAddress"
+      ],
+      "source": "src/api/embedded/bridge.ts"
+    },
+    {
+      "id": "builder.htlc.allowProxyUnlock",
+      "contract": "Htlc",
+      "abiContract": "Htlc",
+      "sdkMethod": "allowProxyUnlock",
+      "params": [],
+      "addressConstant": "HTLC_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "AllowProxyUnlock",
+      "abiArguments": [],
+      "source": "src/api/embedded/htlc.ts"
+    },
+    {
+      "id": "builder.htlc.create",
+      "contract": "Htlc",
+      "abiContract": "Htlc",
+      "sdkMethod": "create",
+      "params": [
+        {
+          "name": "token",
+          "sourceType": "TokenStandard",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "hashLocked",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "expirationTime",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "hashType",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "keyMaxSize",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "hashLock",
+          "sourceType": "Uint8Array | null",
+          "required": true
+        }
+      ],
+      "addressConstant": "HTLC_ADDRESS",
+      "tokenStandard": "token",
+      "amount": "amount",
+      "abiFunction": "Create",
+      "abiArguments": [
+        "hashLocked.toString()",
+        "expirationTime",
+        "hashType",
+        "keyMaxSize",
+        "hashLock"
+      ],
+      "source": "src/api/embedded/htlc.ts"
+    },
+    {
+      "id": "builder.htlc.denyProxyUnlock",
+      "contract": "Htlc",
+      "abiContract": "Htlc",
+      "sdkMethod": "denyProxyUnlock",
+      "params": [],
+      "addressConstant": "HTLC_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "DenyProxyUnlock",
+      "abiArguments": [],
+      "source": "src/api/embedded/htlc.ts"
+    },
+    {
+      "id": "builder.htlc.reclaim",
+      "contract": "Htlc",
+      "abiContract": "Htlc",
+      "sdkMethod": "reclaim",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        }
+      ],
+      "addressConstant": "HTLC_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Reclaim",
+      "abiArguments": [
+        "id.getBytes()"
+      ],
+      "source": "src/api/embedded/htlc.ts"
+    },
+    {
+      "id": "builder.htlc.unlock",
+      "contract": "Htlc",
+      "abiContract": "Htlc",
+      "sdkMethod": "unlock",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        },
+        {
+          "name": "preimage",
+          "sourceType": "Uint8Array | null",
+          "required": true
+        }
+      ],
+      "addressConstant": "HTLC_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Unlock",
+      "abiArguments": [
+        "id.getBytes()",
+        "preimage"
+      ],
+      "source": "src/api/embedded/htlc.ts"
+    },
+    {
+      "id": "builder.liquidity.cancelLiquidityStake",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "cancelLiquidityStake",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "CancelLiquidityStake",
+      "abiArguments": [
+        "id.getBytes()"
+      ],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.changeAdministrator",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "changeAdministrator",
+      "params": [
+        {
+          "name": "administrator",
+          "sourceType": "Address",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "ChangeAdministrator",
+      "abiArguments": [
+        "administrator.toString()"
+      ],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.collectReward",
+      "contract": "Liquidity",
+      "abiContract": "Common",
+      "sdkMethod": "collectReward",
+      "params": [],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "CollectReward",
+      "abiArguments": [],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.emergency",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "emergency",
+      "params": [],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Emergency",
+      "abiArguments": [],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.liquidityStake",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "liquidityStake",
+      "params": [
+        {
+          "name": "durationInSec",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "zts",
+          "sourceType": "TokenStandard",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "zts",
+      "amount": "amount",
+      "abiFunction": "LiquidityStake",
+      "abiArguments": [
+        "durationInSec"
+      ],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.nominateGuardians",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "nominateGuardians",
+      "params": [
+        {
+          "name": "guardians",
+          "sourceType": "Address[]",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "NominateGuardians",
+      "abiArguments": [
+        "guardians.map(address => address.toString())"
+      ],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.proposeAdministrator",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "proposeAdministrator",
+      "params": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "ProposeAdministrator",
+      "abiArguments": [
+        "address.toString()"
+      ],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.setAdditionalReward",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "setAdditionalReward",
+      "params": [
+        {
+          "name": "znnReward",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "qsrReward",
+          "sourceType": "number",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetAdditionalReward",
+      "abiArguments": [
+        "znnReward",
+        "qsrReward"
+      ],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.setIsHalted",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "setIsHalted",
+      "params": [
+        {
+          "name": "isHalted",
+          "sourceType": "boolean",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetIsHalted",
+      "abiArguments": [
+        "isHalted"
+      ],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.liquidity.setTokenTuple",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "setTokenTuple",
+      "params": [
+        {
+          "name": "tokenStandards",
+          "sourceType": "string[]",
+          "required": true
+        },
+        {
+          "name": "znnPercentages",
+          "sourceType": "number[]",
+          "required": true
+        },
+        {
+          "name": "qsrPercentages",
+          "sourceType": "number[]",
+          "required": true
+        },
+        {
+          "name": "minAmounts",
+          "sourceType": "bigint[]",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "SetTokenTuple",
+      "abiArguments": [
+        "tokenStandards",
+        "znnPercentages",
+        "qsrPercentages",
+        "minAmounts.map(base-10 string)"
+      ],
+      "source": "src/api/embedded/liquidity.ts",
+      "referenceDivergence": {
+        "referenceParams": [
+          {
+            "name": "tokenStandards",
+            "sourceType": "string",
+            "required": true
+          },
+          {
+            "name": "znnPercentages",
+            "sourceType": "number",
+            "required": true
+          },
+          {
+            "name": "qsrPercentages",
+            "sourceType": "number",
+            "required": true
+          },
+          {
+            "name": "minAmounts",
+            "sourceType": "bigint",
+            "required": true
+          }
+        ],
+        "referenceAbiArguments": [
+          "tokenStandards",
+          "znnPercentages",
+          "qsrPercentages",
+          "minAmounts.toString()"
+        ],
+        "reason": "v1.0.5 declares scalars and stringifies minAmounts; the ABI and canonical Dart SDK require four arrays."
+      }
+    },
+    {
+      "id": "builder.liquidity.unlockLiquidityStakeEntries",
+      "contract": "Liquidity",
+      "abiContract": "Liquidity",
+      "sdkMethod": "unlockLiquidityStakeEntries",
+      "params": [
+        {
+          "name": "zts",
+          "sourceType": "TokenStandard",
+          "required": true
+        }
+      ],
+      "addressConstant": "LIQUIDITY_ADDRESS",
+      "tokenStandard": "zts",
+      "amount": "0n",
+      "abiFunction": "UnlockLiquidityStakeEntries",
+      "abiArguments": [],
+      "source": "src/api/embedded/liquidity.ts"
+    },
+    {
+      "id": "builder.pillar.collectRewards",
+      "contract": "Pillar",
+      "abiContract": "Common",
+      "sdkMethod": "collectRewards",
+      "params": [],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "CollectReward",
+      "abiArguments": [],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.pillar.delegate",
+      "contract": "Pillar",
+      "abiContract": "Pillar",
+      "sdkMethod": "delegate",
+      "params": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Delegate",
+      "abiArguments": [
+        "name"
+      ],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.pillar.depositQsr",
+      "contract": "Pillar",
+      "abiContract": "Common",
+      "sdkMethod": "depositQsr",
+      "params": [
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        }
+      ],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "amount",
+      "abiFunction": "DepositQsr",
+      "abiArguments": [],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.pillar.register",
+      "contract": "Pillar",
+      "abiContract": "Pillar",
+      "sdkMethod": "register",
+      "params": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "producerAddress",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "rewardAddress",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "giveBlockRewardPercentage",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "0"
+        },
+        {
+          "name": "giveDelegateRewardPercentage",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "100"
+        }
+      ],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "PILLAR_REGISTER_ZNN_AMOUNT",
+      "abiFunction": "Register",
+      "abiArguments": [
+        "name",
+        "producerAddress.toString()",
+        "rewardAddress.toString()",
+        "giveBlockRewardPercentage",
+        "giveDelegateRewardPercentage"
+      ],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.pillar.registerLegacy",
+      "contract": "Pillar",
+      "abiContract": "Pillar",
+      "sdkMethod": "registerLegacy",
+      "params": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "producerAddress",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "rewardAddress",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "publicKey",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "giveBlockRewardPercentage",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "0"
+        },
+        {
+          "name": "giveDelegateRewardPercentage",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "100"
+        }
+      ],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "PILLAR_REGISTER_ZNN_AMOUNT",
+      "abiFunction": "RegisterLegacy",
+      "abiArguments": [
+        "name",
+        "producerAddress.toString()",
+        "rewardAddress.toString()",
+        "giveBlockRewardPercentage",
+        "giveDelegateRewardPercentage",
+        "publicKey",
+        "signature"
+      ],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.pillar.revoke",
+      "contract": "Pillar",
+      "abiContract": "Pillar",
+      "sdkMethod": "revoke",
+      "params": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Revoke",
+      "abiArguments": [
+        "name"
+      ],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.pillar.undelegate",
+      "contract": "Pillar",
+      "abiContract": "Pillar",
+      "sdkMethod": "undelegate",
+      "params": [],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Undelegate",
+      "abiArguments": [],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.pillar.updatePillar",
+      "contract": "Pillar",
+      "abiContract": "Pillar",
+      "sdkMethod": "updatePillar",
+      "params": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "producerAddress",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "rewardAddress",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "giveBlockRewardPercentage",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "0"
+        },
+        {
+          "name": "giveDelegateRewardPercentage",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "100"
+        }
+      ],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "UpdatePillar",
+      "abiArguments": [
+        "name",
+        "producerAddress.toString()",
+        "rewardAddress.toString()",
+        "giveBlockRewardPercentage",
+        "giveDelegateRewardPercentage"
+      ],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.pillar.withdrawQsr",
+      "contract": "Pillar",
+      "abiContract": "Common",
+      "sdkMethod": "withdrawQsr",
+      "params": [],
+      "addressConstant": "PILLAR_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "WithdrawQsr",
+      "abiArguments": [],
+      "source": "src/api/embedded/pillar.ts"
+    },
+    {
+      "id": "builder.plasma.cancel",
+      "contract": "Plasma",
+      "abiContract": "Plasma",
+      "sdkMethod": "cancel",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        }
+      ],
+      "addressConstant": "PLASMA_ADDRESS",
+      "tokenStandard": "QSR_ZTS",
+      "amount": "0n",
+      "abiFunction": "CancelFuse",
+      "abiArguments": [
+        "id.getBytes()"
+      ],
+      "source": "src/api/embedded/plasma.ts"
+    },
+    {
+      "id": "builder.plasma.fuse",
+      "contract": "Plasma",
+      "abiContract": "Plasma",
+      "sdkMethod": "fuse",
+      "params": [
+        {
+          "name": "beneficiary",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "sourceType": "BigNumberish",
+          "required": true
+        }
+      ],
+      "addressConstant": "PLASMA_ADDRESS",
+      "tokenStandard": "QSR_ZTS",
+      "amount": "amount",
+      "abiFunction": "Fuse",
+      "abiArguments": [
+        "beneficiary.toString()"
+      ],
+      "source": "src/api/embedded/plasma.ts"
+    },
+    {
+      "id": "builder.sentinel.collectRewards",
+      "contract": "Sentinel",
+      "abiContract": "Common",
+      "sdkMethod": "collectRewards",
+      "params": [],
+      "addressConstant": "SENTINEL_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "CollectReward",
+      "abiArguments": [],
+      "source": "src/api/embedded/sentinel.ts"
+    },
+    {
+      "id": "builder.sentinel.depositQsr",
+      "contract": "Sentinel",
+      "abiContract": "Common",
+      "sdkMethod": "depositQsr",
+      "params": [
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        }
+      ],
+      "addressConstant": "SENTINEL_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "amount",
+      "abiFunction": "DepositQsr",
+      "abiArguments": [],
+      "source": "src/api/embedded/sentinel.ts"
+    },
+    {
+      "id": "builder.sentinel.register",
+      "contract": "Sentinel",
+      "abiContract": "Sentinel",
+      "sdkMethod": "register",
+      "params": [],
+      "addressConstant": "SENTINEL_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "SENTINEL_REGISTER_ZNN_AMOUNT",
+      "abiFunction": "Register",
+      "abiArguments": [],
+      "source": "src/api/embedded/sentinel.ts"
+    },
+    {
+      "id": "builder.sentinel.revoke",
+      "contract": "Sentinel",
+      "abiContract": "Sentinel",
+      "sdkMethod": "revoke",
+      "params": [],
+      "addressConstant": "SENTINEL_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Revoke",
+      "abiArguments": [],
+      "source": "src/api/embedded/sentinel.ts"
+    },
+    {
+      "id": "builder.sentinel.withdrawQsr",
+      "contract": "Sentinel",
+      "abiContract": "Common",
+      "sdkMethod": "withdrawQsr",
+      "params": [],
+      "addressConstant": "SENTINEL_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "WithdrawQsr",
+      "abiArguments": [],
+      "source": "src/api/embedded/sentinel.ts"
+    },
+    {
+      "id": "builder.spork.activateSpork",
+      "contract": "Spork",
+      "abiContract": "Spork",
+      "sdkMethod": "activateSpork",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        }
+      ],
+      "addressConstant": "SPORK_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "ActivateSpork",
+      "abiArguments": [
+        "id.getBytes()"
+      ],
+      "source": "src/api/embedded/spork.ts"
+    },
+    {
+      "id": "builder.spork.createSpork",
+      "contract": "Spork",
+      "abiContract": "Spork",
+      "sdkMethod": "createSpork",
+      "params": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "SPORK_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "CreateSpork",
+      "abiArguments": [
+        "name",
+        "description"
+      ],
+      "source": "src/api/embedded/spork.ts"
+    },
+    {
+      "id": "builder.stake.cancel",
+      "contract": "Stake",
+      "abiContract": "Stake",
+      "sdkMethod": "cancel",
+      "params": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true
+        }
+      ],
+      "addressConstant": "STAKE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Cancel",
+      "abiArguments": [
+        "id.getBytes()"
+      ],
+      "source": "src/api/embedded/stake.ts"
+    },
+    {
+      "id": "builder.stake.collectReward",
+      "contract": "Stake",
+      "abiContract": "Common",
+      "sdkMethod": "collectReward",
+      "params": [],
+      "addressConstant": "STAKE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "CollectReward",
+      "abiArguments": [],
+      "source": "src/api/embedded/stake.ts"
+    },
+    {
+      "id": "builder.stake.stake",
+      "contract": "Stake",
+      "abiContract": "Stake",
+      "sdkMethod": "stake",
+      "params": [
+        {
+          "name": "durationInSec",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        }
+      ],
+      "addressConstant": "STAKE_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "amount",
+      "abiFunction": "Stake",
+      "abiArguments": [
+        "durationInSec"
+      ],
+      "source": "src/api/embedded/stake.ts"
+    },
+    {
+      "id": "builder.swap.retrieveAssets",
+      "contract": "Swap",
+      "abiContract": "Swap",
+      "sdkMethod": "retrieveAssets",
+      "params": [
+        {
+          "name": "pubKey",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "required": true
+        }
+      ],
+      "addressConstant": "SWAP_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "RetrieveAssets",
+      "abiArguments": [
+        "pubKey",
+        "signature"
+      ],
+      "source": "src/api/embedded/swap.ts"
+    },
+    {
+      "id": "builder.token.burnToken",
+      "contract": "Token",
+      "abiContract": "Token",
+      "sdkMethod": "burnToken",
+      "params": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        }
+      ],
+      "addressConstant": "TOKEN_ADDRESS",
+      "tokenStandard": "tokenStandard",
+      "amount": "amount",
+      "abiFunction": "Burn",
+      "abiArguments": [],
+      "source": "src/api/embedded/token.ts"
+    },
+    {
+      "id": "builder.token.issueToken",
+      "contract": "Token",
+      "abiContract": "Token",
+      "sdkMethod": "issueToken",
+      "params": [
+        {
+          "name": "tokenName",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "tokenSymbol",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "tokenDomain",
+          "sourceType": "string",
+          "required": true
+        },
+        {
+          "name": "totalSupply",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "maxSupply",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "decimals",
+          "sourceType": "number",
+          "required": true
+        },
+        {
+          "name": "mintable",
+          "sourceType": "boolean",
+          "required": true
+        },
+        {
+          "name": "burnable",
+          "sourceType": "boolean",
+          "required": true
+        },
+        {
+          "name": "utility",
+          "sourceType": "boolean",
+          "required": true
+        }
+      ],
+      "addressConstant": "TOKEN_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "ONE_ZNN",
+      "abiFunction": "IssueToken",
+      "abiArguments": [
+        "tokenName",
+        "tokenSymbol",
+        "tokenDomain",
+        "totalSupply.toString()",
+        "maxSupply.toString()",
+        "decimals",
+        "mintable",
+        "burnable",
+        "utility"
+      ],
+      "source": "src/api/embedded/token.ts"
+    },
+    {
+      "id": "builder.token.mint",
+      "contract": "Token",
+      "abiContract": "Token",
+      "sdkMethod": "mint",
+      "params": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true
+        },
+        {
+          "name": "receiveAddress",
+          "sourceType": "Address",
+          "required": true
+        }
+      ],
+      "addressConstant": "TOKEN_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "Mint",
+      "abiArguments": [
+        "tokenStandard.toString()",
+        "amount.toString()",
+        "receiveAddress.toString()"
+      ],
+      "source": "src/api/embedded/token.ts"
+    },
+    {
+      "id": "builder.token.updateToken",
+      "contract": "Token",
+      "abiContract": "Token",
+      "sdkMethod": "updateToken",
+      "params": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true
+        },
+        {
+          "name": "owner",
+          "sourceType": "Address",
+          "required": true
+        },
+        {
+          "name": "isMintable",
+          "sourceType": "boolean",
+          "required": true
+        },
+        {
+          "name": "isBurnable",
+          "sourceType": "boolean",
+          "required": true
+        }
+      ],
+      "addressConstant": "TOKEN_ADDRESS",
+      "tokenStandard": "ZNN_ZTS",
+      "amount": "0n",
+      "abiFunction": "UpdateToken",
+      "abiArguments": [
+        "tokenStandard.toString()",
+        "owner.toString()",
+        "isMintable",
+        "isBurnable"
+      ],
+      "source": "src/api/embedded/token.ts"
+    }
+  ]
+}

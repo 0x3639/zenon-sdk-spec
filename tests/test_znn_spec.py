@@ -40,6 +40,23 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertIn("missing required capability: rpc.ledger.getFrontierMomentum", errors)
         self.assertNotIn("missing required capability: rpc.ledger.publishRawTransaction", errors)
 
+    def test_core_includes_hash_height_primitive(self):
+        spec = znn_spec.load_json(ROOT / "spec" / "znn-sdk.json")
+        required = znn_spec.required_capabilities(spec, ["core"])
+        self.assertIn("primitive.hash-height", required)
+
+    def test_contracts_expand_all_builders_and_abi_functions(self):
+        spec = znn_spec.load_json(ROOT / "spec" / "znn-sdk.json")
+        required = znn_spec.required_capabilities(spec, ["contracts"])
+        builder_count = len(znn_spec.load_json(ROOT / "spec" / "builders.json")["builders"])
+        abi_count = sum(
+            entry["type"] == "function"
+            for contract in znn_spec.load_json(ROOT / "spec" / "embedded-abi.json")["contracts"]
+            for entry in contract["entries"]
+        )
+        self.assertEqual(sum(item.startswith("builder.") for item in required), builder_count)
+        self.assertEqual(sum(item.startswith("abi.") for item in required), abi_count)
+
     def test_partial_results_are_allowed_when_not_complete(self):
         errors = znn_spec.check_results(ROOT / "examples" / "results.example.json")
         self.assertEqual(errors, [])
@@ -59,9 +76,13 @@ class SourceInventoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             api = root / "src" / "api"
+            api_embedded = api / "embedded"
             embedded = root / "src" / "embedded"
+            model = root / "src" / "model"
             api.mkdir(parents=True)
+            api_embedded.mkdir(parents=True)
             embedded.mkdir(parents=True)
+            model.mkdir(parents=True)
             (api / "demo.ts").write_text(
                 """
                 export class DemoApi {
@@ -84,12 +105,35 @@ class SourceInventoryTests(unittest.TestCase):
                 }
                 """
             )
+            (api_embedded / "demo.ts").write_text(
+                """
+                export class DemoApi {
+                  run(value: number): AccountBlockTemplate {
+                    return AccountBlockTemplate.callContract(
+                      DEMO_ADDRESS, ZNN_ZTS, 0n, Demo.encodeCall("Run", [])
+                    );
+                  }
+                }
+                """
+            )
+            (model / "demo.ts").write_text(
+                """
+                export class DemoModel extends Model {
+                  constructor(public value: number) { super(); }
+                  static fromJson(json: any): DemoModel {
+                    return new DemoModel(json.value);
+                  }
+                }
+                """
+            )
             extracted = znn_spec.inventory(root)
 
         self.assertEqual(extracted["rpc"][0]["sdkMethod"], "getAll")
         self.assertEqual(extracted["rpc"][0]["wireMethod"], "demo.getAll")
         self.assertEqual(extracted["rpc"][0]["params"][0]["sourceType"], "number")
         self.assertEqual(extracted["embeddedAbi"][0]["entries"][0]["name"], "Run")
+        self.assertEqual(extracted["builders"][0]["id"], "builder.demo.run")
+        self.assertEqual(extracted["modelInventory"]["models"][0]["name"], "DemoModel")
 
 
 if __name__ == "__main__":

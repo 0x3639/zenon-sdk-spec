@@ -11,6 +11,7 @@
   "capabilities": {
     "primitive.address": {"symbol": "types.Address"},
     "primitive.hash": {"symbol": "types.Hash"},
+    "primitive.hash-height": {"symbol": "types.HashHeight"},
     "primitive.token-standard": {"symbol": "types.TokenStandard"},
     "serialization.json": {"symbol": "encoding.ProtocolJSON"},
     "amount.decimals": {"symbol": "amount.Convert"}

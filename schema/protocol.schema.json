@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/protocol.schema.json",
+  "title": "Zenon protocol behavior",
+  "type": "object",
+  "required": [
+    "format", "byteOrder", "hashing", "proofOfWork",
+    "accountBlockPreparation", "keyFile", "transport"
+  ],
+  "properties": {
+    "format": {"const": "znn-sdk-protocol/1"},
+    "byteOrder": {"type": "string"},
+    "hashing": {"type": "object"},
+    "proofOfWork": {"type": "object"},
+    "accountBlockPreparation": {"type": "object"},
+    "keyFile": {"type": "object"},
+    "transport": {"type": "object"}
+  },
+  "additionalProperties": false
+}

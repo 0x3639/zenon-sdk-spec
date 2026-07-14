@@ -1,0 +1,6252 @@
+{
+  "format": "znn-sdk-models/1",
+  "models": [
+    {
+      "name": "AcceleratorProject",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "name",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "description",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "url",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "url",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "znnFundsNeeded",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "znnFundsNeeded",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "qsrFundsNeeded",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "qsrFundsNeeded",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "creationTimestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "creationTimestamp",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "statusInt",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "statusInt",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "voteBreakdown",
+          "sourceType": "VoteBreakdown",
+          "required": true,
+          "wire": {
+            "key": "voteBreakdown",
+            "type": "model",
+            "nullable": false,
+            "model": "VoteBreakdown"
+          }
+        }
+      ],
+      "wireConstructor": [],
+      "observedJsonPaths": [],
+      "source": "src/model/embedded/accelerator.ts"
+    },
+    {
+      "name": "AccountBlock",
+      "extends": "AccountBlockTemplate",
+      "fields": [
+        {
+          "name": "token",
+          "sourceType": "Token",
+          "required": false,
+          "wire": {
+            "key": "token",
+            "type": "model",
+            "nullable": false,
+            "model": "Token"
+          }
+        },
+        {
+          "name": "descendantBlocks",
+          "sourceType": "Array<AccountBlock>",
+          "required": true,
+          "wire": {
+            "key": "descendantBlocks",
+            "type": "array",
+            "nullable": false,
+            "items": "AccountBlock"
+          }
+        },
+        {
+          "name": "basePlasma",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "basePlasma",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "usedPlasma",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "usedPlasma",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "changesHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "changesHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "confirmationDetail",
+          "sourceType": "AccountBlockConfirmationDetail",
+          "required": false,
+          "wire": {
+            "key": "confirmationDetail",
+            "type": "model",
+            "nullable": false,
+            "model": "AccountBlockConfirmationDetail"
+          }
+        },
+        {
+          "name": "pairedAccountBlock",
+          "sourceType": "AccountBlock",
+          "required": false,
+          "wire": {
+            "key": "pairedAccountBlock",
+            "type": "model",
+            "nullable": false,
+            "model": "AccountBlock"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "options",
+          "sourceType": "AccountBlockOptions",
+          "publicField": false,
+          "wirePath": "version"
+        }
+      ],
+      "observedJsonPaths": [
+        "address",
+        "amount",
+        "basePlasma",
+        "blockType",
+        "chainIdentifier",
+        "changesHash",
+        "confirmationDetail",
+        "data",
+        "descendantBlocks",
+        "difficulty",
+        "fromBlockHash",
+        "fusedPlasma",
+        "hash",
+        "height",
+        "momentumAcknowledged",
+        "nonce",
+        "pairedAccountBlock",
+        "previousHash",
+        "publicKey",
+        "signature",
+        "toAddress",
+        "token",
+        "tokenStandard",
+        "usedPlasma",
+        "version"
+      ],
+      "source": "src/model/nom/accountBlock.ts",
+      "referenceDivergence": {
+        "fields": [
+          "publicKey",
+          "signature"
+        ],
+        "reason": "v1.0.5 decodes response strings as UTF-8; canonical []byte JSON fields are base64."
+      }
+    },
+    {
+      "name": "AccountBlockConfirmationDetail",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "numConfirmations",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "numConfirmations",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "momentumHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "momentumHeight",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "momentumHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "momentumHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "momentumTimestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "momentumTimestamp",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "numConfirmations",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "numConfirmations"
+        },
+        {
+          "name": "momentumHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "momentumHeight"
+        },
+        {
+          "name": "momentumHash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "momentumHash"
+        },
+        {
+          "name": "momentumTimestamp",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "momentumTimestamp"
+        }
+      ],
+      "observedJsonPaths": [
+        "momentumHash",
+        "momentumHeight",
+        "momentumTimestamp",
+        "numConfirmations"
+      ],
+      "source": "src/model/nom/accountBlock.ts"
+    },
+    {
+      "name": "AccountBlockList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "0",
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<AccountBlock>",
+          "required": false,
+          "sourceDefault": "[]",
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "AccountBlock"
+          }
+        },
+        {
+          "name": "more",
+          "sourceType": "boolean",
+          "required": false,
+          "sourceDefault": "false",
+          "wire": {
+            "key": "more",
+            "type": "boolean",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<AccountBlock>",
+          "publicField": true,
+          "wirePath": "list"
+        },
+        {
+          "name": "more",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "more"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list",
+        "more"
+      ],
+      "source": "src/model/nom/accountBlock.ts"
+    },
+    {
+      "name": "AccountBlockTemplate",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "version",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "version",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "chainIdentifier",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "chainIdentifier",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "blockType",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "blockType",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "hash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "hash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "previousHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "previousHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "height",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "height",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "momentumAcknowledged",
+          "sourceType": "HashHeight",
+          "required": true,
+          "wire": {
+            "key": "momentumAcknowledged",
+            "type": "model",
+            "nullable": false,
+            "model": "HashHeight"
+          }
+        },
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "address",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "toAddress",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "amount",
+          "sourceType": "BigNumberish",
+          "required": true,
+          "wire": {
+            "key": "amount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "fromBlockHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "fromBlockHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "data",
+          "sourceType": "Buffer",
+          "required": true,
+          "wire": {
+            "key": "data",
+            "type": "string",
+            "nullable": false,
+            "encoding": "base64"
+          }
+        },
+        {
+          "name": "fusedPlasma",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "fusedPlasma",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "difficulty",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "difficulty",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "nonce",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "nonce",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "publicKey",
+          "sourceType": "Buffer",
+          "required": true,
+          "wire": {
+            "key": "publicKey",
+            "type": "string",
+            "nullable": false,
+            "encoding": "base64"
+          }
+        },
+        {
+          "name": "signature",
+          "sourceType": "Buffer",
+          "required": true,
+          "wire": {
+            "key": "signature",
+            "type": "string",
+            "nullable": false,
+            "encoding": "base64"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "options",
+          "sourceType": "AccountBlockTemplateOptions",
+          "publicField": false,
+          "wirePath": "version"
+        }
+      ],
+      "observedJsonPaths": [
+        "address",
+        "amount",
+        "blockType",
+        "chainIdentifier",
+        "data",
+        "difficulty",
+        "fromBlockHash",
+        "fusedPlasma",
+        "hash",
+        "height",
+        "momentumAcknowledged",
+        "nonce",
+        "previousHash",
+        "publicKey",
+        "signature",
+        "toAddress",
+        "tokenStandard",
+        "version"
+      ],
+      "source": "src/model/nom/accountBlock.ts"
+    },
+    {
+      "name": "AccountHeader",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "address",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "hash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "hash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "height",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "height",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "address"
+        },
+        {
+          "name": "hash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "hash"
+        },
+        {
+          "name": "height",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "height"
+        }
+      ],
+      "observedJsonPaths": [
+        "address",
+        "hash",
+        "height"
+      ],
+      "source": "src/model/nom/accountHeader.ts"
+    },
+    {
+      "name": "AccountInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "address",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "blockCount",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "0",
+          "wire": {
+            "key": "accountHeight",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "balanceInfoMap",
+          "sourceType": "{[key: string]: BalanceInfoListItem}",
+          "required": false,
+          "sourceDefault": "{}",
+          "wire": {
+            "key": "balanceInfoMap",
+            "type": "object",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "address"
+        },
+        {
+          "name": "blockCount",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "accountHeight"
+        },
+        {
+          "name": "balanceInfoMap",
+          "sourceType": "{[key: string]: BalanceInfoListItem}",
+          "publicField": true,
+          "wirePath": "balanceInfoMap"
+        }
+      ],
+      "observedJsonPaths": [
+        "accountHeight",
+        "address",
+        "balanceInfoMap"
+      ],
+      "source": "src/model/nom/accountInfo.ts"
+    },
+    {
+      "name": "Address",
+      "extends": null,
+      "fields": [
+        {
+          "name": "hrp",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "hrp",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "core",
+          "sourceType": "Buffer",
+          "required": true,
+          "wire": {
+            "key": "core",
+            "type": "string",
+            "nullable": false,
+            "encoding": "model-specific-binary"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "hrp",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "hrp"
+        },
+        {
+          "name": "core",
+          "sourceType": "Buffer",
+          "publicField": true,
+          "wirePath": "core"
+        }
+      ],
+      "observedJsonPaths": [],
+      "source": "src/model/primitives/address.ts"
+    },
+    {
+      "name": "BalanceInfoListItem",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "token",
+          "sourceType": "Token",
+          "required": true,
+          "wire": {
+            "key": "token",
+            "type": "model",
+            "nullable": false,
+            "model": "Token"
+          }
+        },
+        {
+          "name": "balance",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "balance",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "token",
+          "sourceType": "Token",
+          "publicField": true,
+          "wirePath": "token"
+        },
+        {
+          "name": "balance",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "balance"
+        }
+      ],
+      "observedJsonPaths": [
+        "balance",
+        "token"
+      ],
+      "source": "src/model/nom/accountInfo.ts"
+    },
+    {
+      "name": "BridgeInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "administrator",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "administrator",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "compressedTssECDSAPubKey",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "compressedTssECDSAPubKey",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "decompressedTssECDSAPubKey",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "decompressedTssECDSAPubKey",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "allowKeyGen",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "allowKeyGen",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "halted",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "halted",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "unhaltedAt",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "unhaltedAt",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "unhaltDurationInMomentums",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "unhaltDurationInMomentums",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "tssNonce",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "tssNonce",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "metadata",
+            "type": "string",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "administrator",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "administrator"
+        },
+        {
+          "name": "compressedTssECDSAPubKey",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "compressedTssECDSAPubKey"
+        },
+        {
+          "name": "decompressedTssECDSAPubKey",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "decompressedTssECDSAPubKey"
+        },
+        {
+          "name": "allowKeyGen",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "allowKeyGen"
+        },
+        {
+          "name": "halted",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "halted"
+        },
+        {
+          "name": "unhaltedAt",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "unhaltedAt"
+        },
+        {
+          "name": "unhaltDurationInMomentums",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "unhaltDurationInMomentums"
+        },
+        {
+          "name": "tssNonce",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "tssNonce"
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "metadata"
+        }
+      ],
+      "observedJsonPaths": [
+        "administrator",
+        "allowKeyGen",
+        "compressedTssECDSAPubKey",
+        "decompressedTssECDSAPubKey",
+        "halted",
+        "metadata",
+        "tssNonce",
+        "unhaltDurationInMomentums",
+        "unhaltedAt"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "BridgeNetworkInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "networkClass",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "chainId",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "name",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "contractAddress",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "contractAddress",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "metadata",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "tokenPairs",
+          "sourceType": "Array<TokenPair>",
+          "required": true,
+          "wire": {
+            "key": "tokenPairs",
+            "type": "array",
+            "nullable": false,
+            "items": "TokenPair"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "networkClass"
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "chainId"
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "name"
+        },
+        {
+          "name": "contractAddress",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "contractAddress"
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "metadata"
+        },
+        {
+          "name": "tokenPairs",
+          "sourceType": "Array<TokenPair>",
+          "publicField": true,
+          "wirePath": "tokenPairs"
+        }
+      ],
+      "observedJsonPaths": [
+        "chainId",
+        "contractAddress",
+        "metadata",
+        "name",
+        "networkClass",
+        "tokenPairs"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "BridgeNetworkInfoList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<BridgeNetworkInfo>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "BridgeNetworkInfo"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<BridgeNetworkInfo>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "DelegationInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "name",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "status",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "status",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "weight",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "weight",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "name"
+        },
+        {
+          "name": "status",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "status"
+        },
+        {
+          "name": "weight",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "weight"
+        }
+      ],
+      "observedJsonPaths": [
+        "name",
+        "status",
+        "weight"
+      ],
+      "source": "src/model/embedded/pillar.ts"
+    },
+    {
+      "name": "DetailedMomentum",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "blocks",
+          "sourceType": "Array<AccountBlock>",
+          "required": false,
+          "sourceDefault": "[]",
+          "wire": {
+            "key": "blocks",
+            "type": "array",
+            "nullable": false,
+            "items": "AccountBlock"
+          }
+        },
+        {
+          "name": "momentum",
+          "sourceType": "Momentum",
+          "required": true,
+          "wire": {
+            "key": "momentum",
+            "type": "model",
+            "nullable": false,
+            "model": "Momentum"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "blocks",
+          "sourceType": "Array<AccountBlock>",
+          "publicField": true,
+          "wirePath": "blocks"
+        },
+        {
+          "name": "momentum",
+          "sourceType": "Momentum",
+          "publicField": true,
+          "wirePath": "momentum"
+        }
+      ],
+      "observedJsonPaths": [
+        "blocks",
+        "momentum"
+      ],
+      "source": "src/model/nom/detailedMomentum.ts"
+    },
+    {
+      "name": "DetailedMomentumList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "0",
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<DetailedMomentum>",
+          "required": false,
+          "sourceDefault": "[]",
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "DetailedMomentum"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<DetailedMomentum>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/nom/detailedMomentum.ts"
+    },
+    {
+      "name": "ExtraData",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "affiliate",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "affiliate",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "affiliate",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "affiliate"
+        }
+      ],
+      "observedJsonPaths": [
+        "affiliate"
+      ],
+      "source": "src/model/stats.ts"
+    },
+    {
+      "name": "FusionEntry",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "qsrAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "beneficiary",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "beneficiary",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "expirationHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "expirationHeight",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "isRevocable",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "isRevocable",
+            "type": "boolean",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "qsrAmount"
+        },
+        {
+          "name": "beneficiary",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "beneficiary"
+        },
+        {
+          "name": "expirationHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "expirationHeight"
+        },
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "id"
+        },
+        {
+          "name": "isRevocable",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "isRevocable"
+        }
+      ],
+      "observedJsonPaths": [
+        "beneficiary",
+        "expirationHeight",
+        "id",
+        "isRevocable",
+        "qsrAmount"
+      ],
+      "source": "src/model/embedded/plasma.ts"
+    },
+    {
+      "name": "FusionEntryList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "required": false,
+          "sourceDefault": "0n",
+          "wire": {
+            "key": "qsrAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "0",
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<FusionEntry>",
+          "required": false,
+          "sourceDefault": "[]",
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "FusionEntry"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "qsrAmount"
+        },
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<FusionEntry>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list",
+        "qsrAmount"
+      ],
+      "source": "src/model/embedded/plasma.ts"
+    },
+    {
+      "name": "GetRequiredPowParam",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "address",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "blockType",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "blockType",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "Address|undefined",
+          "required": false,
+          "sourceDefault": "undefined",
+          "wire": {
+            "key": "toAddress",
+            "type": "string",
+            "nullable": true,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "data",
+          "sourceType": "Buffer|undefined",
+          "required": false,
+          "sourceDefault": "undefined",
+          "wire": {
+            "key": "data",
+            "type": "string",
+            "nullable": true,
+            "encoding": "base64"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "address"
+        },
+        {
+          "name": "blockType",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "blockType"
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "Address|undefined",
+          "publicField": true,
+          "wirePath": "toAddress"
+        },
+        {
+          "name": "data",
+          "sourceType": "Buffer|undefined",
+          "publicField": true,
+          "wirePath": "data"
+        }
+      ],
+      "observedJsonPaths": [
+        "address",
+        "blockType",
+        "data",
+        "toAddress"
+      ],
+      "source": "src/model/embedded/plasma.ts"
+    },
+    {
+      "name": "GetRequiredPowResponse",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "availablePlasma",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "availablePlasma",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "basePlasma",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "basePlasma",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "requiredDifficulty",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "requiredDifficulty",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "availablePlasma",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "availablePlasma"
+        },
+        {
+          "name": "basePlasma",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "basePlasma"
+        },
+        {
+          "name": "requiredDifficulty",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "requiredDifficulty"
+        }
+      ],
+      "observedJsonPaths": [
+        "availablePlasma",
+        "basePlasma",
+        "requiredDifficulty"
+      ],
+      "source": "src/model/embedded/plasma.ts"
+    },
+    {
+      "name": "Hash",
+      "extends": null,
+      "fields": [
+        {
+          "name": "core",
+          "sourceType": "Buffer",
+          "required": true,
+          "wire": {
+            "key": "core",
+            "type": "string",
+            "nullable": false,
+            "encoding": "model-specific-binary"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "core",
+          "sourceType": "Buffer",
+          "publicField": true,
+          "wirePath": "core"
+        }
+      ],
+      "observedJsonPaths": [],
+      "source": "src/model/primitives/hash.ts"
+    },
+    {
+      "name": "HashHeight",
+      "extends": null,
+      "fields": [
+        {
+          "name": "hash",
+          "sourceType": "Hash",
+          "required": false,
+          "sourceDefault": "EMPTY_HASH",
+          "wire": {
+            "key": "hash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "height",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "height",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "hash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "hash"
+        },
+        {
+          "name": "height",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "height"
+        }
+      ],
+      "observedJsonPaths": [
+        "hash",
+        "height"
+      ],
+      "source": "src/model/primitives/hashHeight.ts"
+    },
+    {
+      "name": "HtlcInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "timeLocked",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "timeLocked",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "hashLocked",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "hashLocked",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "amount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "expirationTime",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "expirationTime",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "hashType",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "hashType",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "keyMaxSize",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "keyMaxSize",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "hashLock",
+          "sourceType": "Uint8Array",
+          "required": true,
+          "wire": {
+            "key": "hashLock",
+            "type": "string",
+            "nullable": false,
+            "model": "Uint8Array",
+            "encoding": "base64"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "id"
+        },
+        {
+          "name": "timeLocked",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "timeLocked"
+        },
+        {
+          "name": "hashLocked",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "hashLocked"
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "publicField": true,
+          "wirePath": "tokenStandard"
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "amount"
+        },
+        {
+          "name": "expirationTime",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "expirationTime"
+        },
+        {
+          "name": "hashType",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "hashType"
+        },
+        {
+          "name": "keyMaxSize",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "keyMaxSize"
+        },
+        {
+          "name": "hashLock",
+          "sourceType": "Uint8Array",
+          "publicField": true,
+          "wirePath": "hashLock"
+        }
+      ],
+      "observedJsonPaths": [
+        "amount",
+        "expirationTime",
+        "hashLock",
+        "hashLocked",
+        "hashType",
+        "id",
+        "keyMaxSize",
+        "timeLocked",
+        "tokenStandard"
+      ],
+      "source": "src/model/embedded/htlc.ts"
+    },
+    {
+      "name": "LiquidityInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "administrator",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "administrator",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "isHalted",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "isHalted",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "znnReward",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "znnReward",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "qsrReward",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "qsrReward",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "tokenTuples",
+          "sourceType": "Array<TokenTuple>",
+          "required": true,
+          "wire": {
+            "key": "tokenTuples",
+            "type": "array",
+            "nullable": false,
+            "items": "TokenTuple"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "administrator",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "administrator"
+        },
+        {
+          "name": "isHalted",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "isHalted"
+        },
+        {
+          "name": "znnReward",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "znnReward"
+        },
+        {
+          "name": "qsrReward",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "qsrReward"
+        },
+        {
+          "name": "tokenTuples",
+          "sourceType": "Array<TokenTuple>",
+          "publicField": true,
+          "wirePath": "tokenTuples"
+        }
+      ],
+      "observedJsonPaths": [
+        "administrator",
+        "isHalted",
+        "qsrReward",
+        "tokenTuples",
+        "znnReward"
+      ],
+      "source": "src/model/embedded/liquidity.ts"
+    },
+    {
+      "name": "LiquidityStakeEntry",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "amount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "weightedAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "weightedAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "startTime",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "startTime",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "revokeTime",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "revokeTime",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "expirationTime",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "expirationTime",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "stakeAddress",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "stakeAddress",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "amount"
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "publicField": true,
+          "wirePath": "tokenStandard"
+        },
+        {
+          "name": "weightedAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "weightedAmount"
+        },
+        {
+          "name": "startTime",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "startTime"
+        },
+        {
+          "name": "revokeTime",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "revokeTime"
+        },
+        {
+          "name": "expirationTime",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "expirationTime"
+        },
+        {
+          "name": "stakeAddress",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "stakeAddress"
+        },
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "id"
+        }
+      ],
+      "observedJsonPaths": [
+        "amount",
+        "expirationTime",
+        "id",
+        "revokeTime",
+        "stakeAddress",
+        "startTime",
+        "tokenStandard",
+        "weightedAmount"
+      ],
+      "source": "src/model/embedded/liquidity.ts"
+    },
+    {
+      "name": "LiquidityStakeList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "totalAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "totalAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "totalWeightedAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "totalWeightedAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<LiquidityStakeEntry>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "LiquidityStakeEntry"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "totalAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "totalAmount"
+        },
+        {
+          "name": "totalWeightedAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "totalWeightedAmount"
+        },
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<LiquidityStakeEntry>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list",
+        "totalAmount",
+        "totalWeightedAmount"
+      ],
+      "source": "src/model/embedded/liquidity.ts"
+    },
+    {
+      "name": "Model",
+      "extends": null,
+      "fields": [],
+      "wireConstructor": [],
+      "observedJsonPaths": [],
+      "source": "src/model/base.ts"
+    },
+    {
+      "name": "Momentum",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "version",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "version",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "chainIdentifier",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "chainIdentifier",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "hash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "hash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "previousHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "previousHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "height",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "height",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "timestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "timestamp",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "data",
+          "sourceType": "Buffer",
+          "required": true,
+          "wire": {
+            "key": "data",
+            "type": "string",
+            "nullable": false,
+            "encoding": "base64"
+          }
+        },
+        {
+          "name": "content",
+          "sourceType": "Array<AccountHeader>",
+          "required": true,
+          "wire": {
+            "key": "content",
+            "type": "array",
+            "nullable": false,
+            "items": "AccountHeader"
+          }
+        },
+        {
+          "name": "changesHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "changesHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "publicKey",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "publicKey",
+            "type": "string",
+            "nullable": false,
+            "encoding": "base64"
+          }
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "signature",
+            "type": "string",
+            "nullable": false,
+            "encoding": "base64"
+          }
+        },
+        {
+          "name": "producer",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "producer",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "version",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "version"
+        },
+        {
+          "name": "chainIdentifier",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "chainIdentifier"
+        },
+        {
+          "name": "hash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "hash"
+        },
+        {
+          "name": "previousHash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "previousHash"
+        },
+        {
+          "name": "height",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "height"
+        },
+        {
+          "name": "timestamp",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "timestamp"
+        },
+        {
+          "name": "data",
+          "sourceType": "Buffer",
+          "publicField": true,
+          "wirePath": "data"
+        },
+        {
+          "name": "content",
+          "sourceType": "Array<AccountHeader>",
+          "publicField": true,
+          "wirePath": "content"
+        },
+        {
+          "name": "changesHash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "changesHash"
+        },
+        {
+          "name": "publicKey",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "publicKey"
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "signature"
+        },
+        {
+          "name": "producer",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "producer"
+        }
+      ],
+      "observedJsonPaths": [
+        "chainIdentifier",
+        "changesHash",
+        "content",
+        "data",
+        "hash",
+        "height",
+        "previousHash",
+        "producer",
+        "publicKey",
+        "signature",
+        "timestamp",
+        "version"
+      ],
+      "source": "src/model/nom/momentum.ts",
+      "referenceDivergence": {
+        "fields": [
+          "data",
+          "content"
+        ],
+        "reason": "v1.0.5 parses momentum data as hex and serializes content entries as JSON strings; go-zenon emits base64 bytes and object entries."
+      }
+    },
+    {
+      "name": "MomentumList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": false,
+          "sourceDefault": "0",
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<Momentum>",
+          "required": false,
+          "sourceDefault": "[]",
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "Momentum"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<Momentum>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/nom/momentum.ts"
+    },
+    {
+      "name": "NetworkInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "numPeers",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "numPeers",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "self",
+          "sourceType": "Peer",
+          "required": true,
+          "wire": {
+            "key": "self",
+            "type": "model",
+            "nullable": false,
+            "model": "Peer"
+          }
+        },
+        {
+          "name": "peers",
+          "sourceType": "Peer[]",
+          "required": true,
+          "wire": {
+            "key": "peers",
+            "type": "array",
+            "nullable": false,
+            "items": "Peer"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "numPeers",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "numPeers"
+        },
+        {
+          "name": "self",
+          "sourceType": "Peer",
+          "publicField": true,
+          "wirePath": "self"
+        },
+        {
+          "name": "peers",
+          "sourceType": "Peer[]",
+          "publicField": true,
+          "wirePath": "peers"
+        }
+      ],
+      "observedJsonPaths": [
+        "numPeers",
+        "peers",
+        "self"
+      ],
+      "source": "src/model/stats.ts"
+    },
+    {
+      "name": "OrchestratorInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "windowSize",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "windowSize",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "keyGenThreshold",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "keyGenThreshold",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "confirmationsToFinality",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "confirmationsToFinality",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "estimatedMomentumTime",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "estimatedMomentumTime",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "allowKeyGenHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "allowKeyGenHeight",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "windowSize",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "windowSize"
+        },
+        {
+          "name": "keyGenThreshold",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "keyGenThreshold"
+        },
+        {
+          "name": "confirmationsToFinality",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "confirmationsToFinality"
+        },
+        {
+          "name": "estimatedMomentumTime",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "estimatedMomentumTime"
+        },
+        {
+          "name": "allowKeyGenHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "allowKeyGenHeight"
+        }
+      ],
+      "observedJsonPaths": [
+        "allowKeyGenHeight",
+        "confirmationsToFinality",
+        "estimatedMomentumTime",
+        "keyGenThreshold",
+        "windowSize"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "OsInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "os",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "os",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "platform",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "platform",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "platformFamily",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "platformFamily",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "platformVersion",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "platformVersion",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "kernelVersion",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "kernelVersion",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "memoryTotal",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "memoryTotal",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "memoryFree",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "memoryFree",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "numCPU",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "numCPU",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "numGoroutine",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "numGoroutine",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "os",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "os"
+        },
+        {
+          "name": "platform",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "platform"
+        },
+        {
+          "name": "platformFamily",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "platformFamily"
+        },
+        {
+          "name": "platformVersion",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "platformVersion"
+        },
+        {
+          "name": "kernelVersion",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "kernelVersion"
+        },
+        {
+          "name": "memoryTotal",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "memoryTotal"
+        },
+        {
+          "name": "memoryFree",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "memoryFree"
+        },
+        {
+          "name": "numCPU",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "numCPU"
+        },
+        {
+          "name": "numGoroutine",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "numGoroutine"
+        }
+      ],
+      "observedJsonPaths": [
+        "kernelVersion",
+        "memoryFree",
+        "memoryTotal",
+        "numCPU",
+        "numGoroutine",
+        "os",
+        "platform",
+        "platformFamily",
+        "platformVersion"
+      ],
+      "source": "src/model/stats.ts"
+    },
+    {
+      "name": "Peer",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "publicKey",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "publicKey",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "ip",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "ip",
+            "type": "string",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "publicKey",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "publicKey"
+        },
+        {
+          "name": "ip",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "ip"
+        }
+      ],
+      "observedJsonPaths": [
+        "ip",
+        "publicKey"
+      ],
+      "source": "src/model/stats.ts"
+    },
+    {
+      "name": "Phase",
+      "extends": "AcceleratorProject",
+      "fields": [
+        {
+          "name": "projectId",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "phase.projectID",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "acceptedTimestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "phase.acceptedTimestamp",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": false,
+          "wirePath": "phase.id"
+        },
+        {
+          "name": "projectId",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "phase.projectID"
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": false,
+          "wirePath": "phase.name"
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "publicField": false,
+          "wirePath": "phase.description"
+        },
+        {
+          "name": "url",
+          "sourceType": "string",
+          "publicField": false,
+          "wirePath": "phase.url"
+        },
+        {
+          "name": "znnFundsNeeded",
+          "sourceType": "bigint",
+          "publicField": false,
+          "wirePath": "phase.znnFundsNeeded"
+        },
+        {
+          "name": "qsrFundsNeeded",
+          "sourceType": "bigint",
+          "publicField": false,
+          "wirePath": "phase.qsrFundsNeeded"
+        },
+        {
+          "name": "creationTimestamp",
+          "sourceType": "number",
+          "publicField": false,
+          "wirePath": "phase.creationTimestamp"
+        },
+        {
+          "name": "acceptedTimestamp",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "phase.acceptedTimestamp"
+        },
+        {
+          "name": "statusInt",
+          "sourceType": "number",
+          "publicField": false,
+          "wirePath": "phase.status"
+        },
+        {
+          "name": "voteBreakdown",
+          "sourceType": "VoteBreakdown",
+          "publicField": false,
+          "wirePath": "votes"
+        }
+      ],
+      "observedJsonPaths": [
+        "phase.acceptedTimestamp",
+        "phase.creationTimestamp",
+        "phase.description",
+        "phase.id",
+        "phase.name",
+        "phase.projectID",
+        "phase.qsrFundsNeeded",
+        "phase.status",
+        "phase.url",
+        "phase.znnFundsNeeded",
+        "votes"
+      ],
+      "source": "src/model/embedded/accelerator.ts"
+    },
+    {
+      "name": "PillarEpochHistory",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "name",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "epoch",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "epoch",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "giveBlockRewardPercentage",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "giveBlockRewardPercentage",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "giveDelegateRewardPercentage",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "giveDelegateRewardPercentage",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "producedBlockNum",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "producedBlockNum",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "expectedBlockNum",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "expectedBlockNum",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "weight",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "weight",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "name"
+        },
+        {
+          "name": "epoch",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "epoch"
+        },
+        {
+          "name": "giveBlockRewardPercentage",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "giveBlockRewardPercentage"
+        },
+        {
+          "name": "giveDelegateRewardPercentage",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "giveDelegateRewardPercentage"
+        },
+        {
+          "name": "producedBlockNum",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "producedBlockNum"
+        },
+        {
+          "name": "expectedBlockNum",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "expectedBlockNum"
+        },
+        {
+          "name": "weight",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "weight"
+        }
+      ],
+      "observedJsonPaths": [
+        "epoch",
+        "expectedBlockNum",
+        "giveBlockRewardPercentage",
+        "giveDelegateRewardPercentage",
+        "name",
+        "producedBlockNum",
+        "weight"
+      ],
+      "source": "src/model/embedded/pillar.ts"
+    },
+    {
+      "name": "PillarEpochHistoryList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<PillarEpochHistory>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "PillarEpochHistory"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<PillarEpochHistory>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/pillar.ts"
+    },
+    {
+      "name": "PillarEpochStats",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "producedMomentums",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "producedMomentums",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "expectedMomentums",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "expectedMomentums",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "producedMomentums",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "producedMomentums"
+        },
+        {
+          "name": "expectedMomentums",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "expectedMomentums"
+        }
+      ],
+      "observedJsonPaths": [
+        "expectedMomentums",
+        "producedMomentums"
+      ],
+      "source": "src/model/embedded/pillar.ts"
+    },
+    {
+      "name": "PillarInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "name",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "rank",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "rank",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "type",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "type",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "ownerAddress",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "ownerAddress",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "producerAddress",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "producerAddress",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "withdrawAddress",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "withdrawAddress",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "giveMomentumRewardPercentage",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "giveMomentumRewardPercentage",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "giveDelegateRewardPercentage",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "giveDelegateRewardPercentage",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "isRevocable",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "isRevocable",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "revokeCooldown",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "revokeCooldown",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "revokeTimestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "revokeTimestamp",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "currentStats",
+          "sourceType": "PillarEpochStats",
+          "required": true,
+          "wire": {
+            "key": "currentStats",
+            "type": "model",
+            "nullable": false,
+            "model": "PillarEpochStats"
+          }
+        },
+        {
+          "name": "weight",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "weight",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "name"
+        },
+        {
+          "name": "rank",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "rank"
+        },
+        {
+          "name": "type",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "type"
+        },
+        {
+          "name": "ownerAddress",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "ownerAddress"
+        },
+        {
+          "name": "producerAddress",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "producerAddress"
+        },
+        {
+          "name": "withdrawAddress",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "withdrawAddress"
+        },
+        {
+          "name": "giveMomentumRewardPercentage",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "giveMomentumRewardPercentage"
+        },
+        {
+          "name": "giveDelegateRewardPercentage",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "giveDelegateRewardPercentage"
+        },
+        {
+          "name": "isRevocable",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "isRevocable"
+        },
+        {
+          "name": "revokeCooldown",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "revokeCooldown"
+        },
+        {
+          "name": "revokeTimestamp",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "revokeTimestamp"
+        },
+        {
+          "name": "currentStats",
+          "sourceType": "PillarEpochStats",
+          "publicField": true,
+          "wirePath": "currentStats"
+        },
+        {
+          "name": "weight",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "weight"
+        }
+      ],
+      "observedJsonPaths": [
+        "currentStats",
+        "giveDelegateRewardPercentage",
+        "giveMomentumRewardPercentage",
+        "isRevocable",
+        "name",
+        "ownerAddress",
+        "producerAddress",
+        "rank",
+        "revokeCooldown",
+        "revokeTimestamp",
+        "type",
+        "weight",
+        "withdrawAddress"
+      ],
+      "source": "src/model/embedded/pillar.ts"
+    },
+    {
+      "name": "PillarInfoList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<PillarInfo>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "PillarInfo"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<PillarInfo>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/pillar.ts"
+    },
+    {
+      "name": "PillarVote",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "name",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "vote",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "vote",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "id"
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "name"
+        },
+        {
+          "name": "vote",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "vote"
+        }
+      ],
+      "observedJsonPaths": [
+        "id",
+        "name",
+        "vote"
+      ],
+      "source": "src/model/embedded/common.ts"
+    },
+    {
+      "name": "PlasmaInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "currentPlasma",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "currentPlasma",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "maxPlasma",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "maxPlasma",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "qsrAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "currentPlasma",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "currentPlasma"
+        },
+        {
+          "name": "maxPlasma",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "maxPlasma"
+        },
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "qsrAmount"
+        }
+      ],
+      "observedJsonPaths": [
+        "currentPlasma",
+        "maxPlasma",
+        "qsrAmount"
+      ],
+      "source": "src/model/embedded/plasma.ts"
+    },
+    {
+      "name": "ProcessInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "commit",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "commit",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "version",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "version",
+            "type": "string",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "commit",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "commit"
+        },
+        {
+          "name": "version",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "version"
+        }
+      ],
+      "observedJsonPaths": [
+        "commit",
+        "version"
+      ],
+      "source": "src/model/stats.ts"
+    },
+    {
+      "name": "Project",
+      "extends": "AcceleratorProject",
+      "fields": [
+        {
+          "name": "owner",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "owner",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "lastUpdateTimestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "lastUpdateTimestamp",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "phaseIds",
+          "sourceType": "Array<Hash>",
+          "required": true,
+          "wire": {
+            "key": "phaseIds",
+            "type": "array",
+            "nullable": false,
+            "items": "Hash"
+          }
+        },
+        {
+          "name": "phases",
+          "sourceType": "Array<Phase>",
+          "required": true,
+          "wire": {
+            "key": "phases",
+            "type": "array",
+            "nullable": false,
+            "items": "Phase"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": false,
+          "wirePath": "id"
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": false,
+          "wirePath": "name"
+        },
+        {
+          "name": "owner",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "owner"
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "publicField": false,
+          "wirePath": "description"
+        },
+        {
+          "name": "url",
+          "sourceType": "string",
+          "publicField": false,
+          "wirePath": "url"
+        },
+        {
+          "name": "znnFundsNeeded",
+          "sourceType": "bigint",
+          "publicField": false,
+          "wirePath": "znnFundsNeeded"
+        },
+        {
+          "name": "qsrFundsNeeded",
+          "sourceType": "bigint",
+          "publicField": false,
+          "wirePath": "qsrFundsNeeded"
+        },
+        {
+          "name": "creationTimestamp",
+          "sourceType": "number",
+          "publicField": false,
+          "wirePath": "creationTimestamp"
+        },
+        {
+          "name": "lastUpdateTimestamp",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "lastUpdateTimestamp"
+        },
+        {
+          "name": "statusInt",
+          "sourceType": "number",
+          "publicField": false,
+          "wirePath": "status"
+        },
+        {
+          "name": "phaseIds",
+          "sourceType": "Array<Hash>",
+          "publicField": true,
+          "wirePath": "phaseIds"
+        },
+        {
+          "name": "voteBreakdown",
+          "sourceType": "VoteBreakdown",
+          "publicField": false,
+          "wirePath": "votes"
+        },
+        {
+          "name": "phases",
+          "sourceType": "Array<Phase>",
+          "publicField": true,
+          "wirePath": "phases"
+        }
+      ],
+      "observedJsonPaths": [
+        "creationTimestamp",
+        "description",
+        "id",
+        "lastUpdateTimestamp",
+        "name",
+        "owner",
+        "phaseIds",
+        "phases",
+        "qsrFundsNeeded",
+        "status",
+        "url",
+        "votes",
+        "znnFundsNeeded"
+      ],
+      "source": "src/model/embedded/accelerator.ts"
+    },
+    {
+      "name": "ProjectList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<Project>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "Project"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<Project>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/accelerator.ts"
+    },
+    {
+      "name": "RewardDeposit",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "address",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "znnAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "znnAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "qsrAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "address"
+        },
+        {
+          "name": "znnAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "znnAmount"
+        },
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "qsrAmount"
+        }
+      ],
+      "observedJsonPaths": [
+        "address",
+        "qsrAmount",
+        "znnAmount"
+      ],
+      "source": "src/model/embedded/common.ts"
+    },
+    {
+      "name": "RewardHistoryEntry",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "epoch",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "epoch",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "znnAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "znnAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "qsrAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "epoch",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "epoch"
+        },
+        {
+          "name": "znnAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "znnAmount"
+        },
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "qsrAmount"
+        }
+      ],
+      "observedJsonPaths": [
+        "epoch",
+        "qsrAmount",
+        "znnAmount"
+      ],
+      "source": "src/model/embedded/common.ts"
+    },
+    {
+      "name": "RewardHistoryList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<RewardHistoryEntry>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "RewardHistoryEntry"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<RewardHistoryEntry>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/common.ts"
+    },
+    {
+      "name": "SecurityInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "guardians",
+          "sourceType": "Array<Address>",
+          "required": true,
+          "wire": {
+            "key": "guardians",
+            "type": "array",
+            "nullable": false,
+            "items": "Address"
+          }
+        },
+        {
+          "name": "guardiansVotes",
+          "sourceType": "Array<Address>",
+          "required": true,
+          "wire": {
+            "key": "guardiansVotes",
+            "type": "array",
+            "nullable": false,
+            "items": "Address"
+          }
+        },
+        {
+          "name": "administratorDelay",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "administratorDelay",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "softDelay",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "softDelay",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "guardians",
+          "sourceType": "Array<Address>",
+          "publicField": true,
+          "wirePath": "guardians"
+        },
+        {
+          "name": "guardiansVotes",
+          "sourceType": "Array<Address>",
+          "publicField": true,
+          "wirePath": "guardiansVotes"
+        },
+        {
+          "name": "administratorDelay",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "administratorDelay"
+        },
+        {
+          "name": "softDelay",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "softDelay"
+        }
+      ],
+      "observedJsonPaths": [
+        "administratorDelay",
+        "guardians",
+        "guardiansVotes",
+        "softDelay"
+      ],
+      "source": "src/model/embedded/common.ts"
+    },
+    {
+      "name": "SentinelInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "owner",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "owner",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "registrationTimestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "registrationTimestamp",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "isRevocable",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "isRevocable",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "revokeCooldown",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "revokeCooldown",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "active",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "active",
+            "type": "boolean",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "owner",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "owner"
+        },
+        {
+          "name": "registrationTimestamp",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "registrationTimestamp"
+        },
+        {
+          "name": "isRevocable",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "isRevocable"
+        },
+        {
+          "name": "revokeCooldown",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "revokeCooldown"
+        },
+        {
+          "name": "active",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "active"
+        }
+      ],
+      "observedJsonPaths": [
+        "active",
+        "isRevocable",
+        "owner",
+        "registrationTimestamp",
+        "revokeCooldown"
+      ],
+      "source": "src/model/embedded/sentinel.ts"
+    },
+    {
+      "name": "SentinelInfoList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<SentinelInfo>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "SentinelInfo"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<SentinelInfo>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/sentinel.ts"
+    },
+    {
+      "name": "Spork",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "name",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "description",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "activated",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "activated",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "enforcementHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "enforcementHeight",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "id"
+        },
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "name"
+        },
+        {
+          "name": "description",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "description"
+        },
+        {
+          "name": "activated",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "activated"
+        },
+        {
+          "name": "enforcementHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "enforcementHeight"
+        }
+      ],
+      "observedJsonPaths": [
+        "activated",
+        "description",
+        "enforcementHeight",
+        "id",
+        "name"
+      ],
+      "source": "src/model/embedded/spork.ts"
+    },
+    {
+      "name": "SporkList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<Spork>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "Spork"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<Spork>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/spork.ts"
+    },
+    {
+      "name": "StakeEntry",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "amount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "weightedAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "weightedAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "startTimestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "startTimestamp",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "expirationTimestamp",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "expirationTimestamp",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "address",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "amount"
+        },
+        {
+          "name": "weightedAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "weightedAmount"
+        },
+        {
+          "name": "startTimestamp",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "startTimestamp"
+        },
+        {
+          "name": "expirationTimestamp",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "expirationTimestamp"
+        },
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "address"
+        },
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "id"
+        }
+      ],
+      "observedJsonPaths": [
+        "address",
+        "amount",
+        "expirationTimestamp",
+        "id",
+        "startTimestamp",
+        "weightedAmount"
+      ],
+      "source": "src/model/embedded/stake.ts"
+    },
+    {
+      "name": "StakeList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "totalAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "totalAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "totalWeightedAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "totalWeightedAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<StakeEntry>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "StakeEntry"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "totalAmount",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "totalAmount"
+        },
+        {
+          "name": "totalWeightedAmount",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "totalWeightedAmount"
+        },
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<StakeEntry>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list",
+        "totalAmount",
+        "totalWeightedAmount"
+      ],
+      "source": "src/model/embedded/stake.ts",
+      "referenceDivergence": {
+        "fields": [
+          "totalAmount",
+          "totalWeightedAmount"
+        ],
+        "reason": "v1.0.5 uses JavaScript number; canonical RPC values are arbitrary-precision decimal strings."
+      }
+    },
+    {
+      "name": "SwapAssetEntry",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "keyIdHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "keyIdHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "qsr",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "qsr",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "znn",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "znn",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "keyIdHash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "keyIdHash"
+        },
+        {
+          "name": "qsr",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "qsr"
+        },
+        {
+          "name": "znn",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "znn"
+        }
+      ],
+      "observedJsonPaths": [
+        "qsr",
+        "znn"
+      ],
+      "source": "src/model/embedded/swap.ts"
+    },
+    {
+      "name": "SwapAssetList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "list",
+          "sourceType": "{[key: string]: SwapAssetEntry}",
+          "required": false,
+          "sourceDefault": "{}",
+          "wire": {
+            "key": "list",
+            "type": "object",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "list",
+          "sourceType": "{[key: string]: SwapAssetEntry}",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [],
+      "source": "src/model/embedded/swap.ts",
+      "wireRoot": "object-map"
+    },
+    {
+      "name": "SwapLegacyPillarEntry",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "numPillars",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "numPillars",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "keyIdHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "keyIdHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "numPillars",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "numPillars"
+        },
+        {
+          "name": "keyIdHash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "keyIdHash"
+        }
+      ],
+      "observedJsonPaths": [
+        "keyIdHash",
+        "numPillars"
+      ],
+      "source": "src/model/embedded/swap.ts"
+    },
+    {
+      "name": "SwapLegacyPillarList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "list",
+          "sourceType": "Array<SwapLegacyPillarEntry>",
+          "required": false,
+          "sourceDefault": "[]",
+          "wire": {
+            "key": "",
+            "type": "array",
+            "nullable": false,
+            "items": "SwapLegacyPillarEntry"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "list",
+          "sourceType": "Array<SwapLegacyPillarEntry>",
+          "publicField": true,
+          "wirePath": ""
+        }
+      ],
+      "observedJsonPaths": [
+        ""
+      ],
+      "source": "src/model/embedded/swap.ts",
+      "wireRoot": "array"
+    },
+    {
+      "name": "SyncInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "state",
+          "sourceType": "SyncState",
+          "required": true,
+          "wire": {
+            "key": "state",
+            "type": "model",
+            "nullable": false,
+            "model": "SyncState"
+          }
+        },
+        {
+          "name": "currentHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "currentHeight",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "targetHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "targetHeight",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "state",
+          "sourceType": "SyncState",
+          "publicField": true,
+          "wirePath": "state"
+        },
+        {
+          "name": "currentHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "currentHeight"
+        },
+        {
+          "name": "targetHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "targetHeight"
+        }
+      ],
+      "observedJsonPaths": [
+        "currentHeight",
+        "state",
+        "targetHeight"
+      ],
+      "source": "src/model/stats.ts"
+    },
+    {
+      "name": "TimeChallengeInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "methodName",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "methodName",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "paramsHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "paramsHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "challengeStartHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "challengeStartHeight",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "methodName",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "methodName"
+        },
+        {
+          "name": "paramsHash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "paramsHash"
+        },
+        {
+          "name": "challengeStartHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "challengeStartHeight"
+        }
+      ],
+      "observedJsonPaths": [
+        "challengeStartHeight",
+        "methodName",
+        "paramsHash"
+      ],
+      "source": "src/model/embedded/common.ts"
+    },
+    {
+      "name": "TimeChallengesList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<TimeChallengeInfo>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "TimeChallengeInfo"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<TimeChallengeInfo>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "Token",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "name",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "symbol",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "symbol",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "domain",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "domain",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "totalSupply",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "totalSupply",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "decimals",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "decimals",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "owner",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "owner",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "maxSupply",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "maxSupply",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "isBurnable",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "isBurnable",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "isMintable",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "isMintable",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "isUtility",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "isUtility",
+            "type": "boolean",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "name",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "name"
+        },
+        {
+          "name": "symbol",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "symbol"
+        },
+        {
+          "name": "domain",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "domain"
+        },
+        {
+          "name": "totalSupply",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "totalSupply"
+        },
+        {
+          "name": "decimals",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "decimals"
+        },
+        {
+          "name": "owner",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "owner"
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "publicField": true,
+          "wirePath": "tokenStandard"
+        },
+        {
+          "name": "maxSupply",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "maxSupply"
+        },
+        {
+          "name": "isBurnable",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "isBurnable"
+        },
+        {
+          "name": "isMintable",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "isMintable"
+        },
+        {
+          "name": "isUtility",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "isUtility"
+        }
+      ],
+      "observedJsonPaths": [
+        "decimals",
+        "domain",
+        "isBurnable",
+        "isMintable",
+        "isUtility",
+        "maxSupply",
+        "name",
+        "owner",
+        "symbol",
+        "tokenStandard",
+        "totalSupply"
+      ],
+      "source": "src/model/nom/token.ts"
+    },
+    {
+      "name": "TokenList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<Token>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "Token"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<Token>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/nom/token.ts"
+    },
+    {
+      "name": "TokenPair",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "tokenAddress",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "bridgeable",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "bridgeable",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "redeemable",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "redeemable",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "owned",
+          "sourceType": "boolean",
+          "required": true,
+          "wire": {
+            "key": "owned",
+            "type": "boolean",
+            "nullable": false
+          }
+        },
+        {
+          "name": "minAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "minAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "feePercentage",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "feePercentage",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "redeemDelay",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "redeemDelay",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "metadata",
+            "type": "string",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "publicField": true,
+          "wirePath": "tokenStandard"
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "tokenAddress"
+        },
+        {
+          "name": "bridgeable",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "bridgeable"
+        },
+        {
+          "name": "redeemable",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "redeemable"
+        },
+        {
+          "name": "owned",
+          "sourceType": "boolean",
+          "publicField": true,
+          "wirePath": "owned"
+        },
+        {
+          "name": "minAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "minAmount"
+        },
+        {
+          "name": "feePercentage",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "feePercentage"
+        },
+        {
+          "name": "redeemDelay",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "redeemDelay"
+        },
+        {
+          "name": "metadata",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "metadata"
+        }
+      ],
+      "observedJsonPaths": [
+        "bridgeable",
+        "feePercentage",
+        "metadata",
+        "minAmount",
+        "owned",
+        "redeemDelay",
+        "redeemable",
+        "tokenAddress",
+        "tokenStandard"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "TokenStandard",
+      "extends": null,
+      "fields": [
+        {
+          "name": "core",
+          "sourceType": "Buffer",
+          "required": true,
+          "wire": {
+            "key": "core",
+            "type": "string",
+            "nullable": false,
+            "encoding": "model-specific-binary"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "core",
+          "sourceType": "Buffer",
+          "publicField": true,
+          "wirePath": "core"
+        }
+      ],
+      "observedJsonPaths": [],
+      "source": "src/model/primitives/tokenStandard.ts"
+    },
+    {
+      "name": "TokenTuple",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "znnPercentage",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "znnPercentage",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "qsrPercentage",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "qsrPercentage",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "minAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "minAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "publicField": true,
+          "wirePath": "tokenStandard"
+        },
+        {
+          "name": "znnPercentage",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "znnPercentage"
+        },
+        {
+          "name": "qsrPercentage",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "qsrPercentage"
+        },
+        {
+          "name": "minAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "minAmount"
+        }
+      ],
+      "observedJsonPaths": [
+        "minAmount",
+        "qsrPercentage",
+        "tokenStandard",
+        "znnPercentage"
+      ],
+      "source": "src/model/embedded/liquidity.ts"
+    },
+    {
+      "name": "UncollectedReward",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "address",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "znnAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "znnAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "qsrAmount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "address",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "address"
+        },
+        {
+          "name": "znnAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "znnAmount"
+        },
+        {
+          "name": "qsrAmount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "qsrAmount"
+        }
+      ],
+      "observedJsonPaths": [
+        "address",
+        "qsrAmount",
+        "znnAmount"
+      ],
+      "source": "src/model/embedded/common.ts"
+    },
+    {
+      "name": "UnwrapTokenRequest",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "registrationMomentumHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "registrationMomentumHeight",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "networkClass",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "chainId",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "transactionHash",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "transactionHash",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "logIndex",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "logIndex",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "Address",
+          "required": true,
+          "wire": {
+            "key": "toAddress",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-address"
+          }
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "tokenAddress",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "amount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "signature",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "redeemed",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "redeemed",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "revoked",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "revoked",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "redeemableIn",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "redeemableIn",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "registrationMomentumHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "registrationMomentumHeight"
+        },
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "networkClass"
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "chainId"
+        },
+        {
+          "name": "transactionHash",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "transactionHash"
+        },
+        {
+          "name": "logIndex",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "logIndex"
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "Address",
+          "publicField": true,
+          "wirePath": "toAddress"
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "tokenAddress"
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "publicField": true,
+          "wirePath": "tokenStandard"
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "amount"
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "signature"
+        },
+        {
+          "name": "redeemed",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "redeemed"
+        },
+        {
+          "name": "revoked",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "revoked"
+        },
+        {
+          "name": "redeemableIn",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "redeemableIn"
+        }
+      ],
+      "observedJsonPaths": [
+        "amount",
+        "chainId",
+        "logIndex",
+        "networkClass",
+        "redeemableIn",
+        "redeemed",
+        "registrationMomentumHeight",
+        "revoked",
+        "signature",
+        "toAddress",
+        "tokenAddress",
+        "tokenStandard",
+        "transactionHash"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "UnwrapTokenRequestList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<UnwrapTokenRequest>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "UnwrapTokenRequest"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<UnwrapTokenRequest>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "VoteBreakdown",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "yes",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "yes",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "no",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "no",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "total",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "total",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "id"
+        },
+        {
+          "name": "yes",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "yes"
+        },
+        {
+          "name": "no",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "no"
+        },
+        {
+          "name": "total",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "total"
+        }
+      ],
+      "observedJsonPaths": [
+        "id",
+        "no",
+        "total",
+        "yes"
+      ],
+      "source": "src/model/embedded/common.ts"
+    },
+    {
+      "name": "WrapTokenRequest",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "networkClass",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "chainId",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "required": true,
+          "wire": {
+            "key": "id",
+            "type": "string",
+            "nullable": false,
+            "encoding": "hex-32"
+          }
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "toAddress",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "tokenAddress",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "amount",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "fee",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "fee",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "required": true,
+          "wire": {
+            "key": "signature",
+            "type": "string",
+            "nullable": false
+          }
+        },
+        {
+          "name": "creationMomentumHeight",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "creationMomentumHeight",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "confirmationsToFinality",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "confirmationsToFinality",
+            "type": "number",
+            "nullable": false
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "networkClass",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "networkClass"
+        },
+        {
+          "name": "chainId",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "chainId"
+        },
+        {
+          "name": "id",
+          "sourceType": "Hash",
+          "publicField": true,
+          "wirePath": "id"
+        },
+        {
+          "name": "toAddress",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "toAddress"
+        },
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "publicField": true,
+          "wirePath": "tokenStandard"
+        },
+        {
+          "name": "tokenAddress",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "tokenAddress"
+        },
+        {
+          "name": "amount",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "amount"
+        },
+        {
+          "name": "fee",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "fee"
+        },
+        {
+          "name": "signature",
+          "sourceType": "string",
+          "publicField": true,
+          "wirePath": "signature"
+        },
+        {
+          "name": "creationMomentumHeight",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "creationMomentumHeight"
+        },
+        {
+          "name": "confirmationsToFinality",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "confirmationsToFinality"
+        }
+      ],
+      "observedJsonPaths": [
+        "amount",
+        "chainId",
+        "confirmationsToFinality",
+        "creationMomentumHeight",
+        "fee",
+        "id",
+        "networkClass",
+        "signature",
+        "toAddress",
+        "tokenAddress",
+        "tokenStandard"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "WrapTokenRequestList",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "required": true,
+          "wire": {
+            "key": "count",
+            "type": "number",
+            "nullable": false
+          }
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<WrapTokenRequest>",
+          "required": true,
+          "wire": {
+            "key": "list",
+            "type": "array",
+            "nullable": false,
+            "items": "WrapTokenRequest"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "count",
+          "sourceType": "number",
+          "publicField": true,
+          "wirePath": "count"
+        },
+        {
+          "name": "list",
+          "sourceType": "Array<WrapTokenRequest>",
+          "publicField": true,
+          "wirePath": "list"
+        }
+      ],
+      "observedJsonPaths": [
+        "count",
+        "list"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    },
+    {
+      "name": "ZtsFeesInfo",
+      "extends": "Model",
+      "fields": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "required": true,
+          "wire": {
+            "key": "tokenStandard",
+            "type": "string",
+            "nullable": false,
+            "encoding": "bech32-token-standard"
+          }
+        },
+        {
+          "name": "accumulatedFee",
+          "sourceType": "bigint",
+          "required": true,
+          "wire": {
+            "key": "accumulatedFee",
+            "type": "decimal-string",
+            "nullable": false,
+            "encoding": "base-10"
+          }
+        }
+      ],
+      "wireConstructor": [
+        {
+          "name": "tokenStandard",
+          "sourceType": "TokenStandard",
+          "publicField": true,
+          "wirePath": "tokenStandard"
+        },
+        {
+          "name": "accumulatedFee",
+          "sourceType": "bigint",
+          "publicField": true,
+          "wirePath": "accumulatedFee"
+        }
+      ],
+      "observedJsonPaths": [
+        "accumulatedFee",
+        "tokenStandard"
+      ],
+      "source": "src/model/embedded/bridge.ts"
+    }
+  ],
+  "enums": [
+    {
+      "name": "AcceleratorProjectStatus",
+      "values": {
+        "voting": 0,
+        "active": 1,
+        "paid": 2,
+        "closed": 3,
+        "completed": 4
+      },
+      "source": "src/model/embedded/accelerator.ts"
+    },
+    {
+      "name": "AcceleratorProjectVote",
+      "values": {
+        "yes": 0,
+        "no": 1,
+        "abstain": 2
+      },
+      "source": "src/model/embedded/accelerator.ts"
+    },
+    {
+      "name": "BlockTypeEnum",
+      "values": {
+        "Unknown": 0,
+        "GenesisReceive": 1,
+        "UserSend": 2,
+        "UserReceive": 3,
+        "ContractSend": 4,
+        "ContractReceive": 5
+      },
+      "source": "src/model/nom/accountBlock.ts"
+    },
+    {
+      "name": "ReceiveBlockTypeEnum",
+      "values": {
+        "GenesisReceive": 1,
+        "UserReceive": 3,
+        "ContractReceive": 5
+      },
+      "source": "src/model/nom/accountBlock.ts"
+    },
+    {
+      "name": "SendBlockTypeEnum",
+      "values": {
+        "UserSend": 2,
+        "ContractSend": 4
+      },
+      "source": "src/model/nom/accountBlock.ts"
+    },
+    {
+      "name": "SyncState",
+      "values": {
+        "Unknown": 0,
+        "Syncing": 1,
+        "SyncDone": 2,
+        "NotEnoughPeers": 3
+      },
+      "source": "src/model/stats.ts"
+    }
+  ]
+}

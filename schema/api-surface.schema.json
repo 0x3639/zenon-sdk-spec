@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/api-surface.schema.json",
+  "title": "Zenon language-neutral API surface",
+  "type": "object",
+  "required": ["format", "namingPolicy", "namespaces", "externalInventories"],
+  "properties": {
+    "format": {"const": "znn-sdk-api-surface/1"},
+    "namingPolicy": {"type": "string"},
+    "namespaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "operations"],
+        "properties": {
+          "id": {"type": "string"},
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "params", "result"],
+              "properties": {
+                "id": {"type": "string"},
+                "params": {"type": "array", "items": {"type": "string"}},
+                "result": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "externalInventories": {"type": "object"}
+  },
+  "additionalProperties": false
+}

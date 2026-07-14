@@ -16,6 +16,7 @@ symbol in the target SDK; names do not need to match TypeScript.
   "capabilities": {
     "primitive.address": {"symbol": "types.Address"},
     "primitive.hash": {"symbol": "types.Hash"},
+    "primitive.hash-height": {"symbol": "types.HashHeight"},
     "primitive.token-standard": {"symbol": "types.TokenStandard"},
     "serialization.json": {"symbol": "encoding"},
     "amount.decimals": {"symbol": "amount"}
@@ -23,9 +24,10 @@ symbol in the target SDK; names do not need to match TypeScript.
 }
 ```
 
-For `rpc-read`, the checker expands the aggregate capability into every
-non-publishing, non-subscription canonical RPC ID. Each must be mapped. This
-prevents a partial client from being reported as a complete read client.
+Aggregate capabilities are expanded before checking: `rpc-read` expands every
+non-publishing read RPC and all response models; `contracts` expands every ABI
+function and all 68 builders. Each canonical ID must be mapped. This prevents a
+partial client from being reported as a complete implementation.
 
 ## 2. Vector adapter
 
@@ -60,7 +62,8 @@ python3 tools/znn_spec.py check-results results.json
 
 ## Operation contract
 
-Inputs and expected values are JSON-safe. Byte sequences are lowercase hex.
+Inputs and expected values are JSON-safe. Adapter-level byte sequences are
+lowercase hex; protocol model JSON retains the field-specific base64 encodings.
 Integers that may exceed 53 bits are decimal strings. Every adapter must return
 exactly the JSON shape in `expected`; language-specific objects must be
 normalized first.
@@ -77,6 +80,17 @@ Current operation IDs:
 - `wallet.from-private-key`: return public key and address.
 - `wallet.from-entropy`: return mnemonic and selected derived addresses.
 - `abi.selector`: return the lowercase four-byte selector without `0x`.
+- `abi.encode`: encode the supplied ABI types and JSON-normalized values.
+- `embedded.encode`: encode a named embedded-contract function call.
+- `embedded.build`: invoke the canonical builder ID and normalize the resulting block.
+- `account-block.hash`: hash a fully populated account-block JSON object.
+- `account-block.sign-hash`: sign a 32-byte block hash with Ed25519.
+- `pow.verify`: verify the nonce with the threshold algorithm in `spec/protocol.json`.
+- `keyfile.decrypt`: decrypt and validate a version-one key file.
+- `transport.request`: build a positional JSON-RPC 2.0 request.
+- `transport.subscription-params`: build topic parameters.
+- `transport.subscription-notification`: normalize an incoming subscription update.
+- `transport.error`: preserve structured JSON-RPC error context.
 
 Live-node tests are a separate profile because node state and network access are
 not deterministic. They must record endpoint software/version, network and chain

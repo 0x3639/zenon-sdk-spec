@@ -1,0 +1,67 @@
+{
+  "format": "znn-sdk-reference-divergences/1",
+  "policy": "Normative protocol behavior wins over a conflicting convenience SDK implementation. Every exception is pinned and testable.",
+  "crossChecks": [
+    {
+      "repository": "https://github.com/zenon-network/go-zenon",
+      "commit": "667a69d9e9a418edf7580b08492ba5dcb9efd63a",
+      "role": "canonical node protocol and RPC wire behavior"
+    },
+    {
+      "repository": "https://github.com/zenon-network/znn_sdk_dart",
+      "commit": "b21f0f866f4a0d5ae15d86c76b7ae414ca0b973a",
+      "role": "independent SDK cross-check"
+    }
+  ],
+  "items": [
+    {
+      "id": "reference.accelerator.project-creation-amount",
+      "severity": "protocol-breaking",
+      "referenceBehavior": "znn-typescript-sdk v1.0.5 sends PROPOSAL_CREATION_COST_IN_ZNN, whose value is 10 base units.",
+      "normativeBehavior": "Send 100000000 base units (1 ZNN), matching go-zenon ProjectCreationAmount and the canonical Dart SDK.",
+      "affected": ["builder.accelerator.createProject"]
+    },
+    {
+      "id": "reference.liquidity.set-token-tuple-arrays",
+      "severity": "unusable-api",
+      "referenceBehavior": "v1.0.5 declares four scalar parameters and calls JavaScript toString() on minAmounts; valid array calls cannot be encoded.",
+      "normativeBehavior": "Accept string[], uint32[], uint32[], and uint256[] and encode all four as ABI arrays.",
+      "affected": ["builder.liquidity.setTokenTuple"]
+    },
+    {
+      "id": "reference.momentum.binary-json",
+      "severity": "wire-incompatible",
+      "referenceBehavior": "v1.0.5 interprets Momentum.data as hex and serializes content headers as JSON strings.",
+      "normativeBehavior": "Decode data, publicKey, and signature from standard base64; content is an array of AccountHeader objects.",
+      "affected": ["model.Momentum"]
+    },
+    {
+      "id": "reference.account-block-key-json",
+      "severity": "wire-incompatible",
+      "referenceBehavior": "v1.0.5 decodes AccountBlock publicKey and signature strings as UTF-8 bytes.",
+      "normativeBehavior": "Decode Go []byte JSON values from standard base64.",
+      "affected": ["model.AccountBlock"]
+    },
+    {
+      "id": "reference.stake-list-precision",
+      "severity": "precision-loss",
+      "referenceBehavior": "v1.0.5 stores StakeList totalAmount and totalWeightedAmount as JavaScript numbers.",
+      "normativeBehavior": "Treat both wire values as base-10 integer strings and use arbitrary-precision integers in memory.",
+      "affected": ["model.StakeList"]
+    },
+    {
+      "id": "reference.account-info-json-name",
+      "severity": "round-trip-mismatch",
+      "referenceBehavior": "v1.0.5 reads accountHeight into blockCount but writes the key blockCount.",
+      "normativeBehavior": "The RPC wire key is accountHeight; target SDK property names may be idiomatic.",
+      "affected": ["model.AccountInfo"]
+    },
+    {
+      "id": "reference.sha3-name",
+      "severity": "documentation",
+      "referenceBehavior": "The helper named keccak256 computes SHA3-256.",
+      "normativeBehavior": "Use FIPS SHA3-256. Do not substitute Ethereum legacy Keccak-256.",
+      "affected": ["primitive.Hash", "abi.selector", "proofOfWork"]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "format": "znn-sdk-protocol/1",
+  "byteOrder": "big-endian unless a field explicitly says otherwise",
+  "hashing": {
+    "algorithm": "SHA3-256 (FIPS 202), not legacy Keccak-256",
+    "hashText": "64 lowercase hexadecimal characters without 0x",
+    "abiSelector": "first 4 bytes of SHA3-256(UTF-8 canonical function signature)"
+  },
+  "proofOfWork": {
+    "dataHash": "SHA3-256(accountAddress[20] || previousHash[32])",
+    "nonceBytes": 8,
+    "nonceJson": "16 lowercase hexadecimal characters without 0x",
+    "difficultyZero": {
+      "rule": "No search is performed; prepared blocks use nonce 0000000000000000 and difficulty 0.",
+      "fusedPlasma": "basePlasma from embedded.plasma.getRequiredPoWForAccountBlock"
+    },
+    "positiveDifficulty": {
+      "threshold": "2^64 - floor(2^64 / difficulty)",
+      "digest": "SHA3-256(nonce[8] || dataHash[32])",
+      "comparisonValue": "first 8 digest bytes interpreted as unsigned little-endian uint64",
+      "validWhen": "comparisonValue >= threshold",
+      "fusedPlasma": "availablePlasma from embedded.plasma.getRequiredPoWForAccountBlock"
+    },
+    "generation": "Start from any cryptographically random 8-byte nonce and increment it as a little-endian uint64 until valid.",
+    "providerContract": {
+      "input": ["dataHash as 64 lowercase hex characters", "non-negative integer difficulty"],
+      "output": "valid 16-character nonce hex string"
+    }
+  },
+  "accountBlockPreparation": {
+    "steps": [
+      "Set address and publicKey from the selected key pair.",
+      "Read the frontier account block. Set height to frontier.height + 1 and previousHash to frontier.hash, or height 1 and EMPTY_HASH when absent.",
+      "Read frontier momentum and set momentumAcknowledged to its hash and height.",
+      "For receive blocks, validate a non-empty fromBlockHash, existing source block, matching destination address, and empty data.",
+      "If difficulty was supplied before preparation, require a non-empty nonce.",
+      "Call embedded.plasma.getRequiredPoWForAccountBlock using address, blockType, toAddress, and base64 data.",
+      "Apply the difficulty-zero rule or generate a positive-difficulty nonce.",
+      "Compute the account block hash from the preimage in spec/znn-sdk.json.",
+      "Sign the 32-byte hash with deterministic Ed25519.",
+      "Publish only after all previous steps complete."
+    ],
+    "sendTypes": [2, 4],
+    "receiveTypes": [1, 3, 5]
+  },
+  "keyFile": {
+    "version": 1,
+    "passwordEncoding": "UTF-8",
+    "plaintext": "raw BIP39 entropy bytes",
+    "kdf": {
+      "name": "Argon2id",
+      "version": 19,
+      "saltBytes": 16,
+      "saltJson": "0x-prefixed lowercase hex",
+      "default": {
+        "timeCost": 1,
+        "memoryCostKiB": 65536,
+        "hashLengthBytes": 32,
+        "parallelism": 4
+      },
+      "output": "32 raw bytes used directly as the AES key",
+      "legacyRule": "When cost fields are absent, use all default values and report that the key file needs upgrade."
+    },
+    "cipher": {
+      "name": "aes-256-gcm",
+      "nonceBytes": 12,
+      "nonceJson": "0x-prefixed lowercase hex",
+      "aadUtf8": "zenon",
+      "authenticationTagBytes": 16,
+      "cipherData": "0x-prefixed lowercase hex of ciphertext || authenticationTag"
+    },
+    "json": {
+      "required": ["baseAddress", "crypto", "timestamp", "version"],
+      "timestamp": "Unix seconds",
+      "cryptoRequired": ["argon2Params", "cipherData", "cipherName", "kdf", "nonce"],
+      "argon2ParamsRequired": ["salt"],
+      "argon2ParamsSelfDescribing": ["timeCost", "memoryCost", "hashLength", "parallelism"]
+    },
+    "postDecryptValidation": "Derive account zero and require its address to equal baseAddress."
+  },
+  "transport": {
+    "jsonRpc": "2.0",
+    "parameters": "positional array",
+    "httpSchemes": ["http", "https"],
+    "websocketSchemes": ["ws", "wss"],
+    "unknownScheme": "reject before attempting a connection",
+    "errors": {
+      "preserve": ["code", "message", "data", "method", "parameters"],
+      "missingCode": -1,
+      "missingMessage": "Unknown error occurred"
+    },
+    "subscriptions": {
+      "requestMethod": "ledger.subscribe",
+      "topics": {
+        "momentums": [],
+        "allAccountBlocks": [],
+        "accountBlocksByAddress": ["address"],
+        "unreceivedAccountBlocksByAddress": ["address"]
+      },
+      "requestParams": "[topic, ...topicArguments]",
+      "result": "opaque subscription ID string",
+      "notificationMethod": "ledger.subscription",
+      "notificationPayload": {
+        "subscription": "subscription ID",
+        "result": "array of update objects"
+      },
+      "disconnect": "Clear registered callbacks and close the socket.",
+      "reconnectDefaults": {
+        "enabled": true,
+        "intervalMilliseconds": 1000,
+        "maximumAttempts": 0,
+        "zeroMaximumMeaning": "unlimited"
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "znn-sdk-vectors/1",
+  "group": "transport",
+  "cases": [
+    {
+      "id": "transport.json-rpc.positional-read",
+      "operation": "transport.request",
+      "input": {
+        "id": 7,
+        "method": "ledger.getAccountBlocksByPage",
+        "params": ["z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f", 0, 25]
+      },
+      "expected": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "ledger.getAccountBlocksByPage",
+        "params": ["z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f", 0, 25]
+      }
+    },
+    {
+      "id": "transport.subscription.address",
+      "operation": "transport.subscription-params",
+      "input": {
+        "topic": "accountBlocksByAddress",
+        "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+      },
+      "expected": ["accountBlocksByAddress", "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"]
+    },
+    {
+      "id": "transport.subscription.notification",
+      "operation": "transport.subscription-notification",
+      "input": {
+        "method": "ledger.subscription",
+        "params": {"subscription": "sub-1", "result": [{"height": 42}]}
+      },
+      "expected": {"subscriptionId": "sub-1", "updates": [{"height": 42}]}
+    },
+    {
+      "id": "transport.error.normalization",
+      "operation": "transport.error",
+      "input": {
+        "method": "ledger.getFrontierMomentum",
+        "params": [],
+        "error": {"code": -32000, "message": "node unavailable", "data": {"retry": true}}
+      },
+      "expected": {
+        "code": -32000,
+        "message": "node unavailable",
+        "data": {"retry": true},
+        "method": "ledger.getFrontierMomentum",
+        "parameters": []
+      }
+    }
+  ]
+}

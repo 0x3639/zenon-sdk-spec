@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/models.schema.json",
+  "title": "Zenon wire model inventory",
+  "type": "object",
+  "required": ["format", "models", "enums"],
+  "properties": {
+    "format": {"const": "znn-sdk-models/1"},
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "fields", "wireConstructor", "observedJsonPaths", "source"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "extends": {"type": ["string", "null"]},
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "sourceType", "required", "wire"],
+              "properties": {
+                "name": {"type": "string"},
+                "sourceType": {"type": "string"},
+                "required": {"type": "boolean"},
+                "sourceDefault": true,
+                "wire": {
+                  "type": "object",
+                  "required": ["key", "type", "nullable"]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "wireConstructor": {"type": "array"},
+          "observedJsonPaths": {"type": "array", "items": {"type": "string"}},
+          "wireRoot": {"type": "string"},
+          "referenceDivergence": {"type": "object"},
+          "source": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "enums": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "values", "source"],
+        "properties": {
+          "name": {"type": "string"},
+          "values": {"type": "object"},
+          "source": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

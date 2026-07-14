@@ -1,18 +1,27 @@
 {
   "format": "znn-sdk-spec/1",
-  "specVersion": "0.1.0",
-  "status": "draft",
+  "specVersion": "1.0.0",
+  "status": "stable",
   "source": {
     "repository": "https://github.com/digitalSloth/znn-typescript-sdk",
     "tag": "v1.0.5",
     "commit": "f56d62e9942821a7d5685ba832fa121af3784f0f",
     "packageVersion": "1.0.5",
-    "retrieved": "2026-07-14"
+    "retrieved": "2026-07-14",
+    "canonicalProtocol": {
+      "repository": "https://github.com/zenon-network/go-zenon",
+      "commit": "667a69d9e9a418edf7580b08492ba5dcb9efd63a"
+    }
   },
   "normativeDocuments": [
     "spec/znn-sdk.json",
     "spec/rpc.json",
     "spec/embedded-abi.json",
+    "spec/models.json",
+    "spec/builders.json",
+    "spec/protocol.json",
+    "spec/api-surface.json",
+    "spec/reference-divergences.json",
     "conformance/vectors/*.json"
   ],
   "conformance": {
@@ -21,6 +30,7 @@
         "requires": [
           "primitive.address",
           "primitive.hash",
+          "primitive.hash-height",
           "primitive.token-standard",
           "serialization.json",
           "amount.decimals"
@@ -28,7 +38,7 @@
       },
       "rpc-read": {
         "includes": ["core"],
-        "requires": ["transport.http", "rpc.read"]
+        "requires": ["sdk.lifecycle", "transport.http", "model.wire", "rpc.read"]
       },
       "contracts": {
         "includes": ["core"],
@@ -59,11 +69,17 @@
     }
   },
   "requirements": {
+    "sdk.lifecycle": {
+      "summary": "Initialize and disconnect transports and expose the API namespaces described by spec/api-surface.json."
+    },
     "primitive.address": {
       "summary": "Parse, encode, and construct Zenon addresses."
     },
     "primitive.hash": {
       "summary": "Parse and compute 32-byte SHA3-256 hashes."
+    },
+    "primitive.hash-height": {
+      "summary": "Pair a hash with an unsigned 64-bit height and serialize it as 40 big-endian bytes."
     },
     "primitive.token-standard": {
       "summary": "Parse, encode, and construct Zenon Token Standards."
@@ -80,6 +96,21 @@
     "transport.websocket": {
       "summary": "Send JSON-RPC and receive subscriptions over WebSocket(S)."
     },
+    "model.wire": {
+      "summary": "Decode and encode all RPC wire models in spec/models.json without precision loss.",
+      "members": {
+        "source": "models",
+        "exclude": [
+          "model.Model",
+          "model.Address",
+          "model.Hash",
+          "model.HashHeight",
+          "model.TokenStandard",
+          "model.AccountBlockTemplate",
+          "model.GetRequiredPowParam"
+        ]
+      }
+    },
     "rpc.read": {
       "summary": "All non-publishing, non-subscription methods in spec/rpc.json.",
       "members": {
@@ -91,10 +122,12 @@
       }
     },
     "embedded.abi": {
-      "summary": "Encode and decode all entries in spec/embedded-abi.json."
+      "summary": "Encode and decode all function entries in spec/embedded-abi.json.",
+      "members": {"source": "abi-functions"}
     },
     "embedded.builders": {
-      "summary": "Build contract-call account blocks with the correct address, token, amount, and ABI data."
+      "summary": "Build every operation in spec/builders.json with the correct address, token, amount, and ABI data.",
+      "members": {"source": "builders"}
     },
     "wallet.keys": {
       "summary": "Create Ed25519 key pairs, derive addresses, sign, and clear key material."
@@ -103,7 +136,7 @@
       "summary": "Create BIP39 seeds and derive SLIP-0010 Ed25519 keys at the specified paths."
     },
     "wallet.keyfile": {
-      "summary": "Encrypt and decrypt interoperable key files."
+      "summary": "Encrypt and decrypt interoperable Argon2id/AES-256-GCM key files as specified in spec/protocol.json."
     },
     "transaction.blocks": {
       "summary": "Build send, receive, and contract-call account block templates."
@@ -115,7 +148,7 @@
       "summary": "Sign prepared account block hashes with Ed25519."
     },
     "pow.generate": {
-      "summary": "Produce an eight-byte nonce satisfying the requested plasma difficulty."
+      "summary": "Produce and verify an eight-byte nonce satisfying the exact little-endian threshold algorithm in spec/protocol.json."
     },
     "rpc.ledger.publishRawTransaction": {
       "summary": "Publish a fully prepared raw account block."
@@ -167,8 +200,23 @@
   "constants": {
     "networkId": 1,
     "chainId": 1,
+    "powBasePath": "/",
     "rpcMaxPageSize": 1024,
     "memoryPoolPageSize": 50,
+    "coinDecimals": 8,
+    "oneCoinBaseUnits": "100000000",
+    "embedded": {
+      "projectCreationAmount": "100000000",
+      "projectZnnMaximumFunds": "500000000000",
+      "projectQsrMaximumFunds": "5000000000000",
+      "pillarRegisterZnnAmount": "1500000000000",
+      "pillarRegisterQsrAmount": "15000000000000",
+      "sentinelRegisterZnnAmount": "500000000000",
+      "sentinelRegisterQsrAmount": "5000000000000",
+      "stakeMinimumAmount": "100000000",
+      "fuseMinimumQsrAmount": "1000000000",
+      "tokenIssueFeeAmount": "100000000"
+    },
     "emptyHash": "0000000000000000000000000000000000000000000000000000000000000000",
     "addresses": {
       "EMPTY_ADDRESS": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/builders.schema.json",
+  "title": "Zenon embedded transaction builders",
+  "type": "object",
+  "required": ["format", "builders"],
+  "properties": {
+    "format": {"const": "znn-sdk-builders/1"},
+    "builders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "contract", "abiContract", "sdkMethod", "params",
+          "addressConstant", "tokenStandard", "amount", "abiFunction",
+          "abiArguments", "source"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^builder\\."},
+          "contract": {"type": "string"},
+          "abiContract": {"type": "string"},
+          "sdkMethod": {"type": "string"},
+          "params": {"type": "array"},
+          "addressConstant": {"type": "string"},
+          "tokenStandard": {"type": "string"},
+          "amount": {"type": "string"},
+          "abiFunction": {"type": "string"},
+          "abiArguments": {"type": "array", "items": {"type": "string"}},
+          "referenceDivergence": {"type": "object"},
+          "source": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

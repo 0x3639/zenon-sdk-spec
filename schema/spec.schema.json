@@ -29,7 +29,16 @@
         "tag": {"type": "string"},
         "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
         "packageVersion": {"type": "string"},
-        "retrieved": {"type": "string", "format": "date"}
+        "retrieved": {"type": "string", "format": "date"},
+        "canonicalProtocol": {
+          "type": "object",
+          "required": ["repository", "commit"],
+          "properties": {
+            "repository": {"type": "string"},
+            "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+          },
+          "additionalProperties": false
+        }
       },
       "additionalProperties": false
     },

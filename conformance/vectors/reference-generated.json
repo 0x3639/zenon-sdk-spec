@@ -1,0 +1,2636 @@
+{
+  "format": "znn-sdk-vectors/1",
+  "group": "reference-generated",
+  "provenance": {
+    "repository": "https://github.com/digitalSloth/znn-typescript-sdk",
+    "commit": "f56d62e9942821a7d5685ba832fa121af3784f0f"
+  },
+  "cases": [
+    {
+      "id": "abi.encode.address",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "address"
+        ],
+        "values": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.encode.address-array",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "address[]"
+        ],
+        "values": [
+          [
+            "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+          ]
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.encode.bool",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bool"
+        ],
+        "values": [
+          true
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "id": "abi.encode.bool-array",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bool[]"
+        ],
+        "values": [
+          [
+            true
+          ]
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "id": "abi.encode.string",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "string"
+        ],
+        "values": [
+          "Zenon"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.encode.string-array",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "string[]"
+        ],
+        "values": [
+          [
+            "Zenon"
+          ]
+        ]
+      },
+      "expected": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.encode.bytes",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes"
+        ],
+        "values": [
+          "0x010203"
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000030102030000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.encode.bytes4",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "bytes4"
+        ],
+        "values": [
+          "0xabababab"
+        ]
+      },
+      "expected": "0xabababab00000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.encode.hash",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "hash"
+        ],
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "id": "abi.encode.hash-array",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "hash[]"
+        ],
+        "values": [
+          [
+            "0x1111111111111111111111111111111111111111111111111111111111111111"
+          ]
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "id": "abi.encode.tokenStandard",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "tokenStandard"
+        ],
+        "values": [
+          "zts1qqqqqqqqqqqqqqqqtq587y"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.encode.tokenStandard-array",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "tokenStandard[]"
+        ],
+        "values": [
+          [
+            "zts1qqqqqqqqqqqqqqqqtq587y"
+          ]
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "abi.encode.uint8",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint8"
+        ],
+        "values": [
+          "2"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "abi.encode.uint64",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint64"
+        ],
+        "values": [
+          "2"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "abi.encode.uint256",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint256"
+        ],
+        "values": [
+          "2"
+        ]
+      },
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "abi.encode.uint256-array",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "uint256[]"
+        ],
+        "values": [
+          [
+            "2"
+          ]
+        ]
+      },
+      "expected": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "abi.encode.int8",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int8"
+        ],
+        "values": [
+          "-2"
+        ]
+      },
+      "expected": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe"
+    },
+    {
+      "id": "abi.encode.int64",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int64"
+        ],
+        "values": [
+          "-2"
+        ]
+      },
+      "expected": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe"
+    },
+    {
+      "id": "abi.encode.int256",
+      "operation": "abi.encode",
+      "input": {
+        "types": [
+          "int256"
+        ],
+        "values": [
+          "-2"
+        ]
+      },
+      "expected": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe"
+    },
+    {
+      "id": "embedded.encode.accelerator.Update()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Accelerator",
+        "function": "Update()",
+        "values": []
+      },
+      "expected": "0x20093ea6"
+    },
+    {
+      "id": "embedded.encode.accelerator.Donate()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Accelerator",
+        "function": "Donate()",
+        "values": []
+      },
+      "expected": "0xcb7f8b2a"
+    },
+    {
+      "id": "embedded.encode.accelerator.CreateProject(string,string,string,uint256,uint256)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Accelerator",
+        "function": "CreateProject(string,string,string,uint256,uint256)",
+        "values": [
+          "Zenon",
+          "Zenon",
+          "Zenon",
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0x77c044b600000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.accelerator.AddPhase(hash,string,string,string,uint256,uint256)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Accelerator",
+        "function": "AddPhase(hash,string,string,string,uint256,uint256)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "Zenon",
+          "Zenon",
+          "Zenon",
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0xc7e13ddc111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001400000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.accelerator.UpdatePhase(hash,string,string,string,uint256,uint256)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Accelerator",
+        "function": "UpdatePhase(hash,string,string,string,uint256,uint256)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "Zenon",
+          "Zenon",
+          "Zenon",
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0xc1d7d323111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001400000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.accelerator.VoteByName(hash,string,uint8)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Accelerator",
+        "function": "VoteByName(hash,string,uint8)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "Zenon",
+          "2"
+        ]
+      },
+      "expected": "0x5c6c106411111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.accelerator.VoteByProdAddress(hash,uint8)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Accelerator",
+        "function": "VoteByProdAddress(hash,uint8)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "2"
+        ]
+      },
+      "expected": "0x90ed001c11111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.bridge.WrapToken(uint32,uint32,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "WrapToken(uint32,uint32,string)",
+        "values": [
+          "2",
+          "2",
+          "Zenon"
+        ]
+      },
+      "expected": "0x61d224bc00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.UpdateWrapRequest(hash,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "UpdateWrapRequest(hash,string)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "Zenon"
+        ]
+      },
+      "expected": "0xd4bb11c01111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.SetNetwork(uint32,uint32,string,string,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "SetNetwork(uint32,uint32,string,string,string)",
+        "values": [
+          "2",
+          "2",
+          "Zenon",
+          "Zenon",
+          "Zenon"
+        ]
+      },
+      "expected": "0xe4f0c6390000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.RemoveNetwork(uint32,uint32)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "RemoveNetwork(uint32,uint32)",
+        "values": [
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0x3d36aac100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.bridge.SetTokenPair(uint32,uint32,tokenStandard,string,bool,bool,bool,uint256,uint32,uint32,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "SetTokenPair(uint32,uint32,tokenStandard,string,bool,bool,bool,uint256,uint32,uint32,string)",
+        "values": [
+          "2",
+          "2",
+          "zts1qqqqqqqqqqqqqqqqtq587y",
+          "Zenon",
+          true,
+          true,
+          true,
+          "2",
+          "2",
+          "2",
+          "Zenon"
+        ]
+      },
+      "expected": "0xd5292476000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.SetNetworkMetadata(uint32,uint32,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "SetNetworkMetadata(uint32,uint32,string)",
+        "values": [
+          "2",
+          "2",
+          "Zenon"
+        ]
+      },
+      "expected": "0xebea440200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.RemoveTokenPair(uint32,uint32,tokenStandard,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "RemoveTokenPair(uint32,uint32,tokenStandard,string)",
+        "values": [
+          "2",
+          "2",
+          "zts1qqqqqqqqqqqqqqqqtq587y",
+          "Zenon"
+        ]
+      },
+      "expected": "0xb497bf39000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.Halt(string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "Halt(string)",
+        "values": [
+          "Zenon"
+        ]
+      },
+      "expected": "0x72334d21000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.Unhalt()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "Unhalt()",
+        "values": []
+      },
+      "expected": "0x3a16f20e"
+    },
+    {
+      "id": "embedded.encode.bridge.Emergency()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "Emergency()",
+        "values": []
+      },
+      "expected": "0xfa4ba15f"
+    },
+    {
+      "id": "embedded.encode.bridge.ChangeTssECDSAPubKey(string,string,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "ChangeTssECDSAPubKey(string,string,string)",
+        "values": [
+          "Zenon",
+          "Zenon",
+          "Zenon"
+        ]
+      },
+      "expected": "0x15a0c641000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.ChangeAdministrator(address)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "ChangeAdministrator(address)",
+        "values": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": "0x4f6bef7c0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.ProposeAdministrator(address)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "ProposeAdministrator(address)",
+        "values": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": "0x1ca313bd0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.SetAllowKeyGen(bool)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "SetAllowKeyGen(bool)",
+        "values": [
+          true
+        ]
+      },
+      "expected": "0x4b9b3ecb0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "id": "embedded.encode.bridge.SetRedeemDelay(uint64)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "SetRedeemDelay(uint64)",
+        "values": [
+          "2"
+        ]
+      },
+      "expected": "0xfd2411ec0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.bridge.SetBridgeMetadata(string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "SetBridgeMetadata(string)",
+        "values": [
+          "Zenon"
+        ]
+      },
+      "expected": "0x96be29e3000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.UnwrapToken(uint32,uint32,hash,uint32,address,string,uint256,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "UnwrapToken(uint32,uint32,hash,uint32,address,string,uint256,string)",
+        "values": [
+          "2",
+          "2",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "2",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "Zenon",
+          "2",
+          "Zenon"
+        ]
+      },
+      "expected": "0xb60694010000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000211111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.RevokeUnwrapRequest(hash,uint32)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "RevokeUnwrapRequest(hash,uint32)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "2"
+        ]
+      },
+      "expected": "0xfa7c7f3d11111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.bridge.Redeem(hash,uint32)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "Redeem(hash,uint32)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "2"
+        ]
+      },
+      "expected": "0xd4e06c7911111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.bridge.NominateGuardians(address[])",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "NominateGuardians(address[])",
+        "values": [
+          [
+            "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+          ]
+        ]
+      },
+      "expected": "0x688ac608000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.bridge.SetOrchestratorInfo(uint64,uint32,uint32,uint32)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Bridge",
+        "function": "SetOrchestratorInfo(uint64,uint32,uint32,uint32)",
+        "values": [
+          "2",
+          "2",
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0xeed698560000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.common.Update()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Common",
+        "function": "Update()",
+        "values": []
+      },
+      "expected": "0x20093ea6"
+    },
+    {
+      "id": "embedded.encode.common.CollectReward()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Common",
+        "function": "CollectReward()",
+        "values": []
+      },
+      "expected": "0xaf43d3f0"
+    },
+    {
+      "id": "embedded.encode.common.DepositQsr()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Common",
+        "function": "DepositQsr()",
+        "values": []
+      },
+      "expected": "0xd49577f4"
+    },
+    {
+      "id": "embedded.encode.common.WithdrawQsr()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Common",
+        "function": "WithdrawQsr()",
+        "values": []
+      },
+      "expected": "0xb3d658fd"
+    },
+    {
+      "id": "embedded.encode.common.Donate()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Common",
+        "function": "Donate()",
+        "values": []
+      },
+      "expected": "0xcb7f8b2a"
+    },
+    {
+      "id": "embedded.encode.common.VoteByName(hash,string,uint8)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Common",
+        "function": "VoteByName(hash,string,uint8)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "Zenon",
+          "2"
+        ]
+      },
+      "expected": "0x5c6c106411111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.common.VoteByProdAddress(hash,uint8)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Common",
+        "function": "VoteByProdAddress(hash,uint8)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "2"
+        ]
+      },
+      "expected": "0x90ed001c11111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.htlc.Create(address,int64,uint8,uint8,bytes)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Htlc",
+        "function": "Create(address,int64,uint8,uint8,bytes)",
+        "values": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "-2",
+          "2",
+          "2",
+          "0x010203"
+        ]
+      },
+      "expected": "0x5c7e71100000000000000000000000000000000000000000000000000000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000030102030000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.htlc.Reclaim(hash)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Htlc",
+        "function": "Reclaim(hash)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": "0x7e003c8d1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "id": "embedded.encode.htlc.Unlock(hash,bytes)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Htlc",
+        "function": "Unlock(hash,bytes)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0x010203"
+        ]
+      },
+      "expected": "0xd33791d31111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000030102030000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.htlc.DenyProxyUnlock()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Htlc",
+        "function": "DenyProxyUnlock()",
+        "values": []
+      },
+      "expected": "0xe17c39ed"
+    },
+    {
+      "id": "embedded.encode.htlc.AllowProxyUnlock()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Htlc",
+        "function": "AllowProxyUnlock()",
+        "values": []
+      },
+      "expected": "0x57758f10"
+    },
+    {
+      "id": "embedded.encode.liquidity.Update()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "Update()",
+        "values": []
+      },
+      "expected": "0x20093ea6"
+    },
+    {
+      "id": "embedded.encode.liquidity.Donate()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "Donate()",
+        "values": []
+      },
+      "expected": "0xcb7f8b2a"
+    },
+    {
+      "id": "embedded.encode.liquidity.Fund(uint256,uint256)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "Fund(uint256,uint256)",
+        "values": [
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0x912f3c3f00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.liquidity.BurnZnn(uint256)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "BurnZnn(uint256)",
+        "values": [
+          "2"
+        ]
+      },
+      "expected": "0x096b75a40000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.liquidity.SetTokenTuple(string[],uint32[],uint32[],uint256[])",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "SetTokenTuple(string[],uint32[],uint32[],uint256[])",
+        "values": [
+          [
+            "Zenon"
+          ],
+          [
+            "2"
+          ],
+          [
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ]
+      },
+      "expected": "0xf0ad68db00000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000001800000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.liquidity.NominateGuardians(address[])",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "NominateGuardians(address[])",
+        "values": [
+          [
+            "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+          ]
+        ]
+      },
+      "expected": "0x688ac608000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.liquidity.ProposeAdministrator(address)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "ProposeAdministrator(address)",
+        "values": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": "0x1ca313bd0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.liquidity.Emergency()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "Emergency()",
+        "values": []
+      },
+      "expected": "0xfa4ba15f"
+    },
+    {
+      "id": "embedded.encode.liquidity.SetIsHalted(bool)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "SetIsHalted(bool)",
+        "values": [
+          true
+        ]
+      },
+      "expected": "0x4649fe910000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "id": "embedded.encode.liquidity.LiquidityStake(int64)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "LiquidityStake(int64)",
+        "values": [
+          "-2"
+        ]
+      },
+      "expected": "0x071fa116fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe"
+    },
+    {
+      "id": "embedded.encode.liquidity.CancelLiquidityStake(hash)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "CancelLiquidityStake(hash)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": "0xb8efc37c1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "id": "embedded.encode.liquidity.UnlockLiquidityStakeEntries()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "UnlockLiquidityStakeEntries()",
+        "values": []
+      },
+      "expected": "0x616643ca"
+    },
+    {
+      "id": "embedded.encode.liquidity.SetAdditionalReward(uint256,uint256)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "SetAdditionalReward(uint256,uint256)",
+        "values": [
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0xa8fbfe5600000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "id": "embedded.encode.liquidity.CollectReward()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "CollectReward()",
+        "values": []
+      },
+      "expected": "0xaf43d3f0"
+    },
+    {
+      "id": "embedded.encode.liquidity.ChangeAdministrator(address)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Liquidity",
+        "function": "ChangeAdministrator(address)",
+        "values": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": "0x4f6bef7c0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.pillar.Update()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "Update()",
+        "values": []
+      },
+      "expected": "0x20093ea6"
+    },
+    {
+      "id": "embedded.encode.pillar.Register(string,address,address,uint8,uint8)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "Register(string,address,address,uint8,uint8)",
+        "values": [
+          "Zenon",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0x644de92700000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.pillar.RegisterLegacy(string,address,address,uint8,uint8,string,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "RegisterLegacy(string,address,address,uint8,uint8,string,string)",
+        "values": [
+          "Zenon",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "2",
+          "2",
+          "Zenon",
+          "Zenon"
+        ]
+      },
+      "expected": "0xe458820700000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.pillar.UpdatePillar(string,address,address,uint8,uint8)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "UpdatePillar(string,address,address,uint8,uint8)",
+        "values": [
+          "Zenon",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "2",
+          "2"
+        ]
+      },
+      "expected": "0xde0ae34b00000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.pillar.DepositQsr()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "DepositQsr()",
+        "values": []
+      },
+      "expected": "0xd49577f4"
+    },
+    {
+      "id": "embedded.encode.pillar.WithdrawQsr()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "WithdrawQsr()",
+        "values": []
+      },
+      "expected": "0xb3d658fd"
+    },
+    {
+      "id": "embedded.encode.pillar.Revoke(string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "Revoke(string)",
+        "values": [
+          "Zenon"
+        ]
+      },
+      "expected": "0x95631306000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.pillar.Delegate(string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "Delegate(string)",
+        "values": [
+          "Zenon"
+        ]
+      },
+      "expected": "0x7c2d5d6e000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.pillar.Undelegate()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "Undelegate()",
+        "values": []
+      },
+      "expected": "0x7e8952c8"
+    },
+    {
+      "id": "embedded.encode.pillar.CollectReward()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Pillar",
+        "function": "CollectReward()",
+        "values": []
+      },
+      "expected": "0xaf43d3f0"
+    },
+    {
+      "id": "embedded.encode.plasma.Fuse(address)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Plasma",
+        "function": "Fuse(address)",
+        "values": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": "0x5ac942e80000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.plasma.CancelFuse(hash)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Plasma",
+        "function": "CancelFuse(hash)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": "0xf9ca9dc31111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "id": "embedded.encode.sentinel.DepositQsr()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Sentinel",
+        "function": "DepositQsr()",
+        "values": []
+      },
+      "expected": "0xd49577f4"
+    },
+    {
+      "id": "embedded.encode.sentinel.WithdrawQsr()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Sentinel",
+        "function": "WithdrawQsr()",
+        "values": []
+      },
+      "expected": "0xb3d658fd"
+    },
+    {
+      "id": "embedded.encode.sentinel.Register()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Sentinel",
+        "function": "Register()",
+        "values": []
+      },
+      "expected": "0x4dd23517"
+    },
+    {
+      "id": "embedded.encode.sentinel.Revoke()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Sentinel",
+        "function": "Revoke()",
+        "values": []
+      },
+      "expected": "0x58363e24"
+    },
+    {
+      "id": "embedded.encode.sentinel.Update()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Sentinel",
+        "function": "Update()",
+        "values": []
+      },
+      "expected": "0x20093ea6"
+    },
+    {
+      "id": "embedded.encode.sentinel.CollectReward()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Sentinel",
+        "function": "CollectReward()",
+        "values": []
+      },
+      "expected": "0xaf43d3f0"
+    },
+    {
+      "id": "embedded.encode.spork.CreateSpork(string,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Spork",
+        "function": "CreateSpork(string,string)",
+        "values": [
+          "Zenon",
+          "Zenon"
+        ]
+      },
+      "expected": "0xb602e3110000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.spork.ActivateSpork(hash)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Spork",
+        "function": "ActivateSpork(hash)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": "0x25c54e961111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "id": "embedded.encode.stake.Stake(int64)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Stake",
+        "function": "Stake(int64)",
+        "values": [
+          "-2"
+        ]
+      },
+      "expected": "0xd802845afffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe"
+    },
+    {
+      "id": "embedded.encode.stake.Cancel(hash)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Stake",
+        "function": "Cancel(hash)",
+        "values": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": "0x5a92fe321111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "id": "embedded.encode.stake.CollectReward()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Stake",
+        "function": "CollectReward()",
+        "values": []
+      },
+      "expected": "0xaf43d3f0"
+    },
+    {
+      "id": "embedded.encode.stake.Update()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Stake",
+        "function": "Update()",
+        "values": []
+      },
+      "expected": "0x20093ea6"
+    },
+    {
+      "id": "embedded.encode.swap.RetrieveAssets(string,string)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Swap",
+        "function": "RetrieveAssets(string,string)",
+        "values": [
+          "Zenon",
+          "Zenon"
+        ]
+      },
+      "expected": "0x47f12c810000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.token.IssueToken(string,string,string,uint256,uint256,uint8,bool,bool,bool)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Token",
+        "function": "IssueToken(string,string,string,uint256,uint256,uint8,bool,bool,bool)",
+        "values": [
+          "Zenon",
+          "Zenon",
+          "Zenon",
+          "2",
+          "2",
+          "2",
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": "0xbc410b910000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055a656e6f6e000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.token.Mint(tokenStandard,uint256,address)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Token",
+        "function": "Mint(tokenStandard,uint256,address)",
+        "values": [
+          "zts1qqqqqqqqqqqqqqqqtq587y",
+          "2",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": "0xcd70f9bc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "embedded.encode.token.Burn()",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Token",
+        "function": "Burn()",
+        "values": []
+      },
+      "expected": "0x3395ab94"
+    },
+    {
+      "id": "embedded.encode.token.UpdateToken(tokenStandard,address,bool,bool)",
+      "operation": "embedded.encode",
+      "input": {
+        "contract": "Token",
+        "function": "UpdateToken(tokenStandard,address,bool,bool)",
+        "values": [
+          "zts1qqqqqqqqqqqqqqqqtq587y",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          true,
+          true
+        ]
+      },
+      "expected": "0x2a3cf32c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "id": "builder.accelerator.addPhase",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.accelerator.addPhase",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          "sample",
+          "sample",
+          "sample.com",
+          "2",
+          "2"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "c7e13ddc111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a73616d706c652e636f6d00000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.accelerator.createProject",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.accelerator.createProject",
+        "arguments": [
+          "sample",
+          "sample",
+          "sample.com",
+          "2",
+          "2"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+        "amount": "100000000",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "77c044b600000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a73616d706c652e636f6d00000000000000000000000000000000000000000000"
+      },
+      "referenceDivergence": "v1.0.5 uses 10 base units; go-zenon ProjectCreationAmount is 1 ZNN (100000000 base units)."
+    },
+    {
+      "id": "builder.accelerator.donate",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.accelerator.donate",
+        "arguments": [
+          "2",
+          "zts1znnxxxxxxxxxxxxx9z4ulx"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+        "amount": "2",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "cb7f8b2a"
+      }
+    },
+    {
+      "id": "builder.accelerator.updatePhase",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.accelerator.updatePhase",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          "sample",
+          "sample",
+          "sample.com",
+          "2",
+          "2"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "c1d7d323111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a73616d706c652e636f6d00000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.accelerator.voteByName",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.accelerator.voteByName",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          "sample",
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "5c6c1064111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.accelerator.voteByProdAddress",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.accelerator.voteByProdAddress",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "90ed001c11111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "builder.bridge.changeAdministrator",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.changeAdministrator",
+        "arguments": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "4f6bef7c0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.changeTssECDSAPubKey",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.changeTssECDSAPubKey",
+        "arguments": [
+          "sample",
+          "sample",
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "15a0c641000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.emergency",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.emergency",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "fa4ba15f"
+      }
+    },
+    {
+      "id": "builder.bridge.halt",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.halt",
+        "arguments": [
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "72334d210000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.nominateGuardians",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.nominateGuardians",
+        "arguments": [
+          [
+            "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+          ]
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "688ac608000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.proposeAdministrator",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.proposeAdministrator",
+        "arguments": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "1ca313bd0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.redeem",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.redeem",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "d4e06c7911111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "builder.bridge.removeNetwork",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.removeNetwork",
+        "arguments": [
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "3d36aac100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "builder.bridge.removeTokenPair",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.removeTokenPair",
+        "arguments": [
+          2,
+          2,
+          "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "b497bf39000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000014e66318c6318c6318c60000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.revokeUnwrapRequest",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.revokeUnwrapRequest",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "fa7c7f3d11111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "builder.bridge.setAllowKeyGen",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.setAllowKeyGen",
+        "arguments": [
+          true
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "4b9b3ecb0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "id": "builder.bridge.setBridgeMetadata",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.setBridgeMetadata",
+        "arguments": [
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "96be29e30000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.setNetwork",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.setNetwork",
+        "arguments": [
+          2,
+          2,
+          "sample",
+          "sample",
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "e4f0c6390000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.setNetworkMetadata",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.setNetworkMetadata",
+        "arguments": [
+          2,
+          2,
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "ebea4402000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.setOrchestratorInfo",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.setOrchestratorInfo",
+        "arguments": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "eed698560000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "builder.bridge.setTokenPair",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.setTokenPair",
+        "arguments": [
+          2,
+          2,
+          "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "sample",
+          true,
+          true,
+          true,
+          "2",
+          2,
+          2,
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "d5292476000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000014e66318c6318c6318c6000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.unhalt",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.unhalt",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "3a16f20e"
+      }
+    },
+    {
+      "id": "builder.bridge.unwrapToken",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.unwrapToken",
+        "arguments": [
+          2,
+          2,
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          2,
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "sample",
+          "2",
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "b606940100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.updateWrapRequest",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.updateWrapRequest",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "d4bb11c011111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.bridge.wrapToken",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.bridge.wrapToken",
+        "arguments": [
+          2,
+          2,
+          "sample",
+          "2",
+          "zts1znnxxxxxxxxxxxxx9z4ulx"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+        "amount": "2",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "61d224bc000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.htlc.allowProxyUnlock",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.htlc.allowProxyUnlock",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxhtlcxxxxxxxxxxxxxxxxxygecvw",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "57758f10"
+      }
+    },
+    {
+      "id": "builder.htlc.create",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.htlc.create",
+        "arguments": [
+          "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "2",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          2,
+          2,
+          2,
+          "0x010203"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxhtlcxxxxxxxxxxxxxxxxxygecvw",
+        "amount": "2",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "5c7e7110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000030102030000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.htlc.denyProxyUnlock",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.htlc.denyProxyUnlock",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxhtlcxxxxxxxxxxxxxxxxxygecvw",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "e17c39ed"
+      }
+    },
+    {
+      "id": "builder.htlc.reclaim",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.htlc.reclaim",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxhtlcxxxxxxxxxxxxxxxxxygecvw",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "7e003c8d1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    {
+      "id": "builder.htlc.unlock",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.htlc.unlock",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          "0x010203"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxhtlcxxxxxxxxxxxxxxxxxygecvw",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "d33791d31111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000030102030000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.liquidity.cancelLiquidityStake",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.cancelLiquidityStake",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "b8efc37c1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    {
+      "id": "builder.liquidity.changeAdministrator",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.changeAdministrator",
+        "arguments": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "4f6bef7c0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.liquidity.collectReward",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.collectReward",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "af43d3f0"
+      }
+    },
+    {
+      "id": "builder.liquidity.emergency",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.emergency",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "fa4ba15f"
+      }
+    },
+    {
+      "id": "builder.liquidity.liquidityStake",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.liquidityStake",
+        "arguments": [
+          2,
+          "2",
+          "zts1znnxxxxxxxxxxxxx9z4ulx"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "2",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "071fa1160000000000000000000000000000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "builder.liquidity.nominateGuardians",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.nominateGuardians",
+        "arguments": [
+          [
+            "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+          ]
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "688ac608000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.liquidity.proposeAdministrator",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.proposeAdministrator",
+        "arguments": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "1ca313bd0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.liquidity.setAdditionalReward",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.setAdditionalReward",
+        "arguments": [
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "a8fbfe5600000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "builder.liquidity.setIsHalted",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.setIsHalted",
+        "arguments": [
+          true
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "4649fe910000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "id": "builder.liquidity.setTokenTuple",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.setTokenTuple",
+        "arguments": [
+          [
+            "sample"
+          ],
+          [
+            2
+          ],
+          [
+            2
+          ],
+          [
+            "2"
+          ]
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "f0ad68db000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "referenceDivergence": "v1.0.5 declares scalars and stringifies minAmounts; the ABI and canonical Dart SDK require four arrays."
+    },
+    {
+      "id": "builder.liquidity.unlockLiquidityStakeEntries",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.liquidity.unlockLiquidityStakeEntries",
+        "arguments": [
+          "zts1znnxxxxxxxxxxxxx9z4ulx"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxlyquydytyxxxxxxxxxxxxflaaae",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "616643ca"
+      }
+    },
+    {
+      "id": "builder.pillar.collectRewards",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.collectRewards",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "af43d3f0"
+      }
+    },
+    {
+      "id": "builder.pillar.delegate",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.delegate",
+        "arguments": [
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "7c2d5d6e0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.pillar.depositQsr",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.depositQsr",
+        "arguments": [
+          "2"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "2",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "d49577f4"
+      }
+    },
+    {
+      "id": "builder.pillar.register",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.register",
+        "arguments": [
+          "sample",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "1500000000000",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "644de92700000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.pillar.registerLegacy",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.registerLegacy",
+        "arguments": [
+          "sample",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "sample",
+          "sample",
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "1500000000000",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "e458820700000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.pillar.revoke",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.revoke",
+        "arguments": [
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "956313060000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.pillar.undelegate",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.undelegate",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "7e8952c8"
+      }
+    },
+    {
+      "id": "builder.pillar.updatePillar",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.updatePillar",
+        "arguments": [
+          "sample",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "de0ae34b00000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.pillar.withdrawQsr",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.pillar.withdrawQsr",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "b3d658fd"
+      }
+    },
+    {
+      "id": "builder.plasma.cancel",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.plasma.cancel",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxplasmaxxxxxxxxxxxxxxxxsctrp",
+        "amount": "0",
+        "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+        "dataHex": "f9ca9dc31111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    {
+      "id": "builder.plasma.fuse",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.plasma.fuse",
+        "arguments": [
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          "2"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxplasmaxxxxxxxxxxxxxxxxsctrp",
+        "amount": "2",
+        "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+        "dataHex": "5ac942e80000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.sentinel.collectRewards",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.sentinel.collectRewards",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxsentynelxxxxxxxxxxxxxwy0r2r",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "af43d3f0"
+      }
+    },
+    {
+      "id": "builder.sentinel.depositQsr",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.sentinel.depositQsr",
+        "arguments": [
+          "2"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxsentynelxxxxxxxxxxxxxwy0r2r",
+        "amount": "2",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "d49577f4"
+      }
+    },
+    {
+      "id": "builder.sentinel.register",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.sentinel.register",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxsentynelxxxxxxxxxxxxxwy0r2r",
+        "amount": "500000000000",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "4dd23517"
+      }
+    },
+    {
+      "id": "builder.sentinel.revoke",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.sentinel.revoke",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxsentynelxxxxxxxxxxxxxwy0r2r",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "58363e24"
+      }
+    },
+    {
+      "id": "builder.sentinel.withdrawQsr",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.sentinel.withdrawQsr",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxsentynelxxxxxxxxxxxxxwy0r2r",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "b3d658fd"
+      }
+    },
+    {
+      "id": "builder.spork.activateSpork",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.spork.activateSpork",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxsp0rkxxxxxxxxxxxxxxxx956u48",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "25c54e961111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    {
+      "id": "builder.spork.createSpork",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.spork.createSpork",
+        "arguments": [
+          "sample",
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxsp0rkxxxxxxxxxxxxxxxx956u48",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "b602e31100000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.stake.cancel",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.stake.cancel",
+        "arguments": [
+          "1111111111111111111111111111111111111111111111111111111111111111"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxstakexxxxxxxxxxxxxxxxjv8v62",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "5a92fe321111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    {
+      "id": "builder.stake.collectReward",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.stake.collectReward",
+        "arguments": []
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxstakexxxxxxxxxxxxxxxxjv8v62",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "af43d3f0"
+      }
+    },
+    {
+      "id": "builder.stake.stake",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.stake.stake",
+        "arguments": [
+          2,
+          "2"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxstakexxxxxxxxxxxxxxxxjv8v62",
+        "amount": "2",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "d802845a0000000000000000000000000000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "builder.swap.retrieveAssets",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.swap.retrieveAssets",
+        "arguments": [
+          "sample",
+          "sample"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxswapxxxxxxxxxxxxxxxxxxl4yww",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "47f12c8100000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000673616d706c650000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.token.burnToken",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.token.burnToken",
+        "arguments": [
+          "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "2"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+        "amount": "2",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "3395ab94"
+      }
+    },
+    {
+      "id": "builder.token.issueToken",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.token.issueToken",
+        "arguments": [
+          "sample",
+          "SMP",
+          "sample.com",
+          "2",
+          "2",
+          2,
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+        "amount": "100000000",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "bc410b910000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000673616d706c6500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003534d500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a73616d706c652e636f6d00000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.token.mint",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.token.mint",
+        "arguments": [
+          "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "2",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f"
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "cd70f9bc0000000000000000000000000000000000000000000014e66318c6318c6318c600000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "builder.token.updateToken",
+      "operation": "embedded.build",
+      "input": {
+        "builder": "builder.token.updateToken",
+        "arguments": [
+          "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "blockType": 2,
+        "toAddress": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+        "amount": "0",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "dataHex": "2a3cf32c0000000000000000000000000000000000000000000014e66318c6318c6318c6000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "id": "account-block.hash.user-send-with-data",
+      "operation": "account-block.hash",
+      "input": {
+        "version": 1,
+        "chainIdentifier": 1,
+        "blockType": 2,
+        "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "height": 1,
+        "momentumAcknowledged": {
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "height": 0
+        },
+        "address": "z1qqjnwjjpnue8xmmpanz6csze6tcmtzzdtfsww7",
+        "toAddress": "z1qzal6c5s9rjnnxd2z7dvdhjxpmmj4fmw56a0mz",
+        "amount": "100000000",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "data": "SGVsbG8gWmVub24=",
+        "fusedPlasma": 7,
+        "difficulty": 0,
+        "nonce": "0000000000000000",
+        "publicKey": "",
+        "signature": ""
+      },
+      "expected": "29f94ff770bcd56b7d6b120c8bc2021bc66c992e5fdc68b8147d03a82e02f2dc"
+    },
+    {
+      "id": "account-block.sign.user-send-with-data",
+      "operation": "account-block.sign-hash",
+      "input": {
+        "hash": "29f94ff770bcd56b7d6b120c8bc2021bc66c992e5fdc68b8147d03a82e02f2dc",
+        "privateKeyHex": "f58cb2e1add0382c2004fa8e04895a65a3c755553e60187d697c2e5ab9df67ea"
+      },
+      "expected": "d271501c59ec9ee0e9d374a2d0941c27bf08447e589e78e5b55d4e4ae94e1a7682e0e4fb666bf7ef88b46e8eedf0b235f794fd70a6c65bb17943dccdfbb13a07"
+    },
+    {
+      "id": "pow.generate.difficulty-1",
+      "operation": "pow.verify",
+      "input": {
+        "hash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "difficulty": 1,
+        "nonce": "324b2a2e6ac9155e"
+      },
+      "expected": true
+    },
+    {
+      "id": "pow.generate.difficulty-2",
+      "operation": "pow.verify",
+      "input": {
+        "hash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "difficulty": 2,
+        "nonce": "108c059e1db8a03d"
+      },
+      "expected": true
+    },
+    {
+      "id": "pow.generate.difficulty-10",
+      "operation": "pow.verify",
+      "input": {
+        "hash": "2222222222222222222222222222222222222222222222222222222222222222",
+        "difficulty": 10,
+        "nonce": "dd2ecc1761c4f332"
+      },
+      "expected": true
+    }
+  ]
+}

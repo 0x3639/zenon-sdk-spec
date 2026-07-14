@@ -1,0 +1,122 @@
+{
+  "format": "znn-sdk-api-surface/1",
+  "namingPolicy": "Target SDKs SHOULD use idiomatic language names. Capability IDs, parameter order, wire behavior, and results are normative; TypeScript symbol spelling is informative.",
+  "namespaces": [
+    {
+      "id": "sdk.lifecycle",
+      "operations": [
+        {"id": "sdk.instance", "params": [], "result": "SDK service instance"},
+        {"id": "sdk.initialize", "params": ["serverUrl", "timeout?", "websocketOptions?"], "result": "async void"},
+        {"id": "sdk.disconnect", "params": [], "result": "void"},
+        {"id": "sdk.prepareBlock", "params": ["AccountBlockTemplate", "KeyPair"], "result": "async AccountBlockTemplate"},
+        {"id": "sdk.send", "params": ["AccountBlockTemplate", "KeyPair"], "result": "async published AccountBlockTemplate"},
+        {"id": "sdk.setNetworkId", "params": ["networkId"], "result": "void"},
+        {"id": "sdk.getNetworkId", "params": [], "result": "integer"},
+        {"id": "sdk.setChainId", "params": ["chainId"], "result": "void"},
+        {"id": "sdk.getChainId", "params": [], "result": "integer"},
+        {"id": "sdk.setPowProvider", "params": ["provider"], "result": "void"},
+        {"id": "sdk.clearPowProvider", "params": [], "result": "void"}
+      ]
+    },
+    {
+      "id": "primitive.address",
+      "operations": [
+        {"id": "address.parse", "params": ["bech32 string"], "result": "Address"},
+        {"id": "address.fromCore", "params": ["20 bytes"], "result": "Address"},
+        {"id": "address.fromPublicKey", "params": ["32-byte Ed25519 public key"], "result": "Address"},
+        {"id": "address.bytes", "params": ["Address"], "result": "20 bytes"},
+        {"id": "address.string", "params": ["Address"], "result": "bech32 string"}
+      ]
+    },
+    {
+      "id": "primitive.hash",
+      "operations": [
+        {"id": "hash.parse", "params": ["64-character hex"], "result": "Hash"},
+        {"id": "hash.digest", "params": ["bytes"], "result": "Hash"},
+        {"id": "hash.id", "params": ["UTF-8 text"], "result": "0x-prefixed SHA3-256 hex"},
+        {"id": "hash.bytes", "params": ["Hash"], "result": "32 bytes"},
+        {"id": "hash.string", "params": ["Hash"], "result": "64-character hex"}
+      ]
+    },
+    {
+      "id": "primitive.hash-height",
+      "operations": [
+        {"id": "hashHeight.create", "params": ["Hash", "unsigned 64-bit height"], "result": "HashHeight"},
+        {"id": "hashHeight.fromJson", "params": ["wire object"], "result": "HashHeight"},
+        {"id": "hashHeight.toJson", "params": ["HashHeight"], "result": "wire object"},
+        {"id": "hashHeight.bytes", "params": ["HashHeight"], "result": "40 bytes"}
+      ]
+    },
+    {
+      "id": "primitive.token-standard",
+      "operations": [
+        {"id": "tokenStandard.parse", "params": ["bech32 string"], "result": "TokenStandard"},
+        {"id": "tokenStandard.fromCore", "params": ["10 bytes"], "result": "TokenStandard"},
+        {"id": "tokenStandard.bytes", "params": ["TokenStandard"], "result": "10 bytes"},
+        {"id": "tokenStandard.string", "params": ["TokenStandard"], "result": "bech32 string"}
+      ]
+    },
+    {
+      "id": "transaction.blocks",
+      "operations": [
+        {"id": "block.send", "params": ["toAddress", "tokenStandard", "amount"], "result": "UserSend template"},
+        {"id": "block.receive", "params": ["fromBlockHash"], "result": "UserReceive template"},
+        {"id": "block.callContract", "params": ["address", "tokenStandard", "amount", "ABI data"], "result": "UserSend template"},
+        {"id": "block.fromJson", "params": ["wire object"], "result": "AccountBlockTemplate"},
+        {"id": "block.toJson", "params": ["AccountBlockTemplate"], "result": "wire object"},
+        {"id": "block.hash", "params": ["AccountBlockTemplate"], "result": "Hash"}
+      ]
+    },
+    {
+      "id": "wallet.keys",
+      "operations": [
+        {"id": "keyPair.fromPrivateKey", "params": ["32 bytes"], "result": "KeyPair"},
+        {"id": "keyPair.publicKey", "params": ["KeyPair"], "result": "32 bytes"},
+        {"id": "keyPair.address", "params": ["KeyPair"], "result": "Address"},
+        {"id": "keyPair.sign", "params": ["bytes"], "result": "64-byte Ed25519 signature"},
+        {"id": "keyPair.clear", "params": [], "result": "void; zero private and public key buffers"},
+        {"id": "keyStore.fromMnemonic", "params": ["BIP39 English mnemonic"], "result": "KeyStore"},
+        {"id": "keyStore.fromEntropy", "params": ["16- or 32-byte entropy hex"], "result": "KeyStore"},
+        {"id": "keyStore.random", "params": [], "result": "KeyStore"},
+        {"id": "keyStore.derive", "params": ["account index?"], "result": "KeyPair"}
+      ]
+    },
+    {
+      "id": "wallet.keyfile",
+      "operations": [
+        {"id": "keyFile.encrypt", "params": ["password", "KeyStore", "KDF config?"], "result": "async key-file JSON"},
+        {"id": "keyFile.decrypt", "params": ["password", "key-file JSON"], "result": "async KeyStore"},
+        {"id": "keyFile.needsUpgrade", "params": ["key-file JSON", "target KDF config?"], "result": "boolean"}
+      ]
+    },
+    {
+      "id": "amount.decimals",
+      "operations": [
+        {"id": "amount.toBaseUnits", "params": ["decimal string", "decimals"], "result": "arbitrary-precision integer"},
+        {"id": "amount.fromBaseUnits", "params": ["integer", "decimals"], "result": "canonical decimal string"}
+      ]
+    },
+    {
+      "id": "embedded.abi",
+      "operations": [
+        {"id": "abi.functions", "params": ["contract"], "result": "name, canonical signature, selector records"},
+        {"id": "abi.encodeCall", "params": ["function", "values"], "result": "0x-prefixed calldata"},
+        {"id": "abi.decodeCall", "params": ["function", "calldata"], "result": "named or positional values"},
+        {"id": "abi.decodeCallData", "params": ["calldata"], "result": "function name and values"}
+      ]
+    },
+    {
+      "id": "pow.generate",
+      "operations": [
+        {"id": "pow.generate", "params": ["32-byte data hash", "difficulty"], "result": "async 8-byte nonce"},
+        {"id": "pow.verify", "params": ["32-byte data hash", "difficulty", "nonce"], "result": "boolean"}
+      ]
+    }
+  ],
+  "externalInventories": {
+    "rpc": "spec/rpc.json",
+    "models": "spec/models.json",
+    "embeddedBuilders": "spec/builders.json",
+    "embeddedAbi": "spec/embedded-abi.json"
+  }
+}

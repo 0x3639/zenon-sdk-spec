@@ -49,6 +49,11 @@ def validate_repository() -> list[str]:
     spec = load_json(SPEC_DIR / "znn-sdk.json")
     rpc = load_json(SPEC_DIR / "rpc.json")
     abi = load_json(SPEC_DIR / "embedded-abi.json")
+    models_doc = load_json(SPEC_DIR / "models.json")
+    builders_doc = load_json(SPEC_DIR / "builders.json")
+    protocol_doc = load_json(SPEC_DIR / "protocol.json")
+    divergences_doc = load_json(SPEC_DIR / "reference-divergences.json")
+    api_surface = load_json(SPEC_DIR / "api-surface.json")
 
     for key in ("specVersion", "source", "conformance", "wire", "requirements"):
         require(key in spec, f"spec/znn-sdk.json: missing {key}", errors)
@@ -74,6 +79,8 @@ def validate_repository() -> list[str]:
     contracts = abi.get("contracts", [])
     require(isinstance(contracts, list) and bool(contracts),
             "spec/embedded-abi.json: contracts must be a non-empty array", errors)
+    for repeated in duplicates(contract.get("name", "") for contract in contracts):
+        errors.append(f"duplicate embedded ABI contract: {repeated}")
     for contract in contracts:
         require(bool(contract.get("name")), "embedded ABI contract missing name", errors)
         require("addressConstant" in contract,
@@ -81,6 +88,79 @@ def validate_repository() -> list[str]:
         entries = contract.get("entries")
         require(isinstance(entries, list),
                 f"embedded ABI {contract.get('name')}: entries must be an array", errors)
+        signatures = [
+            f"{entry.get('type')}:{entry.get('name')}({','.join(item.get('type', '') for item in entry.get('inputs', []))})"
+            for entry in entries if isinstance(entry, dict)
+        ]
+        for repeated in duplicates(signatures):
+            errors.append(f"embedded ABI {contract.get('name')}: duplicate entry {repeated}")
+
+    models = models_doc.get("models", [])
+    require(models_doc.get("format") == "znn-sdk-models/1",
+            "spec/models.json: unsupported format", errors)
+    require(isinstance(models, list) and bool(models),
+            "spec/models.json: models must be a non-empty array", errors)
+    for repeated in duplicates(model.get("name", "") for model in models):
+        errors.append(f"duplicate model name: {repeated}")
+    enum_names = [enum.get("name", "") for enum in models_doc.get("enums", [])]
+    for repeated in duplicates(enum_names):
+        errors.append(f"duplicate enum name: {repeated}")
+    for model in models:
+        for field in model.get("fields", []):
+            require("wire" in field and "key" in field.get("wire", {}),
+                    f"model {model.get('name')} field {field.get('name')}: missing wire mapping", errors)
+
+    builders = builders_doc.get("builders", [])
+    require(builders_doc.get("format") == "znn-sdk-builders/1",
+            "spec/builders.json: unsupported format", errors)
+    require(isinstance(builders, list) and bool(builders),
+            "spec/builders.json: builders must be a non-empty array", errors)
+    for repeated in duplicates(builder.get("id", "") for builder in builders):
+        errors.append(f"duplicate builder id: {repeated}")
+    abi_functions = {
+        (contract["name"], entry["name"])
+        for contract in contracts
+        for entry in contract.get("entries", [])
+        if entry.get("type") == "function"
+    }
+    for builder in builders:
+        key = (builder.get("abiContract"), builder.get("abiFunction"))
+        require(key in abi_functions,
+                f"builder {builder.get('id')}: ABI function not found: {key}", errors)
+        require(builder.get("id", "").startswith("builder."),
+                f"builder id must start with builder.: {builder.get('id')}", errors)
+
+    require(protocol_doc.get("format") == "znn-sdk-protocol/1",
+            "spec/protocol.json: unsupported format", errors)
+    require(divergences_doc.get("format") == "znn-sdk-reference-divergences/1",
+            "spec/reference-divergences.json: unsupported format", errors)
+    divergence_items = divergences_doc.get("items", [])
+    for repeated in duplicates(item.get("id", "") for item in divergence_items):
+        errors.append(f"duplicate reference divergence id: {repeated}")
+
+    known_affected = {builder["id"] for builder in builders}
+    known_affected.update(f"model.{model['name']}" for model in models)
+    known_affected.update({"primitive.Hash", "abi.selector", "proofOfWork"})
+    for divergence in divergence_items:
+        for affected in divergence.get("affected", []):
+            require(affected in known_affected,
+                    f"divergence {divergence.get('id')}: unknown affected id {affected}", errors)
+
+    require(api_surface.get("format") == "znn-sdk-api-surface/1",
+            "spec/api-surface.json: unsupported format", errors)
+    namespaces = api_surface.get("namespaces", [])
+    require(isinstance(namespaces, list) and bool(namespaces),
+            "spec/api-surface.json: namespaces must be a non-empty array", errors)
+    for repeated in duplicates(namespace.get("id", "") for namespace in namespaces):
+        errors.append(f"duplicate API namespace id: {repeated}")
+    operation_ids = [
+        operation.get("id", "")
+        for namespace in namespaces
+        for operation in namespace.get("operations", [])
+    ]
+    require(all(operation_ids), "spec/api-surface.json: operation ids must be non-empty", errors)
+    for repeated in duplicates(operation_ids):
+        errors.append(f"duplicate API operation id: {repeated}")
 
     known_vector_ids: list[str] = []
     for path in sorted(VECTOR_DIR.glob("*.json")):
@@ -95,10 +175,17 @@ def validate_repository() -> list[str]:
         errors.append(f"duplicate vector id: {repeated}")
 
     declared = set(spec.get("requirements", {}).keys())
+    for namespace in namespaces:
+        require(namespace.get("id") in declared,
+                f"API namespace has no matching requirement: {namespace.get('id')}", errors)
     for level, data in spec.get("conformance", {}).get("levels", {}).items():
         for capability in data.get("requires", []):
             require(capability in declared,
                     f"conformance level {level}: unknown requirement {capability}", errors)
+        try:
+            required_capabilities(spec, [level])
+        except SpecError as exc:
+            errors.append(str(exc))
     return errors
 
 
@@ -258,11 +345,344 @@ def extract_embedded_abi(source_root: Path) -> list[dict[str, Any]]:
     return sorted(contracts, key=lambda item: item["name"])
 
 
+def _wire_type(source_type: str) -> dict[str, Any]:
+    compact = source_type.replace(" ", "")
+    optional = "undefined" in compact or "null" in compact or compact.endswith("?")
+    compact = compact.replace("|undefined", "").replace("|null", "")
+    result: dict[str, Any] = {"type": compact, "nullable": optional}
+    if compact in {"bigint", "BigNumberish"}:
+        result.update(type="decimal-string", encoding="base-10")
+    elif compact == "Address":
+        result.update(type="string", encoding="bech32-address")
+    elif compact == "Hash":
+        result.update(type="string", encoding="hex-32")
+    elif compact == "TokenStandard":
+        result.update(type="string", encoding="bech32-token-standard")
+    elif compact == "Buffer":
+        result.update(type="string", encoding="model-specific-binary")
+    elif compact in {"number", "string", "boolean"}:
+        result["type"] = compact
+    elif compact.endswith("[]") or compact.startswith("Array<"):
+        result["type"] = "array"
+        if compact.endswith("[]"):
+            result["items"] = compact[:-2]
+        else:
+            result["items"] = compact[6:-1]
+    elif compact.startswith("{") or compact.startswith("Record<"):
+        result["type"] = "object"
+    else:
+        result["type"] = "model"
+        result["model"] = compact
+    return result
+
+
+def extract_models(source_root: Path) -> dict[str, Any]:
+    model_root = source_root / "src" / "model"
+    if not model_root.is_dir():
+        raise SpecError(f"not a znn TypeScript SDK source tree: {source_root}")
+    models: list[dict[str, Any]] = []
+    enums: list[dict[str, Any]] = []
+
+    class_pattern = re.compile(
+        r"export\s+(?:abstract\s+)?class\s+(\w+)(?:\s+extends\s+(\w+))?\s*\{"
+    )
+    enum_pattern = re.compile(r"export\s+enum\s+(\w+)\s*\{")
+
+    for path in sorted(model_root.rglob("*.ts")):
+        source = _strip_comments(path.read_text(encoding="utf-8"))
+        for enum_match in enum_pattern.finditer(source):
+            body, _ = _balanced(source, enum_match.end() - 1, "{", "}")
+            values: dict[str, Any] = {}
+            next_value = 0
+            for entry in _split_top_level(body):
+                if not entry:
+                    continue
+                if "=" in entry:
+                    name, raw = (part.strip() for part in entry.split("=", 1))
+                    if re.fullmatch(r"-?\d+", raw):
+                        value: Any = int(raw)
+                        next_value = value + 1
+                    else:
+                        value = raw.strip("\"'")
+                else:
+                    name = entry.strip()
+                    value = next_value
+                    next_value += 1
+                values[name] = value
+            enums.append({
+                "name": enum_match.group(1),
+                "values": values,
+                "source": str(path.relative_to(source_root)),
+            })
+
+        for class_match in class_pattern.finditer(source):
+            body, _ = _balanced(source, class_match.end() - 1, "{", "}")
+            name = class_match.group(1)
+            fields: list[dict[str, Any]] = []
+
+            for field_match in re.finditer(
+                r"^[ \t]*(?:public\s+)?(?:readonly\s+)?([A-Za-z_$][\w$]*)(\?)?\s*:\s*([^;\n]+);",
+                body,
+                re.M,
+            ):
+                field = {
+                    "name": field_match.group(1),
+                    "sourceType": " ".join(field_match.group(3).split()),
+                    "required": not bool(field_match.group(2)),
+                }
+                fields.append(field)
+
+            constructor = re.search(r"\bconstructor\s*\(", body)
+            constructor_fields: list[dict[str, Any]] = []
+            constructor_params: list[tuple[dict[str, Any], bool]] = []
+            if constructor:
+                signature, _ = _balanced(body, constructor.end() - 1, "(", ")")
+                raw_params = _split_top_level(signature)
+                for raw, parsed in zip(raw_params, _parse_params(signature)):
+                    is_public = bool(re.match(
+                        r"\s*(?:public|readonly\s+public|public\s+readonly)\b", raw
+                    ))
+                    constructor_params.append((parsed, is_public))
+                    if is_public and "name" in parsed:
+                        constructor_fields.append(parsed)
+            known = {field["name"] for field in fields}
+            for field in constructor_fields:
+                if field["name"] not in known:
+                    fields.append(field)
+                    known.add(field["name"])
+
+            mappings: dict[str, str] = {}
+            constructor_argument_mappings: list[dict[str, Any]] = []
+            constructor_call = re.search(rf"return\s+new\s+{re.escape(name)}\s*\(", body)
+            if constructor_call and constructor_params:
+                arguments, _ = _balanced(body, constructor_call.end() - 1, "(", ")")
+                argument_list = _split_top_level(arguments)
+                for index, (param, is_public) in enumerate(constructor_params):
+                    if "name" not in param or index >= len(argument_list):
+                        continue
+                    expression = argument_list[index]
+                    path_match = re.search(
+                        r"json((?:\.[A-Za-z_$][\w$]*|\[['\"][^'\"]+['\"]\])+)",
+                        expression,
+                    )
+                    if path_match:
+                        segments = re.findall(
+                            r"\.([A-Za-z_$][\w$]*)|\[['\"]([^'\"]+)['\"]\]",
+                            path_match.group(1),
+                        )
+                        normalized_segments = [a or b for a, b in segments]
+                        while normalized_segments and normalized_segments[-1] in {
+                            "toString", "map", "filter", "forEach"
+                        }:
+                            normalized_segments.pop()
+                        wire_path = ".".join(normalized_segments)
+                    else:
+                        wire_path = param["name"]
+                    constructor_argument_mappings.append({
+                        "name": param["name"],
+                        "sourceType": param.get("sourceType", "unknown"),
+                        "publicField": is_public,
+                        "wirePath": wire_path,
+                    })
+                    if is_public:
+                        mappings[param["name"]] = wire_path
+
+            json_paths: set[str] = set()
+            for match in re.finditer(
+                r"json((?:\.[A-Za-z_$][\w$]*|\[['\"][^'\"]+['\"]\])+)", body
+            ):
+                segments = re.findall(
+                    r"\.([A-Za-z_$][\w$]*)|\[['\"]([^'\"]+)['\"]\]",
+                    match.group(1),
+                )
+                normalized_segments = [a or b for a, b in segments]
+                while normalized_segments and normalized_segments[-1] in {
+                    "toString", "map", "filter", "forEach"
+                }:
+                    normalized_segments.pop()
+                json_paths.add(".".join(normalized_segments))
+            for field in fields:
+                field["wire"] = {
+                    "key": mappings.get(field["name"], field["name"]),
+                    **_wire_type(field["sourceType"]),
+                }
+            models.append({
+                "name": name,
+                "extends": class_match.group(2),
+                "fields": fields,
+                "wireConstructor": constructor_argument_mappings,
+                "observedJsonPaths": sorted(json_paths),
+                "source": str(path.relative_to(source_root)),
+            })
+    return {
+        "models": sorted(models, key=lambda item: item["name"]),
+        "enums": sorted(enums, key=lambda item: item["name"]),
+    }
+
+
+def _compact_expression(value: str) -> str:
+    return " ".join(value.replace("\n", " ").split())
+
+
+def extract_builders(source_root: Path) -> list[dict[str, Any]]:
+    api_root = source_root / "src" / "api" / "embedded"
+    if not api_root.is_dir():
+        raise SpecError(f"not a znn TypeScript SDK source tree: {source_root}")
+    builders: list[dict[str, Any]] = []
+    method_pattern = re.compile(
+        r"^[ \t]+(?:public\s+|private\s+|protected\s+)?(?:static\s+)?(?:async\s+)?"
+        r"([A-Za-z_$][\w$]*)\s*\(",
+        re.M,
+    )
+    call_pattern = re.compile(r"AccountBlockTemplate\.callContract\s*\(")
+    for path in sorted(api_root.glob("*.ts")):
+        source = _strip_comments(path.read_text(encoding="utf-8"))
+        for call_match in call_pattern.finditer(source):
+            declarations = list(method_pattern.finditer(source, 0, call_match.start()))
+            if not declarations:
+                continue
+            declaration = declarations[-1]
+            signature, after_signature = _balanced(
+                source, declaration.end() - 1, "(", ")"
+            )
+            between = source[after_signature:call_match.start()]
+            if "AccountBlockTemplate" not in between:
+                continue
+            call_content, _ = _balanced(source, call_match.end() - 1, "(", ")")
+            call_args = _split_top_level(call_content)
+            if len(call_args) != 4:
+                raise SpecError(
+                    f"expected four callContract arguments in {path}:{declaration.group(1)}"
+                )
+            encode_match = re.search(
+                r"([A-Za-z_$][\w$]*)(?:\.abi)?\.(?:encodeCall|encodeFunctionData)"
+                r"\s*\(\s*['\"]([^'\"]+)['\"]",
+                call_args[3],
+            )
+            if not encode_match:
+                raise SpecError(
+                    f"missing encodeCall in {path}:{declaration.group(1)}"
+                )
+            encode_open = call_args[3].find("(", encode_match.start())
+            encode_content, _ = _balanced(call_args[3], encode_open, "(", ")")
+            encode_parts = _split_top_level(encode_content)
+            abi_arguments: list[str] = []
+            if len(encode_parts) > 1:
+                values = encode_parts[1].strip()
+                if values.startswith("["):
+                    array_content, _ = _balanced(values, 0, "[", "]")
+                    abi_arguments = [
+                        _compact_expression(argument)
+                        for argument in _split_top_level(array_content)
+                    ]
+            abi_contract = re.sub(r"Contract$", "", encode_match.group(1))
+            target_contract = path.stem[:1].upper() + path.stem[1:]
+            method = declaration.group(1)
+            builders.append({
+                "id": f"builder.{path.stem}.{method}",
+                "contract": target_contract,
+                "abiContract": abi_contract,
+                "sdkMethod": method,
+                "params": _parse_params(signature),
+                "addressConstant": _compact_expression(call_args[0]),
+                "tokenStandard": _compact_expression(call_args[1]),
+                "amount": _compact_expression(call_args[2]),
+                "abiFunction": encode_match.group(2),
+                "abiArguments": abi_arguments,
+                "source": str(path.relative_to(source_root)),
+            })
+    return sorted(builders, key=lambda item: item["id"])
+
+
+def normative_builders(extracted: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Apply protocol corrections where the pinned SDK has a known defect."""
+    builders = json.loads(json.dumps(extracted))
+    by_id = {builder["id"]: builder for builder in builders}
+
+    create_project = by_id["builder.accelerator.createProject"]
+    create_project["referenceDivergence"] = {
+        "referenceAmount": create_project["amount"],
+        "reason": "v1.0.5 uses 10 base units; go-zenon ProjectCreationAmount is 1 ZNN (100000000 base units).",
+    }
+    create_project["amount"] = "100000000n"
+
+    set_tuple = by_id["builder.liquidity.setTokenTuple"]
+    set_tuple["referenceDivergence"] = {
+        "referenceParams": set_tuple["params"],
+        "referenceAbiArguments": set_tuple["abiArguments"],
+        "reason": "v1.0.5 declares scalars and stringifies minAmounts; the ABI and canonical Dart SDK require four arrays.",
+    }
+    set_tuple["params"] = [
+        {"name": "tokenStandards", "sourceType": "string[]", "required": True},
+        {"name": "znnPercentages", "sourceType": "number[]", "required": True},
+        {"name": "qsrPercentages", "sourceType": "number[]", "required": True},
+        {"name": "minAmounts", "sourceType": "bigint[]", "required": True},
+    ]
+    set_tuple["abiArguments"] = [
+        "tokenStandards",
+        "znnPercentages",
+        "qsrPercentages",
+        "minAmounts.map(base-10 string)",
+    ]
+    return builders
+
+
+def normative_models(extracted: dict[str, Any]) -> dict[str, Any]:
+    """Apply canonical node wire encodings and precision corrections."""
+    result = json.loads(json.dumps(extracted))
+    by_name = {model["name"]: model for model in result["models"]}
+
+    def field(model_name: str, field_name: str) -> dict[str, Any]:
+        return next(
+            item for item in by_name[model_name]["fields"] if item["name"] == field_name
+        )
+
+    for model_name, field_names in {
+        "AccountBlockTemplate": ["data", "publicKey", "signature"],
+        "Momentum": ["data", "publicKey", "signature"],
+        "HtlcInfo": ["hashLock"],
+        "GetRequiredPowParam": ["data"],
+    }.items():
+        for field_name in field_names:
+            target = field(model_name, field_name)
+            target["wire"].update(type="string", encoding="base64")
+
+    momentum = by_name["Momentum"]
+    momentum["referenceDivergence"] = {
+        "fields": ["data", "content"],
+        "reason": "v1.0.5 parses momentum data as hex and serializes content entries as JSON strings; go-zenon emits base64 bytes and object entries.",
+    }
+    for name in ("publicKey", "signature"):
+        field("Momentum", name)["wire"].update(type="string", encoding="base64")
+
+    account_block = by_name["AccountBlock"]
+    account_block["referenceDivergence"] = {
+        "fields": ["publicKey", "signature"],
+        "reason": "v1.0.5 decodes response strings as UTF-8; canonical []byte JSON fields are base64.",
+    }
+
+    stake_list = by_name["StakeList"]
+    stake_list["referenceDivergence"] = {
+        "fields": ["totalAmount", "totalWeightedAmount"],
+        "reason": "v1.0.5 uses JavaScript number; canonical RPC values are arbitrary-precision decimal strings.",
+    }
+    for name in ("totalAmount", "totalWeightedAmount"):
+        target = field("StakeList", name)
+        target["sourceType"] = "bigint"
+        target["wire"].update(type="decimal-string", encoding="base-10")
+
+    by_name["SwapAssetList"]["wireRoot"] = "object-map"
+    by_name["SwapLegacyPillarList"]["wireRoot"] = "array"
+    return result
+
+
 def inventory(source_root: Path) -> dict[str, Any]:
     return {
         "format": "znn-typescript-sdk-inventory/1",
         "rpc": extract_rpc(source_root),
         "embeddedAbi": extract_embedded_abi(source_root),
+        "modelInventory": extract_models(source_root),
+        "builders": extract_builders(source_root),
     }
 
 
@@ -286,15 +706,14 @@ def _neutral_type(source_type: str) -> str:
     return without_null or "unknown"
 
 
-def render_reference_specs(source_root: Path, destination: Path) -> None:
-    """Generate reviewable snapshots; semantic rules remain hand-maintained."""
-    extracted = inventory(source_root)
+def normalized_rpc_methods(extracted_rpc: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Convert the reference API inventory into the language-neutral RPC form."""
     defaults: dict[str, Any] = {
         "RPC_MAX_PAGE_SIZE": 1024,
         "MEMORY_POOL_PAGE_SIZE": 50,
     }
     methods: list[dict[str, Any]] = []
-    for item in extracted["rpc"]:
+    for item in extracted_rpc:
         params: list[dict[str, Any]] = []
         for param in item["params"]:
             source_type = param.get("sourceType", "any")
@@ -342,6 +761,13 @@ def render_reference_specs(source_root: Path, destination: Path) -> None:
             "params": params,
             "result": result,
         })
+    return methods
+
+
+def render_reference_specs(source_root: Path, destination: Path) -> None:
+    """Generate reviewable snapshots; semantic rules remain hand-maintained."""
+    extracted = inventory(source_root)
+    methods = normalized_rpc_methods(extracted["rpc"])
 
     address_constants = {
         "Common": None,
@@ -384,6 +810,22 @@ def render_reference_specs(source_root: Path, destination: Path) -> None:
         }, indent=2) + "\n",
         encoding="utf-8",
     )
+    normative_model_inventory = normative_models(extracted["modelInventory"])
+    (destination / "models.json").write_text(
+        json.dumps({
+            "format": "znn-sdk-models/1",
+            "models": normative_model_inventory["models"],
+            "enums": normative_model_inventory["enums"],
+        }, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (destination / "builders.json").write_text(
+        json.dumps({
+            "format": "znn-sdk-builders/1",
+            "builders": normative_builders(extracted["builders"]),
+        }, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 def audit_reference(source_root: Path) -> list[str]:
@@ -391,13 +833,21 @@ def audit_reference(source_root: Path) -> list[str]:
     extracted = inventory(source_root)
     specified_rpc = load_json(SPEC_DIR / "rpc.json").get("methods", [])
     specified_abi = load_json(SPEC_DIR / "embedded-abi.json").get("contracts", [])
+    specified_models = load_json(SPEC_DIR / "models.json")
+    specified_builders = load_json(SPEC_DIR / "builders.json").get("builders", [])
 
-    actual_wire = {item["wireMethod"] for item in extracted["rpc"]}
+    normalized_rpc = normalized_rpc_methods(extracted["rpc"])
+    actual_wire = {item["wireMethod"] for item in normalized_rpc}
     expected_wire = {item["wireMethod"] for item in specified_rpc}
     for name in sorted(expected_wire - actual_wire):
         errors.append(f"RPC specified but not found in source: {name}")
     for name in sorted(actual_wire - expected_wire):
         errors.append(f"RPC found in source but not specified: {name}")
+    actual_rpc_by_wire = {item["wireMethod"]: item for item in normalized_rpc}
+    expected_rpc_by_wire = {item["wireMethod"]: item for item in specified_rpc}
+    for name in sorted(actual_wire & expected_wire):
+        if actual_rpc_by_wire[name] != expected_rpc_by_wire[name]:
+            errors.append(f"RPC definition differs from source: {name}")
 
     actual_contracts = {item["name"]: item["entries"] for item in extracted["embeddedAbi"]}
     expected_contracts = {item["name"]: item["entries"] for item in specified_abi}
@@ -408,6 +858,23 @@ def audit_reference(source_root: Path) -> list[str]:
     for name in sorted(actual_contracts.keys() & expected_contracts.keys()):
         if actual_contracts[name] != expected_contracts[name]:
             errors.append(f"embedded ABI differs from source: {name}")
+
+    normalized_models = normative_models(extracted["modelInventory"])
+    if normalized_models.get("models") != specified_models.get("models"):
+        errors.append("normalized model definitions differ from source")
+    if normalized_models.get("enums") != specified_models.get("enums"):
+        errors.append("enum definitions differ from source")
+
+    normalized_builders = normative_builders(extracted["builders"])
+    if normalized_builders != specified_builders:
+        errors.append("normalized builder definitions differ from source")
+
+    package = load_json(source_root / "package.json")
+    expected_version = load_json(SPEC_DIR / "znn-sdk.json")["source"]["packageVersion"]
+    if package.get("version") != expected_version:
+        errors.append(
+            f"reference package version differs: expected {expected_version}, got {package.get('version')}"
+        )
     return errors
 
 
@@ -427,13 +894,33 @@ def required_capabilities(spec: dict[str, Any], levels: list[str]) -> set[str]:
         for capability in definitions[level].get("requires", []):
             definition = spec["requirements"].get(capability, {})
             members = definition.get("members", {})
-            if members.get("source") == "rpc":
+            source = members.get("source")
+            if source == "rpc":
                 excluded = set(members.get("exclude", []))
                 required.update(
                     method["id"]
                     for method in load_json(SPEC_DIR / "rpc.json")["methods"]
                     if method["id"] not in excluded
                 )
+            elif source == "models":
+                excluded = set(members.get("exclude", []))
+                required.update(
+                    f"model.{model['name']}"
+                    for model in load_json(SPEC_DIR / "models.json")["models"]
+                    if f"model.{model['name']}" not in excluded
+                )
+            elif source == "builders":
+                required.update(
+                    builder["id"]
+                    for builder in load_json(SPEC_DIR / "builders.json")["builders"]
+                )
+            elif source == "abi-functions":
+                for contract in load_json(SPEC_DIR / "embedded-abi.json")["contracts"]:
+                    for entry in contract["entries"]:
+                        if entry["type"] != "function":
+                            continue
+                        signature = ",".join(item["type"] for item in entry["inputs"])
+                        required.add(f"abi.{contract['name']}.{entry['name']}({signature})")
             else:
                 required.add(capability)
         visiting.remove(level)
@@ -464,6 +951,19 @@ def check_manifest(path: Path) -> list[str]:
             errors.append(f"capability {capability}: mapping must contain symbol")
     known = set(spec["requirements"])
     known.update(method["id"] for method in load_json(SPEC_DIR / "rpc.json")["methods"])
+    known.update(
+        f"model.{model['name']}"
+        for model in load_json(SPEC_DIR / "models.json")["models"]
+    )
+    known.update(
+        builder["id"]
+        for builder in load_json(SPEC_DIR / "builders.json")["builders"]
+    )
+    for contract in load_json(SPEC_DIR / "embedded-abi.json")["contracts"]:
+        for entry in contract["entries"]:
+            if entry["type"] == "function":
+                signature = ",".join(item["type"] for item in entry["inputs"])
+                known.add(f"abi.{contract['name']}.{entry['name']}({signature})")
     unknown = set(capabilities) - known
     for capability in sorted(unknown):
         errors.append(f"unknown capability: {capability}")

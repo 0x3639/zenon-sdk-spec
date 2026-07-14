@@ -1,33 +1,36 @@
-# Coverage and roadmap
+# Coverage
 
 The project reports incomplete areas explicitly. A checked box means the item is
 specified in a language-neutral artifact and covered by the repository checker;
 it does not mean every target SDK implements it.
 
-## Covered in 0.1
+## Normative coverage in 1.0
 
 - [x] pinned reference repository, tag, and commit
 - [x] all 77 reference JSON-RPC wire method names
 - [x] RPC parameter order, defaults, transport, and result model names
 - [x] all embedded ABI definitions (11 addressed contracts and shared mixin)
+- [x] all 73 source model classes and 6 enums, including nested wire paths
+- [x] all 68 embedded transaction builders
 - [x] primitive encodings and network constants
+- [x] language-neutral lifecycle and public protocol operation inventory
 - [x] amount conversion and precision behavior
 - [x] wallet derivation path, Ed25519 key/address behavior, and vectors
 - [x] account block JSON and hash-preimage rules
+- [x] account block hash and Ed25519 signature vectors
+- [x] PoW threshold, verification, and generation rules with valid nonces
+- [x] Argon2id/AES-256-GCM key-file format and legacy decrypt vectors
+- [x] HTTP/WebSocket JSON-RPC and subscription transcript fixtures
+- [x] 68 builder vectors and all 84 embedded ABI function vectors
+- [x] reviewed and corrected reference/protocol divergences
 - [x] capability-manifest and vector-result checking
-- [x] source drift auditing for RPC and embedded ABI inventories
+- [x] source drift auditing for RPC, ABI, models, builders, and package version
 
-## Gaps before 1.0
+## Optional ecosystem work
 
-- [ ] exact JSON field schemas and nullability for every response model
-- [ ] deterministic ABI encode/decode vectors for every supported ABI type
-- [ ] embedded builder vectors covering destination, amount, token, and data
-- [ ] complete account-block hash and signature vectors
-- [ ] PoW validation and generation vectors
-- [ ] interoperable encrypted key-file vectors (Argon2id and AES-256-GCM)
-- [ ] HTTP/WebSocket protocol transcript fixtures, including errors/reconnects
 - [ ] opt-in live-node test profile
 - [ ] adapters for at least two non-TypeScript SDKs
+- [ ] CI matrix that runs independently maintained target adapters
 
 ## Known reference quirks to resolve
 
@@ -41,3 +44,6 @@ it does not mean every target SDK implements it.
   behavior and vectors are used here.
 - The reference docs and package metadata disagree on minimum Node.js versions;
   runtime packaging is not part of this language-neutral protocol spec.
+- Protocol-breaking discrepancies are no longer listed only as prose; they are
+  normative corrections in `spec/reference-divergences.json` and are exercised
+  by conformance vectors.

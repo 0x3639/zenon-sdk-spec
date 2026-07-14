@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/znn-sdk/reference-divergences.schema.json",
+  "title": "Pinned reference implementation divergences",
+  "type": "object",
+  "required": ["format", "policy", "crossChecks", "items"],
+  "properties": {
+    "format": {"const": "znn-sdk-reference-divergences/1"},
+    "policy": {"type": "string"},
+    "crossChecks": {"type": "array", "items": {"type": "object"}},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "referenceBehavior", "normativeBehavior", "affected"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^reference\\."},
+          "severity": {"type": "string"},
+          "referenceBehavior": {"type": "string"},
+          "normativeBehavior": {"type": "string"},
+          "affected": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
